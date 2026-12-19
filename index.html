@@ -251,7 +251,7 @@ dashTab=function(tab,button){
  originalDashTab(tab,button);
  const content=document.getElementById("dashContent");
  if(tab==="goods"){
-  const form='<div class="seller-form"><h3>＋ افزودن هر کالای دلخواه</h3><p class="note">به فهرست آماده محدود نیستی؛ هر جنسی را با نام و دسته دلخواه خودت ثبت کن.</p><form id="wwProductForm" onsubmit="addSellerProduct(event)"><div class="form-grid"><div><label>نام کالا *</label><input id="wwName" required placeholder="نام محصول"></div><div><label>دسته‌بندی دلخواه</label><input id="wwCat" placeholder="دسته موجود یا جدید"></div><div><label>قیمت هر واحد (تومان)</label><input id="wwPrice" inputmode="decimal" placeholder="مثلاً ۲۵۰۰۰۰"></div><div><label>واحد فروش</label><input id="wwUnit" placeholder="مثلاً برگ، شاخه، بسته، کیلو"></div><div><label>موجودی</label><input id="wwStock" placeholder="مثلاً ۲۰ شاخه"></div><div><label>برند / سازنده</label><input id="wwBrand" placeholder="نام برند"></div><div><label>عرض</label><input id="wwWidth" placeholder="مثلاً ۱۲۰ سانتی‌متر"></div><div><label>طول</label><input id="wwLength" placeholder="مثلاً ۲۴۰ سانتی‌متر"></div><div><label>ضخامت</label><input id="wwThickness" placeholder="مثلاً ۱۲.۵ میلی‌متر"></div><div><label>کد رنگ</label><input id="wwColorCode" placeholder="کد یا شناسه رنگ"></div><div><label>توضیحات کالا</label><input id="wwDescription" placeholder="ویژگی‌ها، کاربرد و توضیحات محصول"></div><div><label>سایر مشخصات دلخواه</label><input id="wwExtra" placeholder="هر مشخصه دیگری که لازم است"></div><div><label>تصویر کالا</label><input id="wwImage" type="file" accept="image/*" onchange="previewUpload(this,\'wwProductPreview\')"><img id="wwProductPreview" class="preview-img"></div></div><button class="btn green" type="submit" style="margin-top:12px">افزودن به ویترین من</button></form></div><div id="wwProductList"></div>';
+  const form='<div class="seller-form"><h3>＋ افزودن هر کالای دلخواه</h3><p class="note">به فهرست آماده محدود نیستی؛ هر جنسی را با نام و دسته دلخواه خودت ثبت کن.</p><form id="wwProductForm" onsubmit="addSellerProduct(event)"><div class="form-grid"><div><label>نام کالا *</label><input id="wwName" required placeholder="نام محصول"></div><div><label>دسته‌بندی دلخواه</label><input id="wwCat" placeholder="دسته موجود یا جدید"></div><div><label>قیمت پایه (تومان) *</label><input id="wwPrice" inputmode="decimal" placeholder="مثلاً ۲۵۰۰۰۰"><small class="note">قیمت را برای همان واحد فروش وارد کن؛ اگر قیمت کلی است، واحد را «یکجا» بنویس.</small></div><div><label>واحد فروش دلخواه</label><input id="wwUnit" placeholder="مثلاً برگ، شاخه، بسته، کیلو، متر، مترمربع، تن، یکجا"></div><div><label>تخفیف (درصد)</label><input id="wwDiscount" inputmode="decimal" min="0" max="99" placeholder="مثلاً ۱۰؛ بدون تخفیف خالی بگذار"></div><div><label>موجودی</label><input id="wwStock" placeholder="مثلاً ۲۰ شاخه"></div><div><label>برند / سازنده</label><input id="wwBrand" placeholder="نام برند"></div><div><label>عرض</label><input id="wwWidth" placeholder="مثلاً ۱۲۰ سانتی‌متر"></div><div><label>طول</label><input id="wwLength" placeholder="مثلاً ۲۴۰ سانتی‌متر"></div><div><label>ضخامت</label><input id="wwThickness" placeholder="مثلاً ۱۲.۵ میلی‌متر"></div><div><label>کد رنگ</label><input id="wwColorCode" placeholder="کد یا شناسه رنگ"></div><div><label>توضیحات کالا</label><input id="wwDescription" placeholder="ویژگی‌ها، کاربرد و توضیحات محصول"></div><div><label>سایر مشخصات دلخواه</label><input id="wwExtra" placeholder="هر مشخصه دیگری که لازم است"></div><div><label>تصویر کالا</label><input id="wwImage" type="file" accept="image/*" onchange="previewUpload(this,\'wwProductPreview\')"><img id="wwProductPreview" class="preview-img"></div></div><button class="btn green" type="submit" style="margin-top:12px">افزودن به ویترین من</button></form></div><div id="wwProductList"></div>';
   content.insertAdjacentHTML("afterbegin",form);renderWwProducts();
  }
  if(tab==="profile"){
@@ -283,7 +283,7 @@ function decorateSaveButtons(root=document){
   if(store&&!store.classList.contains('hidden')&&store.dataset.store&&stores[store.dataset.store])shop=stores[store.dataset.store].name;
   const custom=wwGetProducts().find(x=>x.name===name);
   const unit=(small?.textContent?.match(/واحد:\s*([^·]+)/)?.[1]||custom?.unit||'عدد').trim();
-  const product=custom?{...custom,id:custom.id,name:custom.name,shop:'مغازه من',unit,priceValue:wwMoneyNumber(custom.price)}:{id:'sample-'+name+'-'+shop,name,shop,detail:small?.textContent?.trim()||'',unit,price:foot?.textContent?.trim()||'',priceValue:wwMoneyNumber(foot?.textContent),category:card.dataset.cat||''};
+  const customBase=custom?wwMoneyNumber(custom.price):null,customDiscount=custom?Math.min(99,Math.max(0,Number(custom.discountPercent)||0)):0;\n  const product=custom?{...custom,id:custom.id,name:custom.name,shop:'مغازه من',unit,priceValue:customBase?Math.round(customBase*(100-customDiscount)/100):null,originalPriceValue:customBase,discountPercent:customDiscount}:{id:'sample-'+name+'-'+shop,name,shop,detail:small?.textContent?.trim()||'',unit,price:foot?.textContent?.trim()||'',priceValue:wwMoneyNumber(foot?.textContent),category:card.dataset.cat||''};
   const btn=document.createElement('button');btn.className='save-product';btn.type='button';btn.textContent='＋ افزودن به لیست انتخابی';btn.addEventListener('click',()=>saveProductToBasket(product));card.querySelector('.product-info')?.appendChild(btn);
  });
 }
@@ -330,7 +330,7 @@ function addSellerProduct(event){
  const old=items.find(x=>String(x.id)===editId);
  const file=document.getElementById('wwImage')?.files?.[0];
  const save=image=>{
-  const product={id:old?old.id:('ww-'+Date.now()+'-'+Math.floor(Math.random()*100000)),name,category:val('wwCat'),unit:val('wwUnit'),brand:val('wwBrand'),width:val('wwWidth'),length:val('wwLength'),thickness:val('wwThickness'),colorCode:val('wwColorCode'),description:val('wwDescription'),extra:val('wwExtra'),price:val('wwPrice'),stock:val('wwStock'),image:image||(old?.image||'')};
+  const product={id:old?old.id:('ww-'+Date.now()+'-'+Math.floor(Math.random()*100000)),name,category:val('wwCat'),unit:val('wwUnit'),brand:val('wwBrand'),width:val('wwWidth'),length:val('wwLength'),thickness:val('wwThickness'),colorCode:val('wwColorCode'),description:val('wwDescription'),extra:val('wwExtra'),price:val('wwPrice'),discountPercent:Math.min(99,Math.max(0,Number(wwDigits(val('wwDiscount')))||0)),stock:val('wwStock'),image:image||(old?.image||'')};
   if(old){const i=items.findIndex(x=>String(x.id)===editId);items[i]=product}else items.push(product);
   wwSetProducts(items);form.reset();delete form.dataset.editId;
   const submit=form.querySelector('[type=submit]');if(submit)submit.textContent='افزودن به ویترین من';
@@ -344,13 +344,13 @@ function renderWwProducts(){
  const items=wwGetProducts();
  box.innerHTML='<h3 style="font-size:13px;margin:18px 0 8px">مدیریت کالاهای ثبت‌شده ('+items.length+')</h3>'+
  (items.length?items.map((x,i)=>'<div class="ww-manage-row">'+(x.image?'<img src="'+x.image+'" style="width:58px;height:52px;object-fit:cover;border-radius:8px">':'<div class="shop-icon">▤</div>')+
- '<div class="ww-info"><b>'+safeText(x.name)+'</b><small>'+safeText(x.category||'بدون دسته')+' · '+safeText(x.price||'قیمت ثبت نشده')+' · موجودی: '+safeText(x.stock||'ثبت نشده')+'</small></div>'+
+ '<div class="ww-info"><b>'+safeText(x.name)+'</b><small>'+safeText(x.category||'بدون دسته')+' · '+safeText(x.price||'قیمت ثبت نشده')+' تومان / '+safeText(x.unit||'واحد')+(Number(x.discountPercent)>0?' · تخفیف '+Number(x.discountPercent)+'٪':'')+' · موجودی: '+safeText(x.stock||'ثبت نشده')+'</small></div>'+
  '<div class="ww-actions"><button type="button" onclick="wwEditProduct('+i+')">ویرایش</button><button type="button" onclick="wwEditStock('+i+')">اصلاح موجودی</button><button type="button" class="danger" onclick="wwDeleteProduct('+i+')">حذف</button></div></div>').join(''):'<p class="note">هنوز کالایی اضافه نکرده‌ای. از فرم بالا اولین کالا را ثبت کن.</p>');
 }
 function wwEditProduct(i){
  const items=wwGetProducts(),x=items[i];if(!x)return;
  const form=document.getElementById('wwProductForm');if(!form)return;
- const fields={wwName:x.name,wwCat:x.category,wwUnit:x.unit,wwPrice:x.price,wwStock:x.stock,wwBrand:x.brand,wwWidth:x.width,wwLength:x.length,wwThickness:x.thickness,wwColorCode:x.colorCode,wwDescription:x.description,wwExtra:x.extra};
+ const fields={wwName:x.name,wwCat:x.category,wwUnit:x.unit,wwPrice:x.price,wwDiscount:x.discountPercent??0,wwStock:x.stock,wwBrand:x.brand,wwWidth:x.width,wwLength:x.length,wwThickness:x.thickness,wwColorCode:x.colorCode,wwDescription:x.description,wwExtra:x.extra};
  Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value||''});
  form.dataset.editId=String(x.id);
  const submit=form.querySelector('[type=submit]');if(submit)submit.textContent='ذخیره ویرایش کالا';
@@ -376,7 +376,7 @@ function wwRenderMarketProducts(){
   const info=document.createElement('div');info.className='product-info';
   const title=document.createElement('b');title.textContent=x.name||'کالای بدون نام';
   const small=document.createElement('small');small.textContent='مغازه من · '+(x.category||'سایر کالاها')+' · واحد: '+(x.unit||'عدد')+' · '+(x.stock||'موجودی نامشخص');
-  const foot=document.createElement('div');foot.className='product-foot';foot.textContent=x.price||'استعلام قیمت';
+  const foot=document.createElement('div');foot.className='product-foot';const base=wwMoneyNumber(x.price),discount=Math.min(99,Math.max(0,Number(x.discountPercent)||0));if(base&&discount>0){const final=Math.round(base*(100-discount)/100);foot.innerHTML='<span class="ww-old-price">'+safeText(wwMoney(base))+'</span> <b class="ww-sale-price">'+safeText(wwMoney(final))+' / '+safeText(x.unit||'واحد')+'</b> <span class="ww-sale-badge">'+discount.toLocaleString('fa-IR')+'٪ تخفیف</span>';}else foot.textContent=x.price?(wwMoney(base||x.price)+' / '+(x.unit||'واحد')):'استعلام قیمت';
   info.append(title,small,foot);card.append(art,info);grid.appendChild(card);
  });
  if(typeof decorateSaveButtons==='function')decorateSaveButtons(grid);
@@ -429,4 +429,8 @@ body.dark .ww-basket-item{background:#1b2b35;border-color:#344650}body.dark .ww-
 @media(max-width:560px){.ww-basket-item{flex-wrap:wrap}.ww-basket-thumb{width:62px;height:62px}.ww-basket-item .basket-remove{margin-right:auto}}
 </style>
 <div id="wwProductDetailModal" class="hidden"></div>
+
+<style>
+.ww-old-price{color:#87949a;text-decoration:line-through;font-size:9px;font-weight:500;display:inline-block;margin-left:4px}.ww-sale-price{color:#087b55;font-weight:900}.ww-sale-badge{display:inline-flex;align-items:center;background:linear-gradient(135deg,#ff6b35,#e83e70);color:#fff;border-radius:20px;padding:3px 8px;font-size:9px;font-weight:900;margin:4px 2px;box-shadow:0 3px 10px #e83e7033}.ww-sale-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}.ww-basket-discount{display:inline-block;background:#fff0e9;color:#d64b38;border-radius:7px;padding:3px 7px;font-size:9px;font-weight:800;margin-top:5px}body.dark .ww-old-price{color:#a7b3b8}body.dark .ww-sale-price{color:#83e0bb}body.dark .ww-sale-badge{color:white}
+</style>
 </body></html>
