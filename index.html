@@ -283,7 +283,8 @@ function decorateSaveButtons(root=document){
   if(store&&!store.classList.contains('hidden')&&store.dataset.store&&stores[store.dataset.store])shop=stores[store.dataset.store].name;
   const custom=wwGetProducts().find(x=>x.name===name);
   const unit=(small?.textContent?.match(/واحد:\s*([^·]+)/)?.[1]||custom?.unit||'عدد').trim();
-  const customBase=custom?wwMoneyNumber(custom.price):null,customDiscount=custom?Math.min(99,Math.max(0,Number(custom.discountPercent)||0)):0;\n  const product=custom?{...custom,id:custom.id,name:custom.name,shop:'مغازه من',unit,priceValue:customBase?Math.round(customBase*(100-customDiscount)/100):null,originalPriceValue:customBase,discountPercent:customDiscount}:{id:'sample-'+name+'-'+shop,name,shop,detail:small?.textContent?.trim()||'',unit,price:foot?.textContent?.trim()||'',priceValue:wwMoneyNumber(foot?.textContent),category:card.dataset.cat||''};
+  const customBase=custom?wwMoneyNumber(custom.price):null,customDiscount=custom?Math.min(99,Math.max(0,Number(custom.discountPercent)||0)):0;
+  const product=custom?{...custom,id:custom.id,name:custom.name,shop:'مغازه من',unit,priceValue:customBase?Math.round(customBase*(100-customDiscount)/100):null,originalPriceValue:customBase,discountPercent:customDiscount}:{id:'sample-'+name+'-'+shop,name,shop,detail:small?.textContent?.trim()||'',unit,price:foot?.textContent?.trim()||'',priceValue:wwMoneyNumber(foot?.textContent),category:card.dataset.cat||''};
   const btn=document.createElement('button');btn.className='save-product';btn.type='button';btn.textContent='＋ افزودن به لیست انتخابی';btn.addEventListener('click',()=>saveProductToBasket(product));card.querySelector('.product-info')?.appendChild(btn);
  });
 }
