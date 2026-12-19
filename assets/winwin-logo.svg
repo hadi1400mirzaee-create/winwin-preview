@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-labelledby="t d">
+<title id="t">WIN WIN</title><desc id="d">Geometric architectural mark with a sweeping arc and WIN WIN wordmark.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08a9dc"/><stop offset=".52" stop-color="#087bb5"/><stop offset="1" stop-color="#102b50"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#102b50"/><stop offset=".55" stop-color="#087bb5"/><stop offset="1" stop-color="#08a9dc"/></linearGradient></defs>
+<g fill="none" stroke-linejoin="miter">
+<path d="M92 235V172l55-37v100M174 235V89l91-61v207M286 235V29l100 65v141M405 235V124l65 43v68" stroke="url(#g)" stroke-width="23"/>
+<path d="M130 235v-43l18-12v55M214 235V115l31-21v141M331 235V83l34 22v130M429 235v-64l22 15v49" stroke="#fff" stroke-width="10"/>
+<path d="M38 296Q320 119 602 296" stroke="url(#a)" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="800" text-anchor="middle" letter-spacing="3">
+<text x="320" y="382" font-size="91" fill="#102b50">WIN <tspan fill="url(#g)">WIN</tspan></text>
+</g></svg>
