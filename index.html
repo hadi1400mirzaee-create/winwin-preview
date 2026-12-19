@@ -89,4 +89,76 @@ if(tab==='reviews')body='<div class="tiles"><div class="tile"><small>امتیا�
 if(tab==='profile')body='<p class="note">اطلاعات پایه مغازه، نام، تصویر، شماره تماس، نشانی، ساعات کاری و توضیحات در این بخش قابل ویرایش خواهد بود.</p><table class="table"><tr><th>عنوان</th><th>اطلاعات فعلی</th></tr><tr><td>نام مغازه</td><td>مغازه کناف‌گستر</td></tr><tr><td>شهر</td><td>دیواندره</td></tr><tr><td>دسته فعالیت</td><td>فروش محصولات کناف</td></tr></table>';
 c.innerHTML='<div class="section-head"><h2 style="font-size:16px">'+title+'</h2><span class="note">اطلاعات نمونه برای نمایش ظاهر پنل</span></div>'+body}
 dashTab('overview',document.querySelector('.dash-nav button'));
+</script>
+<script>
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ const dark=document.body.classList.contains("dark");
+ localStorage.setItem("ww-theme",dark?"dark":"light");
+ const b=document.getElementById("themeToggle");
+ if(b)b.textContent=dark?"☀ تم روشن":"☾ تم تاریک";
+}
+if(localStorage.getItem("ww-theme")==="dark")document.body.classList.add("dark");
+(function(){const b=document.getElementById("themeToggle");if(b)b.textContent=document.body.classList.contains("dark")?"☀ تم روشن":"☾ تم تاریک";})();
+function previewUpload(input,id){
+ const file=input.files&&input.files[0],img=document.getElementById(id);
+ if(!file||!img)return;
+ const reader=new FileReader();
+ reader.onload=()=>{img.src=reader.result;img.style.display="block";};
+ reader.readAsDataURL(file);
+}
+function safeText(value){
+ return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function addSellerProduct(event){
+ event.preventDefault();
+ const name=document.getElementById("wwName").value.trim();
+ const file=document.getElementById("wwImage").files[0];
+ if(!name)return;
+ const save=(image)=>{
+  const items=JSON.parse(localStorage.getItem("ww-products")||"[]");
+  items.push({name,category:document.getElementById("wwCat").value,price:document.getElementById("wwPrice").value,stock:document.getElementById("wwStock").value,image:image||""});
+  localStorage.setItem("ww-products",JSON.stringify(items));
+  renderWwProducts();
+  document.getElementById("wwProductForm").reset();
+  document.getElementById("wwProductPreview").style.display="none";
+ };
+ if(file){const r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(file);}else save("");
+}
+function renderWwProducts(){
+ const box=document.getElementById("wwProductList");if(!box)return;
+ const items=JSON.parse(localStorage.getItem("ww-products")||"[]");
+ box.innerHTML=items.length?'<h3 style="font-size:12px">کالاهای اضافه‌شده به ویترین</h3>'+items.map(x=>'<div class="custom-product">'+(x.image?'<img src="'+x.image+'">':'<div style="width:54px">▤</div>')+'<div><b style="font-size:11px">'+safeText(x.name)+'</b><div class="note">'+safeText(x.category||"بدون دسته")+' · '+safeText(x.price||"استعلام قیمت")+' · '+safeText(x.stock||"موجودی ثبت نشده")+'</div></div></div>').join(""):'<p class="note">هنوز کالایی اضافه نکرده‌ای.</p>';
+}
+function saveWwShop(){
+ const data={name:document.getElementById("wwShopName").value,desc:document.getElementById("wwShopDesc").value,logo:document.getElementById("wwLogoPreview").src,banner:document.getElementById("wwBannerPreview").src};
+ localStorage.setItem("ww-shop",JSON.stringify(data));
+ document.getElementById("wwShopSaved").textContent="پیش‌نمایش مشخصات مغازه در همین مرورگر ذخیره شد.";
+}
+const wwAds=[
+ ["مغازه‌ات را در بازار وین‌وین پررنگ‌تر کن","جایگاه ویژه برای معرفی فروشگاه و کالاهای منتخب."],
+ ["کالای جدیدت را به خریداران نشان بده","محصولات تازه در ویترین چرخشی نمایش داده می‌شوند."],
+ ["فروشنده‌های فعال بازار کناف","تبلیغات بر اساس فروشگاه، کالا و زمان قابل تغییرند."]
+];
+let wwAdIndex=0;
+function showWwAd(){
+ const ad=wwAds[wwAdIndex],title=document.getElementById("adTitle");
+ if(title){title.textContent=ad[0];document.getElementById("adText").textContent=ad[1];}
+}
+function adAction(){document.getElementById(wwAdIndex===2?"shops":"market").scrollIntoView({behavior:"smooth"});}
+setInterval(()=>{wwAdIndex=(wwAdIndex+1)%wwAds.length;showWwAd();},5000);
+showWwAd();
+const originalDashTab=dashTab;
+dashTab=function(tab,button){
+ originalDashTab(tab,button);
+ const content=document.getElementById("dashContent");
+ if(tab==="goods"){
+  const form='<div class="seller-form"><h3>＋ افزودن هر کالای دلخواه</h3><p class="note">به فهرست آماده محدود نیستی؛ هر جنسی را با نام و دسته دلخواه خودت ثبت کن.</p><form id="wwProductForm" onsubmit="addSellerProduct(event)"><div class="form-grid"><div><label>نام کالا *</label><input id="wwName" required placeholder="نام محصول"></div><div><label>دسته‌بندی دلخواه</label><input id="wwCat" placeholder="دسته موجود یا جدید"></div><div><label>قیمت</label><input id="wwPrice" placeholder="قیمت یا توافقی"></div><div><label>موجودی و واحد</label><input id="wwStock" placeholder="مثلاً ۲۰ شاخه"></div><div><label>تصویر کالا</label><input id="wwImage" type="file" accept="image/*" onchange="previewUpload(this,\'wwProductPreview\')"><img id="wwProductPreview" class="preview-img"></div></div><button class="btn green" type="submit" style="margin-top:12px">افزودن به ویترین من</button></form></div><div id="wwProductList"></div>';
+  content.insertAdjacentHTML("afterbegin",form);renderWwProducts();
+ }
+ if(tab==="profile"){
+  const profile='<div class="seller-form"><h3>هویت اختصاصی مغازه</h3><p class="note">برای مغازه‌ات لوگو و تصویر سردر انتخاب کن.</p><div class="form-grid"><div><label>نام مغازه</label><input id="wwShopName" placeholder="نام مغازه"></div><div><label>توضیحات کوتاه</label><input id="wwShopDesc" placeholder="معرفی مغازه"></div><div><label>انتخاب لوگو</label><input type="file" accept="image/*" onchange="previewUpload(this,\'wwLogoPreview\')"><img id="wwLogoPreview" class="preview-img"></div><div><label>تصویر سردر / بنر</label><input type="file" accept="image/*" onchange="previewUpload(this,\'wwBannerPreview\')"><img id="wwBannerPreview" class="preview-img" style="width:150px;height:64px"></div></div><button class="btn green" onclick="saveWwShop()" style="margin-top:12px">ذخیره پیش‌نمایش مغازه</button><p class="note" id="wwShopSaved"></p></div>';
+  content.insertAdjacentHTML("afterbegin",profile);
+ }
+};
 </script></body></html>
