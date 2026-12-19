@@ -1,0 +1,18 @@
+name = "winwin-api"
+main = "worker/src/index.js"
+compatibility_date = "2026-12-19"
+
+# Before deployment:
+# 1) Create a Cloudflare D1 database and replace the placeholder database_id.
+# 2) Apply backend/migrations/0001_purchase_requests.sql.
+# 3) Set ALLOWED_ORIGINS to the exact production site origin(s).
+# 4) Configure the chosen authentication provider and encryption secrets.
+# Never commit credentials, tokens, private keys, or encryption keys.
+
+[vars]
+ALLOWED_ORIGINS = "https://hadi1400mirzaee-create.github.io"
+
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "winwin-production"
+# database_id = "REPLACE_WITH_REAL_D1_DATABASE_ID"
