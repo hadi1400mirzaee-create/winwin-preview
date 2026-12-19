@@ -251,7 +251,7 @@ dashTab=function(tab,button){
  originalDashTab(tab,button);
  const content=document.getElementById("dashContent");
  if(tab==="goods"){
-  const form='<div class="seller-form"><h3>＋ افزودن هر کالای دلخواه</h3><p class="note">به فهرست آماده محدود نیستی؛ هر جنسی را با نام و دسته دلخواه خودت ثبت کن.</p><form id="wwProductForm" onsubmit="addSellerProduct(event)"><div class="form-grid"><div><label>نام کالا *</label><input id="wwName" required placeholder="نام محصول"></div><div><label>دسته‌بندی دلخواه</label><input id="wwCat" placeholder="دسته موجود یا جدید"></div><div><label>قیمت</label><input id="wwPrice" placeholder="قیمت یا توافقی"></div><div><label>موجودی و واحد</label><input id="wwStock" placeholder="مثلاً ۲۰ شاخه"></div><div><label>برند / سازنده</label><input id="wwBrand" placeholder="نام برند"></div><div><label>عرض</label><input id="wwWidth" placeholder="مثلاً ۱۲۰ سانتی‌متر"></div><div><label>طول</label><input id="wwLength" placeholder="مثلاً ۲۴۰ سانتی‌متر"></div><div><label>ضخامت</label><input id="wwThickness" placeholder="مثلاً ۱۲.۵ میلی‌متر"></div><div><label>کد رنگ</label><input id="wwColorCode" placeholder="کد یا شناسه رنگ"></div><div><label>توضیحات کالا</label><input id="wwDescription" placeholder="ویژگی‌ها، کاربرد و توضیحات محصول"></div><div><label>سایر مشخصات دلخواه</label><input id="wwExtra" placeholder="هر مشخصه دیگری که لازم است"></div><div><label>تصویر کالا</label><input id="wwImage" type="file" accept="image/*" onchange="previewUpload(this,\'wwProductPreview\')"><img id="wwProductPreview" class="preview-img"></div></div><button class="btn green" type="submit" style="margin-top:12px">افزودن به ویترین من</button></form></div><div id="wwProductList"></div>';
+  const form='<div class="seller-form"><h3>＋ افزودن هر کالای دلخواه</h3><p class="note">به فهرست آماده محدود نیستی؛ هر جنسی را با نام و دسته دلخواه خودت ثبت کن.</p><form id="wwProductForm" onsubmit="addSellerProduct(event)"><div class="form-grid"><div><label>نام کالا *</label><input id="wwName" required placeholder="نام محصول"></div><div><label>دسته‌بندی دلخواه</label><input id="wwCat" placeholder="دسته موجود یا جدید"></div><div><label>قیمت هر واحد (تومان)</label><input id="wwPrice" inputmode="decimal" placeholder="مثلاً ۲۵۰۰۰۰"></div><div><label>واحد فروش</label><input id="wwUnit" placeholder="مثلاً برگ، شاخه، بسته، کیلو"></div><div><label>موجودی</label><input id="wwStock" placeholder="مثلاً ۲۰ شاخه"></div><div><label>برند / سازنده</label><input id="wwBrand" placeholder="نام برند"></div><div><label>عرض</label><input id="wwWidth" placeholder="مثلاً ۱۲۰ سانتی‌متر"></div><div><label>طول</label><input id="wwLength" placeholder="مثلاً ۲۴۰ سانتی‌متر"></div><div><label>ضخامت</label><input id="wwThickness" placeholder="مثلاً ۱۲.۵ میلی‌متر"></div><div><label>کد رنگ</label><input id="wwColorCode" placeholder="کد یا شناسه رنگ"></div><div><label>توضیحات کالا</label><input id="wwDescription" placeholder="ویژگی‌ها، کاربرد و توضیحات محصول"></div><div><label>سایر مشخصات دلخواه</label><input id="wwExtra" placeholder="هر مشخصه دیگری که لازم است"></div><div><label>تصویر کالا</label><input id="wwImage" type="file" accept="image/*" onchange="previewUpload(this,\'wwProductPreview\')"><img id="wwProductPreview" class="preview-img"></div></div><button class="btn green" type="submit" style="margin-top:12px">افزودن به ویترین من</button></form></div><div id="wwProductList"></div>';
   content.insertAdjacentHTML("afterbegin",form);renderWwProducts();
  }
  if(tab==="profile"){
@@ -330,7 +330,7 @@ function addSellerProduct(event){
  const old=items.find(x=>String(x.id)===editId);
  const file=document.getElementById('wwImage')?.files?.[0];
  const save=image=>{
-  const product={id:old?old.id:('ww-'+Date.now()+'-'+Math.floor(Math.random()*100000)),name,category:val('wwCat'),brand:val('wwBrand'),width:val('wwWidth'),length:val('wwLength'),thickness:val('wwThickness'),colorCode:val('wwColorCode'),description:val('wwDescription'),extra:val('wwExtra'),price:val('wwPrice'),stock:val('wwStock'),image:image||(old?.image||'')};
+  const product={id:old?old.id:('ww-'+Date.now()+'-'+Math.floor(Math.random()*100000)),name,category:val('wwCat'),unit:val('wwUnit'),brand:val('wwBrand'),width:val('wwWidth'),length:val('wwLength'),thickness:val('wwThickness'),colorCode:val('wwColorCode'),description:val('wwDescription'),extra:val('wwExtra'),price:val('wwPrice'),stock:val('wwStock'),image:image||(old?.image||'')};
   if(old){const i=items.findIndex(x=>String(x.id)===editId);items[i]=product}else items.push(product);
   wwSetProducts(items);form.reset();delete form.dataset.editId;
   const submit=form.querySelector('[type=submit]');if(submit)submit.textContent='افزودن به ویترین من';
@@ -350,7 +350,7 @@ function renderWwProducts(){
 function wwEditProduct(i){
  const items=wwGetProducts(),x=items[i];if(!x)return;
  const form=document.getElementById('wwProductForm');if(!form)return;
- const fields={wwName:x.name,wwCat:x.category,wwPrice:x.price,wwStock:x.stock,wwBrand:x.brand,wwWidth:x.width,wwLength:x.length,wwThickness:x.thickness,wwColorCode:x.colorCode,wwDescription:x.description,wwExtra:x.extra};
+ const fields={wwName:x.name,wwCat:x.category,wwUnit:x.unit,wwPrice:x.price,wwStock:x.stock,wwBrand:x.brand,wwWidth:x.width,wwLength:x.length,wwThickness:x.thickness,wwColorCode:x.colorCode,wwDescription:x.description,wwExtra:x.extra};
  Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value||''});
  form.dataset.editId=String(x.id);
  const submit=form.querySelector('[type=submit]');if(submit)submit.textContent='ذخیره ویرایش کالا';
@@ -375,7 +375,7 @@ function wwRenderMarketProducts(){
   if(x.image){const img=document.createElement('img');img.src=x.image;img.alt=x.name;img.className='ww-market-image';art.appendChild(img)}else art.textContent='▤';
   const info=document.createElement('div');info.className='product-info';
   const title=document.createElement('b');title.textContent=x.name||'کالای بدون نام';
-  const small=document.createElement('small');small.textContent='مغازه من · '+(x.category||'سایر کالاها')+' · '+(x.stock||'موجودی نامشخص');
+  const small=document.createElement('small');small.textContent='مغازه من · '+(x.category||'سایر کالاها')+' · واحد: '+(x.unit||'عدد')+' · '+(x.stock||'موجودی نامشخص');
   const foot=document.createElement('div');foot.className='product-foot';foot.textContent=x.price||'استعلام قیمت';
   info.append(title,small,foot);card.append(art,info);grid.appendChild(card);
  });
