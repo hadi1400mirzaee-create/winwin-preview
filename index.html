@@ -182,4 +182,95 @@ storeTab=function(tab,btn){wwOriginalStoreTab(tab,btn);decorateSaveButtons(docum
 const wwOriginalMarketView=marketView;
 marketView=function(){wwOriginalMarketView();document.getElementById('basketPage').classList.add('hidden');};
 updateBasketCount();
-</script></body></html>
+</script>
+<style>
+.ww-manage-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ww-manage-row .ww-info{flex:1;min-width:150px}
+.ww-manage-row .ww-info b{font-size:11px}
+.ww-manage-row .ww-info small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.ww-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ww-actions button{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:9px;background:var(--bg);color:var(--ink)}
+.ww-actions .danger{color:#b43c3c;border-color:#efcccc}
+.ww-market-image{width:100%;height:100%;max-height:105px;object-fit:cover}
+</style>
+<script>
+function wwGetProducts(){try{return JSON.parse(localStorage.getItem('ww-products')||'[]')}catch(e){return []}}
+function wwSetProducts(items){localStorage.setItem('ww-products',JSON.stringify(items))}
+function addSellerProduct(event){
+ event.preventDefault();
+ const form=document.getElementById('wwProductForm');if(!form)return;
+ const val=id=>document.getElementById(id)?.value?.trim()||'';
+ const name=val('wwName');if(!name){alert('نام کالا را وارد کن.');return}
+ const items=wwGetProducts(),editId=form.dataset.editId||'';
+ const old=items.find(x=>String(x.id)===editId);
+ const file=document.getElementById('wwImage')?.files?.[0];
+ const save=image=>{
+  const product={id:old?old.id:('ww-'+Date.now()+'-'+Math.floor(Math.random()*100000)),name,category:val('wwCat'),brand:val('wwBrand'),width:val('wwWidth'),length:val('wwLength'),thickness:val('wwThickness'),colorCode:val('wwColorCode'),description:val('wwDescription'),extra:val('wwExtra'),price:val('wwPrice'),stock:val('wwStock'),image:image||(old?.image||'')};
+  if(old){const i=items.findIndex(x=>String(x.id)===editId);items[i]=product}else items.push(product);
+  wwSetProducts(items);form.reset();delete form.dataset.editId;
+  const submit=form.querySelector('[type=submit]');if(submit)submit.textContent='افزودن به ویترین من';
+  const preview=document.getElementById('wwProductPreview');if(preview)preview.style.display='none';
+  renderWwProducts();wwRenderMarketProducts();
+ };
+ if(file){const reader=new FileReader();reader.onload=()=>save(reader.result);reader.readAsDataURL(file)}else save('');
+}
+function renderWwProducts(){
+ const box=document.getElementById('wwProductList');if(!box)return;
+ const items=wwGetProducts();
+ box.innerHTML='<h3 style="font-size:13px;margin:18px 0 8px">مدیریت کالاهای ثبت‌شده ('+items.length+')</h3>'+
+ (items.length?items.map((x,i)=>'<div class="ww-manage-row">'+(x.image?'<img src="'+x.image+'" style="width:58px;height:52px;object-fit:cover;border-radius:8px">':'<div class="shop-icon">▤</div>')+
+ '<div class="ww-info"><b>'+safeText(x.name)+'</b><small>'+safeText(x.category||'بدون دسته')+' · '+safeText(x.price||'قیمت ثبت نشده')+' · موجودی: '+safeText(x.stock||'ثبت نشده')+'</small></div>'+
+ '<div class="ww-actions"><button type="button" onclick="wwEditProduct('+i+')">ویرایش</button><button type="button" onclick="wwEditStock('+i+')">اصلاح موجودی</button><button type="button" class="danger" onclick="wwDeleteProduct('+i+')">حذف</button></div></div>').join(''):'<p class="note">هنوز کالایی اضافه نکرده‌ای. از فرم بالا اولین کالا را ثبت کن.</p>');
+}
+function wwEditProduct(i){
+ const items=wwGetProducts(),x=items[i];if(!x)return;
+ const form=document.getElementById('wwProductForm');if(!form)return;
+ const fields={wwName:x.name,wwCat:x.category,wwPrice:x.price,wwStock:x.stock,wwBrand:x.brand,wwWidth:x.width,wwLength:x.length,wwThickness:x.thickness,wwColorCode:x.colorCode,wwDescription:x.description,wwExtra:x.extra};
+ Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value||''});
+ form.dataset.editId=String(x.id);
+ const submit=form.querySelector('[type=submit]');if(submit)submit.textContent='ذخیره ویرایش کالا';
+ document.getElementById('wwProductForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function wwEditStock(i){
+ const items=wwGetProducts(),x=items[i];if(!x)return;
+ const value=prompt('موجودی جدید را همراه واحد وارد کن:',x.stock||'');
+ if(value===null)return;x.stock=value.trim();wwSetProducts(items);renderWwProducts();wwRenderMarketProducts();
+}
+function wwDeleteProduct(i){
+ const items=wwGetProducts(),x=items[i];if(!x)return;
+ if(!confirm('کالای «'+x.name+'» از فهرست مغازه حذف شود؟'))return;
+ items.splice(i,1);wwSetProducts(items);renderWwProducts();wwRenderMarketProducts();
+}
+function wwRenderMarketProducts(){
+ const grid=document.getElementById('productGrid');if(!grid)return;
+ grid.querySelectorAll('[data-ww-custom="1"]').forEach(el=>el.remove());
+ wwGetProducts().forEach(x=>{
+  const card=document.createElement('article');card.className='product';card.dataset.wwCustom='1';card.dataset.name=x.name||'';card.dataset.cat=x.category||'ابزار و تجهیزات';
+  const art=document.createElement('div');art.className='product-art';
+  if(x.image){const img=document.createElement('img');img.src=x.image;img.alt=x.name;img.className='ww-market-image';art.appendChild(img)}else art.textContent='▤';
+  const info=document.createElement('div');info.className='product-info';
+  const title=document.createElement('b');title.textContent=x.name||'کالای بدون نام';
+  const small=document.createElement('small');small.textContent='مغازه من · '+(x.category||'سایر کالاها')+' · '+(x.stock||'موجودی نامشخص');
+  const foot=document.createElement('div');foot.className='product-foot';foot.textContent=x.price||'استعلام قیمت';
+  info.append(title,small,foot);card.append(art,info);grid.appendChild(card);
+ });
+ if(typeof decorateSaveButtons==='function')decorateSaveButtons(grid);
+}
+const wwDashTabBeforeManage=dashTab;
+dashTab=function(tab,button){
+ wwDashTabBeforeManage(tab,button);
+ if(tab==='goods'){renderWwProducts();wwRenderMarketProducts()}
+ if(tab==='stock'){
+  const c=document.getElementById('dashContent');if(c){
+   const items=wwGetProducts();
+   c.insertAdjacentHTML('beforeend','<div class="seller-form"><h3>اصلاح سریع موجودی کالاهای من</h3><p class="note">موجودی هر کالا را از همین بخش تغییر بده.</p><div id="wwStockList"></div></div>');
+   const list=document.getElementById('wwStockList');
+   list.innerHTML=items.length?items.map((x,i)=>'<div class="ww-manage-row"><div class="ww-info"><b>'+safeText(x.name)+'</b><small>موجودی فعلی: '+safeText(x.stock||'ثبت نشده')+'</small></div><div class="ww-actions"><button type="button" onclick="wwEditStock('+i+')">تغییر موجودی</button></div></div>').join(''):'<p class="note">هنوز کالایی ثبت نشده است.</p>';
+  }
+ }
+};
+document.addEventListener('DOMContentLoaded',()=>{wwRenderMarketProducts();updateBasketCount()});
+wwRenderMarketProducts();
+</script>
+
+</body></html>
