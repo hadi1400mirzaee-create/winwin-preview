@@ -10,6 +10,15 @@ function allowedOrigin(request, env) {
   return origin && allowlist.includes(origin) ? origin : null;
 }
 
+const AUTH_ROUTES = new Set([
+  "/v1/auth/registration/start",
+  "/v1/auth/registration/verify",
+  "/v1/auth/login",
+  "/v1/auth/logout",
+  "/v1/auth/password-reset/start",
+  "/v1/auth/password-reset/verify"
+]);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -27,15 +36,22 @@ export default {
     }
 
     if (url.pathname === "/health" && request.method === "GET") {
-      return json({ service: "winwin-api", status: "scaffold-only", requests_enabled: false }, 200, cors);
+      return json({
+        service: "winwin-api",
+        status: "scaffold-only",
+        authentication_enabled: false,
+        sms_configured: false,
+        purchase_requests_enabled: false
+      }, 200, cors);
     }
 
-    // Intentionally fail closed. No request or personal data is accepted until
-    // authentication, authorization, encryption, rate limits and D1 are configured.
-    if (url.pathname.startsWith("/v1/")) {
+    // Explicitly fail closed: route contracts exist, but no credentials or
+    // personal data are accepted until D1, crypto, session and SMS adapters
+    // have been implemented, configured and security-tested.
+    if (AUTH_ROUTES.has(url.pathname) || url.pathname.startsWith("/v1/")) {
       return json({
         error: "service_not_configured",
-        message: "درخواست خرید تا زمان راه‌اندازی احراز هویت و پایگاه داده فعال نیست."
+        message: "زیرساخت حساب کاربری هنوز راه‌اندازی نشده است؛ ثبت‌نام و ورود واقعی فعلاً فعال نیست."
       }, 503, cors);
     }
 
