@@ -411,7 +411,7 @@ function renderWwProducts(){
 let wwShopMap=null,wwShopMarker=null,wwShopPoint=null;
 function wwInitShopMap(){const el=document.getElementById('wwShopMap');if(!el||!window.L)return;const old=JSON.parse(localStorage.getItem('ww-shop')||'{}');const center=old.latitude&&old.longitude?[old.latitude,old.longitude]:[32.4,53.7];wwShopMap=L.map(el).setView(center,old.latitude?15:5);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(wwShopMap);if(old.latitude&&old.longitude){wwShopPoint={lat:old.latitude,lng:old.longitude};wwShopMarker=L.marker(center).addTo(wwShopMap)}wwShopMap.on('click',e=>{wwShopPoint=e.latlng;if(wwShopMarker)wwShopMarker.setLatLng(e.latlng);else wwShopMarker=L.marker(e.latlng).addTo(wwShopMap);const out=document.getElementById('wwShopCoords');if(out)out.textContent='موقعیت انتخاب‌شده: '+e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6)});setTimeout(()=>wwShopMap.invalidateSize(),150)}
 function saveWwShop(){
- const old=JSON.parse(localStorage.getItem('ww-shop')||'{}');const data={...old,shopId:wwCurrentShopId(),name:document.getElementById("wwShopName").value,desc:document.getElementById("wwShopDesc").value,logo:document.getElementById("wwLogoPreview").src,banner:document.getElementById("wwBannerPreview").src,latitude:wwShopPoint?.lat??old.latitude??null,longitude:wwShopPoint?.lng??old.longitude??null};
+ const old=wwGetShopProfile(wwCurrentShopId());const data={...old,shopId:wwCurrentShopId(),name:document.getElementById("wwShopName").value,desc:document.getElementById("wwShopDesc").value,logo:document.getElementById("wwLogoPreview").src,banner:document.getElementById("wwBannerPreview").src,latitude:wwShopPoint?.lat??old.latitude??null,longitude:wwShopPoint?.lng??old.longitude??null};
  wwSaveShopProfile(data);
  document.getElementById("wwShopSaved").textContent="مشخصات و موقعیت انتخاب‌شده در همین مرورگر ذخیره شد.";
 }
@@ -426,7 +426,7 @@ dashTab=function(tab,button){
  if(tab==="profile"){
   const profile='<div class="seller-form"><h3>هویت اختصاصی مغازه</h3><p class="note">برای مغازه‌ات لوگو و تصویر سردر انتخاب کن.</p><div class="form-grid"><div><label>نام مغازه</label><input id="wwShopName" placeholder="نام مغازه"></div><div><label>توضیحات کوتاه</label><input id="wwShopDesc" placeholder="معرفی مغازه"></div><div style="grid-column:1/-1"><label>موقعیت فروشگاه روی نقشه</label><p class="note">روی نقشه محل دقیق مغازه را انتخاب کن؛ موقعیت در همین مرورگر ذخیره می‌شود.</p><div id="wwShopMap" style="height:280px;border-radius:10px;border:1px solid var(--line);z-index:1"></div><p class="note" id="wwShopCoords">هنوز موقعیتی انتخاب نشده است.</p></div><div><label>انتخاب لوگو</label><input type="file" accept="image/*" onchange="previewUpload(this,\'wwLogoPreview\')"><img id="wwLogoPreview" class="preview-img"></div><div><label>تصویر سردر / بنر</label><input type="file" accept="image/*" onchange="previewUpload(this,\'wwBannerPreview\')"><img id="wwBannerPreview" class="preview-img" style="width:150px;height:64px"></div></div><button class="btn green" onclick="saveWwShop()" style="margin-top:12px">ذخیره پیش‌نمایش مغازه</button><p class="note" id="wwShopSaved"></p></div>';
   content.insertAdjacentHTML("afterbegin",profile);
-  const savedShop=(()=>{try{return JSON.parse(localStorage.getItem('ww-shop')||'{}')}catch(e){return {}}})();
+  const savedShop=wwGetShopProfile(wwCurrentShopId());
   document.getElementById('wwShopName').value=savedShop.name||'';
   document.getElementById('wwShopDesc').value=savedShop.desc||'';
   [['wwLogoPreview',savedShop.logo],['wwBannerPreview',savedShop.banner]].forEach(([id,src])=>{const img=document.getElementById(id);if(img&&src){img.src=src;img.style.display='block'}});
@@ -496,7 +496,7 @@ updateBasketCount();
 </style>
 <script>
 function wwGetProducts(){try{return JSON.parse(localStorage.getItem('ww-products')||'[]')}catch(e){return []}}
-function wwCurrentShopId(){let shop={};try{shop=JSON.parse(localStorage.getItem('ww-shop')||'{}')}catch(e){}const username=(localStorage.getItem('ww-current-username')||'seller').toLowerCase();const id=shop.shopId||('shop-'+username);if(!shop.shopId){shop.shopId=id;localStorage.setItem('ww-shop',JSON.stringify(shop))}return id}
+function wwCurrentShopId(){const username=(localStorage.getItem('ww-current-username')||'local-seller').trim().toLowerCase();return 'shop-'+username.replace(/[^a-z0-9._-]/g,'-')}
 function wwGetShopProfiles(){try{return JSON.parse(localStorage.getItem('ww-shops')||'{}')}catch(e){return {}}}
 function wwGetShopProfile(id){const all=wwGetShopProfiles();if(all[id])return all[id];const current=(()=>{try{return JSON.parse(localStorage.getItem('ww-shop')||'{}')}catch(e){return {}}})();return current.shopId===id?current:{}}
 function wwSaveShopProfile(data){const all=wwGetShopProfiles();all[data.shopId]=data;localStorage.setItem('ww-shops',JSON.stringify(all));localStorage.setItem('ww-shop',JSON.stringify(data))}
