@@ -41,6 +41,7 @@ body.dark .cta{background:#1b3a38;border-color:#315c54}body.dark .cta h2{color:#
 .seller-form h3{font-size:13px;margin:0 0 12px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .seller-form label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
 .seller-form input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:11px}
+.seller-form select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:11px}
 .preview-img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:none;margin-top:8px}
 .custom-product{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.save-product{display:block;width:100%;margin-top:8px;padding:7px;border:1px solid #cfe7df;border-radius:8px;background:#f0faf6;color:#087c68;font:inherit;font-size:9px;font-weight:800}.basket-row{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:11px;margin:9px 0}.basket-row .basket-meta{flex:1;min-width:0}.basket-row b{font-size:11px}.basket-row small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.basket-remove{border:0;background:#fceeee;color:#a33;border-radius:8px;padding:7px 10px;font:inherit;font-size:9px}.custom-product img{width:54px;height:48px;object-fit:cover;border-radius:8px}
 @media(max-width:520px){.ad-strip{padding:15px;min-height:120px}.ad-strip h3{font-size:14px}.form-grid{grid-template-columns:1fr}}
@@ -98,14 +99,14 @@ body.dark .cta{background:#1b3a38;border-color:#315c54}body.dark .cta h2{color:#
 <button class="ww-category" onclick="filter('نما و محوطه‌سازی',this)"><span>⌂</span><b>نما و محوطه‌سازی</b><small>مصالح نما و محوطه</small></button>
 <button class="ww-category" onclick="filter('ابزار و یراق',this)"><span>🔧</span><b>ابزار و یراق</b><small>یراق‌آلات، دستگیره، لولا و ابزارآلات</small></button>
 </div></div></section><section id="market" class="ww-products-section"><div class="wrap"><div class="section-head"><div><h2>کالاهای بازار</h2><p>محصولات فروشگاه‌ها را ببین و برای قیمت و شرایط خرید با آن‌ها ارتباط بگیر.</p></div><span class="ww-market-tag">بازار کناف</span></div><div class="ww-product-toolbar"><span id="wwResultLabel">نمایش کالاهای همه دسته‌ها</span><span>قیمت و موجودی را فروشنده اعلام می‌کند</span></div><div class="products ww-products" id="productGrid">
-<article class="product" data-name="صفحه گچی معمولی ۱۲.۵" data-cat="صفحات گچی"><div class="product-art">▤</div><div class="product-info"><b>صفحه گچی معمولی ۱۲.۵</b><small>مغازه کناف‌گستر · واحد: برگ</small><div class="product-foot">استعلام قیمت ←</div></div></article>
-<article class="product" data-name="صفحه ضد رطوبت MR" data-cat="صفحات گچی"><div class="product-art">▤</div><div class="product-info"><b>صفحه ضد رطوبت MR</b><small>مرکز تخصصی کناف · واحد: برگ</small><div class="product-foot">استعلام قیمت ←</div></div></article>
-<article class="product" data-name="پروفیل استاد C" data-cat="سازه فلزی"><div class="product-art">〣</div><div class="product-info"><b>پروفیل استاد C</b><small>فروشگاه سازه نو · واحد: شاخه</small><div class="product-foot">استعلام قیمت ←</div></div></article>
-<article class="product" data-name="پروفیل رانر U" data-cat="سازه فلزی"><div class="product-art">∩</div><div class="product-info"><b>پروفیل رانر U</b><small>فروشگاه سازه نو · واحد: شاخه</small><div class="product-foot">استعلام قیمت ←</div></div></article>
-<article class="product" data-name="پیچ پانل نوک تیز" data-cat="پیچ و اتصالات"><div class="product-art">🔩</div><div class="product-info"><b>پیچ پانل نوک تیز</b><small>ابزار و اتصالات کناف · واحد: بسته</small><div class="product-foot">استعلام قیمت ←</div></div></article>
-<article class="product" data-name="نوار درزگیر و بتونه" data-cat="درزگیری و بتونه"><div class="product-art">▰</div><div class="product-info"><b>نوار درزگیر و بتونه</b><small>مغازه کناف‌گستر · واحد: رول / کیسه</small><div class="product-foot">استعلام قیمت ←</div></div></article>
-<article class="product" data-name="پشم سنگ عایق صوتی" data-cat="عایق"><div class="product-art">▦</div><div class="product-info"><b>پشم سنگ عایق صوتی</b><small>مرکز تخصصی کناف · واحد: بسته</small><div class="product-foot">استعلام قیمت ←</div></div></article>
-<article class="product" data-name="کاتر و ابزار نصب کناف" data-cat="ابزار و تجهیزات"><div class="product-art">🛠️</div><div class="product-info"><b>کاتر و ابزار نصب کناف</b><small>ابزار و اتصالات کناف · واحد: عدد</small><div class="product-foot">استعلام قیمت ←</div></div></article>
+<article class="product" data-name="صفحه گچی معمولی ۱۲.۵" data-cat="صفحات و پنل‌ها"><div class="product-art">▤</div><div class="product-info"><b>صفحه گچی معمولی ۱۲.۵</b><small>مغازه کناف‌گستر · واحد: برگ</small><div class="product-foot">استعلام قیمت ←</div></div></article>
+<article class="product" data-name="صفحه ضد رطوبت MR" data-cat="صفحات و پنل‌ها"><div class="product-art">▤</div><div class="product-info"><b>صفحه ضد رطوبت MR</b><small>مرکز تخصصی کناف · واحد: برگ</small><div class="product-foot">استعلام قیمت ←</div></div></article>
+<article class="product" data-name="پروفیل استاد C" data-cat="سازه و مقاطع فلزی"><div class="product-art">〣</div><div class="product-info"><b>پروفیل استاد C</b><small>فروشگاه سازه نو · واحد: شاخه</small><div class="product-foot">استعلام قیمت ←</div></div></article>
+<article class="product" data-name="پروفیل رانر U" data-cat="سازه و مقاطع فلزی"><div class="product-art">∩</div><div class="product-info"><b>پروفیل رانر U</b><small>فروشگاه سازه نو · واحد: شاخه</small><div class="product-foot">استعلام قیمت ←</div></div></article>
+<article class="product" data-name="پیچ پانل نوک تیز" data-cat="پیچ، اتصالات و بست‌ها"><div class="product-art">🔩</div><div class="product-info"><b>پیچ پانل نوک تیز</b><small>ابزار و اتصالات کناف · واحد: بسته</small><div class="product-foot">استعلام قیمت ←</div></div></article>
+<article class="product" data-name="نوار درزگیر و بتونه" data-cat="مصالح پودری و ملات"><div class="product-art">▰</div><div class="product-info"><b>نوار درزگیر و بتونه</b><small>مغازه کناف‌گستر · واحد: رول / کیسه</small><div class="product-foot">استعلام قیمت ←</div></div></article>
+<article class="product" data-name="پشم سنگ عایق صوتی" data-cat="عایق و ایزولاسیون"><div class="product-art">▦</div><div class="product-info"><b>پشم سنگ عایق صوتی</b><small>مرکز تخصصی کناف · واحد: بسته</small><div class="product-foot">استعلام قیمت ←</div></div></article>
+<article class="product" data-name="کاتر و ابزار نصب کناف" data-cat="ابزار دستی و برقی"><div class="product-art">🛠️</div><div class="product-info"><b>کاتر و ابزار نصب کناف</b><small>ابزار و اتصالات کناف · واحد: عدد</small><div class="product-foot">استعلام قیمت ←</div></div></article>
 </div></div></section><section id="shops"><div class="wrap"><div class="section-head"><div><h2>گشت‌وگذار در مغازه‌های بازار</h2><p>هر فروشنده یک مغازه مستقل با ویترین اختصاصی خودش دارد.</p></div></div><div class="shops">
 <div class="shop-card" onclick="openStore('knauf')"><div class="shop-icon">🏬</div><div><b>مغازه کناف‌گستر</b><small>صفحات گچی، بتونه و ملزومات اجرا · </small><div class="stars">★★★★★　۴.۸ · ۲۴ نظر</div></div><span class="enter">←</span></div>
 <div class="shop-card" onclick="openStore('center')"><div class="shop-icon">🧱</div><div><b>مرکز تخصصی کناف</b><small>صفحات، عایق و اقلام تخصصی · </small><div class="stars">★★★★☆　۴.۵ · ۱۷ نظر</div></div><span class="enter">←</span></div>
@@ -366,7 +367,7 @@ function renderWwProducts(){
 function wwEditProduct(i){
  const items=wwGetProducts(),x=items[i];if(!x)return;
  const form=document.getElementById('wwProductForm');if(!form)return;
- const fields={wwName:x.name,wwCat:x.category,wwSaleMode:x.saleMode||'خرده‌فروشی',wwUnit:x.unit,wwPrice:x.price,wwDiscount:x.discountPercent??0,wwStock:x.stock,wwBrand:x.brand,wwWidth:x.width,wwLength:x.length,wwThickness:x.thickness,wwColorCode:x.colorCode,wwDescription:x.description,wwExtra:x.extra};
+ const fields={wwName:x.name,wwCat:wwCanonicalCategory(x.category),wwSaleMode:x.saleMode||'خرده‌فروشی',wwUnit:x.unit,wwPrice:x.price,wwDiscount:x.discountPercent??0,wwStock:x.stock,wwBrand:x.brand,wwWidth:x.width,wwLength:x.length,wwThickness:x.thickness,wwColorCode:x.colorCode,wwDescription:x.description,wwExtra:x.extra};
  Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value||''});
  form.dataset.editId=String(x.id);
  const submit=form.querySelector('[type=submit]');if(submit)submit.textContent='ذخیره ویرایش کالا';
@@ -382,11 +383,15 @@ function wwDeleteProduct(i){
  if(!confirm('کالای «'+x.name+'» از فهرست مغازه حذف شود؟'))return;
  items.splice(i,1);wwSetProducts(items);renderWwProducts();wwRenderMarketProducts();
 }
+function wwCanonicalCategory(value){
+ const aliases={"صفحات گچی":"صفحات و پنل‌ها","سازه فلزی":"سازه و مقاطع فلزی","پیچ و اتصالات":"پیچ، اتصالات و بست‌ها","درزگیری و بتونه":"مصالح پودری و ملات","عایق":"عایق و ایزولاسیون","ابزار و تجهیزات":"ابزار دستی و برقی"};
+ return aliases[value]||value||'';
+}
 function wwRenderMarketProducts(){
  const grid=document.getElementById('productGrid');if(!grid)return;
  grid.querySelectorAll('[data-ww-custom="1"]').forEach(el=>el.remove());
  wwGetProducts().forEach(x=>{
-  const card=document.createElement('article');card.className='product';card.dataset.wwCustom='1';card.dataset.name=x.name||'';card.dataset.cat=x.category||'ابزار و تجهیزات';
+  const card=document.createElement('article');card.className='product';card.dataset.wwCustom='1';card.dataset.name=x.name||'';card.dataset.cat=wwCanonicalCategory(x.category)||'ابزار دستی و برقی';
   const art=document.createElement('div');art.className='product-art';
   if(x.image){const img=document.createElement('img');img.src=x.image;img.alt=x.name;img.className='ww-market-image';art.appendChild(img)}else art.textContent='▤';
   const info=document.createElement('div');info.className='product-info';
