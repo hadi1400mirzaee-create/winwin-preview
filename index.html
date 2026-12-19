@@ -445,7 +445,7 @@ function saveProductToBasket(product){
  if(!localStorage.getItem('ww-role')){alert('برای استفاده از سبد انتخابی، ابتدا ثبت‌نام کن.');return}
  const items=getBasket(),key=product.id||((product.name||'')+'|'+(product.shop||''));
  const old=items.find(x=>(x.id||((x.name||'')+'|'+(x.shop||'')))===key);
- if(old){old.quantity=Math.max(1,Number(old.quantity)||1)+1;putBasket(items);alert('تعداد این کالا یک واحد بیشتر شد.');return}
+ if(old){old.quantity=Math.max(1,Number(old.quantity)||1)+1;old.shopId=old.shopId||product.shopId||wwCurrentShopId();old.shopName=old.shopName||product.shopName||product.shop||wwGetShopProfile(old.shopId).name||'مغازه فروشنده';putBasket(items);alert('تعداد این کالا یک واحد بیشتر شد.');return}
  items.push({...product,shopId:product.shopId||wwCurrentShopId(),shopName:product.shopName||product.shop||wwGetShopProfile(product.shopId||wwCurrentShopId()).name||'مغازه فروشنده',quantity:1,addedAt:new Date().toISOString()});putBasket(items);alert('کالا به لیست انتخابی اضافه شد.');
 }
 function decorateSaveButtons(root=document){
@@ -460,7 +460,7 @@ function decorateSaveButtons(root=document){
   const unit=(small?.textContent?.match(/واحد:\s*([^·]+)/)?.[1]||custom?.unit||'عدد').trim();
   const customBase=custom?wwMoneyNumber(custom.price):null,customDiscount=custom?Math.min(99,Math.max(0,Number(custom.discountPercent)||0)):0;
   const product=custom?{...custom,id:custom.id,name:custom.name,shop:'مغازه من',unit,priceValue:customBase?Math.round(customBase*(100-customDiscount)/100):null,originalPriceValue:customBase,discountPercent:customDiscount}:{id:'sample-'+name+'-'+shop,name,shop,detail:small?.textContent?.trim()||'',unit,price:foot?.textContent?.trim()||'',priceValue:wwMoneyNumber(foot?.textContent),category:card.dataset.cat||''};
-  const btn=document.createElement('button');btn.className='save-product';btn.type='button';btn.textContent='＋ افزودن به لیست انتخابی';btn.addEventListener('click',()=>saveProductToBasket(product));card.querySelector('.product-info')?.appendChild(btn);
+  const btn=document.createElement('button');btn.className='save-product';btn.type='button';btn.textContent='＋ افزودن به لیست انتخابی';btn.addEventListener('click',e=>{e.stopPropagation();saveProductToBasket(product)});card.querySelector('.product-info')?.appendChild(btn);
  });
 }
 function showBasket(){if(!localStorage.getItem('ww-role')){showRegister();return}document.getElementById('marketPage').classList.add('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.remove('hidden');renderBasket();window.scrollTo(0,0)}
