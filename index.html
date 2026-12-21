@@ -232,6 +232,187 @@ body.dark #dashboardPage .ww-empty-icon{background:#23483f;color:#9ce5d2}
  #dashboardPage .tile b{font-size:17px}
 }
 
+
+/* WIN WIN office redesign · editorial dashboard */
+#dashboardPage.seller{
+ --office-ink:#172b3b;--office-muted:#82919c;--office-line:#e6ebf0;
+ --office-canvas:#f3f6fa;--office-teal:#22b69b;
+ display:block;width:min(1360px,calc(100% - 38px));
+ margin:26px auto 44px;padding:24px;
+ border:1px solid #e4eaf0;border-radius:24px;
+ background:var(--office-canvas);
+ box-shadow:0 22px 65px rgba(20,39,61,.10);
+}
+#dashboardPage .seller-head{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:2px 3px 20px;margin:0 0 17px;border:0;
+}
+#dashboardPage .office-title-lockup{display:flex;align-items:center;gap:13px}
+#dashboardPage .office-title-symbol{
+ display:grid;place-items:center;width:47px;height:47px;border-radius:15px;
+ background:linear-gradient(145deg,#173b50,#245d65);color:#9de5d4;
+ font-size:22px;font-weight:900;box-shadow:0 8px 18px #18394a24;
+}
+#dashboardPage .seller-head h2{font-size:23px;font-weight:900;color:#1a3042;margin:0;line-height:1.35}
+#dashboardPage .seller-head p{font-size:10px;color:#85929d;margin:4px 0 0}
+#dashboardPage .office-title-separator{color:#27a98f;padding:0 4px}
+#dashboardPage .office-market-btn{border:1px solid #dfe6ec;background:#fff;border-radius:11px;padding:10px 15px;color:#354b5c}
+#dashboardPage .office-market-btn span{font-size:15px;margin-left:6px;color:#20a88e}
+#dashboardPage .office-welcome{
+ position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;
+ min-height:164px;padding:27px 32px;margin:0 0 20px;border-radius:19px;
+ color:#fff;background:linear-gradient(112deg,#142c40 0%,#1b4655 56%,#176e68 100%);
+ box-shadow:0 14px 30px rgba(19,54,69,.15);
+}
+#dashboardPage .office-welcome:before,#dashboardPage .office-welcome:after{
+ content:"";position:absolute;border:1px solid rgba(255,255,255,.09);border-radius:50%;pointer-events:none
+}
+#dashboardPage .office-welcome:before{width:280px;height:280px;left:8%;top:-180px}
+#dashboardPage .office-welcome:after{width:190px;height:190px;left:20%;bottom:-145px}
+#dashboardPage .office-welcome-copy{position:relative;z-index:1;max-width:660px}
+#dashboardPage .office-kicker{font-size:9px;font-weight:800;letter-spacing:2px;color:#8ce0cb}
+#dashboardPage .office-welcome h2{font-size:clamp(19px,2.4vw,27px);line-height:1.6;margin:7px 0 4px;color:#fff;font-weight:900}
+#dashboardPage .office-welcome p{font-size:11px;line-height:2;color:#c7d9de;margin:0}
+#dashboardPage .office-welcome-mark{position:relative;z-index:1;width:104px;height:104px;flex:0 0 104px;border:1px solid #ffffff35;border-radius:30px;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff1c,#ffffff08);transform:rotate(-8deg)}
+#dashboardPage .office-welcome-mark span{font-size:57px;font-weight:900;color:#b1eddf;opacity:.9}
+#dashboardPage .office-welcome-mark i{position:absolute;top:10px;right:13px;font-size:17px;color:#d9f7ed;font-style:normal}
+#dashboardPage #wwSellerPreviewBanner{
+ display:flex;align-items:center;gap:16px;padding:15px 18px!important;margin:0 0 20px!important;
+ border:1px solid #cfe7df!important;border-radius:14px!important;
+ background:#eaf6f2!important;box-shadow:none!important;
+}
+#dashboardPage #wwSellerPreviewBanner b{font-size:12px;color:#176d63}
+#dashboardPage #wwSellerPreviewBanner p{font-size:10px;line-height:1.9;color:#58716f}
+#dashboardPage #wwSellerPreviewBanner .btn{white-space:nowrap;border-radius:10px}
+#dashboardPage .dash{grid-template-columns:226px minmax(0,1fr);gap:19px;align-items:start}
+#dashboardPage .dash-nav{
+ position:sticky;top:90px;padding:15px 11px;border:0;border-radius:17px;
+ background:linear-gradient(165deg,#172e42,#1a3b4b 72%,#20565a);
+ box-shadow:0 12px 30px rgba(18,43,61,.15);height:max-content;
+}
+#dashboardPage .office-nav-caption{font-size:9px;font-weight:800;color:#8ca9b4;padding:7px 11px 9px;letter-spacing:.3px}
+#dashboardPage .dash-nav button{
+ display:flex;align-items:center;gap:11px;width:100%;min-height:44px;
+ margin:3px 0;padding:8px 10px;border:0;border-radius:10px;
+ background:transparent;color:#c1d0d7;text-align:right;font-size:10px;font-weight:600;
+ transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+#dashboardPage .dash-nav button:hover{background:#ffffff10;color:#fff;transform:translateX(-2px)}
+#dashboardPage .dash-nav button.active{
+ color:#fff;background:linear-gradient(100deg,#247b73,#239c88);
+ box-shadow:0 7px 16px #0b211f40,inset 0 0 0 1px #ffffff18;
+}
+#dashboardPage .office-nav-icon{
+ width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px;
+ border-radius:8px;background:#ffffff12;color:#a6e5d7;font-size:15px;
+}
+#dashboardPage .dash-nav button.active .office-nav-icon{background:#ffffff20;color:#fff}
+#dashboardPage .office-nav-divider{height:1px;background:#ffffff1a;margin:13px 8px}
+#dashboardPage .office-nav-foot{
+ display:flex;align-items:center;gap:8px;margin:17px 7px 2px;padding:12px 7px 2px;
+ border-top:1px solid #ffffff1a;color:#9eb4bd;font-size:9px
+}
+#dashboardPage .office-status-dot{width:7px;height:7px;border-radius:50%;background:#61d4a9;box-shadow:0 0 0 4px #61d4a91c}
+#dashboardPage .dash-main{min-width:0;padding:2px 1px}
+#dashboardPage .office-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 1px 15px}
+#dashboardPage .office-section-eyebrow{display:block;color:#1d9e89;font-size:8px;font-weight:900;letter-spacing:1.5px;margin-bottom:3px}
+#dashboardPage .office-section-heading h3,#dashboardPage .office-panel-heading h3{margin:0;color:#1c3446;font-size:17px;font-weight:900}
+#dashboardPage .office-section-heading p{margin:4px 0 0;color:#84929c;font-size:10px}
+#dashboardPage .office-preview-pill{display:flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #dce9e7;border-radius:30px;background:#fff;color:#5e7779;font-size:9px;white-space:nowrap}
+#dashboardPage .office-preview-pill i{width:6px;height:6px;border-radius:50%;background:#26b79a}
+#dashboardPage .office-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:14px}
+#dashboardPage .office-metric{
+ position:relative;min-width:0;min-height:142px;padding:16px 15px 13px;
+ border:1px solid #e5ebf0;border-radius:15px;background:#fff;
+ box-shadow:0 5px 16px rgba(25,48,70,.035);transition:transform .18s,box-shadow .18s
+}
+#dashboardPage .office-metric:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(25,48,70,.08)}
+#dashboardPage .office-metric-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;font-size:16px;margin-bottom:12px}
+#dashboardPage .office-metric-icon.teal{background:#e5f6f1;color:#16977f}
+#dashboardPage .office-metric-icon.blue{background:#eaf1fb;color:#4b78b8}
+#dashboardPage .office-metric-icon.amber{background:#fff4e4;color:#c58a36}
+#dashboardPage .office-metric-icon.violet{background:#f1edfb;color:#8a70bd}
+#dashboardPage .office-metric small{display:block;font-size:10px;color:#71818d;font-weight:700}
+#dashboardPage .office-metric b{display:block;font-size:23px;line-height:1.4;color:#20384a;margin:2px 0}
+#dashboardPage .office-metric em{display:block;font-size:8px;line-height:1.7;color:#9aa6af;font-style:normal}
+#dashboardPage .office-lower-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}
+#dashboardPage .office-panel{min-width:0;padding:19px;border:1px solid #e5ebf0;border-radius:16px;background:#fff;box-shadow:0 5px 16px rgba(25,48,70,.035)}
+#dashboardPage .office-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#dashboardPage .office-panel-heading h3{font-size:14px}
+#dashboardPage .office-panel-icon{width:34px;height:34px;border-radius:11px;background:#e8f6f2;color:#16977f;display:grid;place-items:center;font-size:16px}
+#dashboardPage .office-start-panel>p{font-size:9px;color:#87949d;margin:0 0 12px}
+#dashboardPage .office-start-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #edf1f4}
+#dashboardPage .office-step-number{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#edf5f4;color:#218b7b;font-size:11px;font-weight:900;flex:0 0 27px}
+#dashboardPage .office-start-row div{flex:1;min-width:0}
+#dashboardPage .office-start-row b{display:block;font-size:10px;color:#31495a}
+#dashboardPage .office-start-row small{display:block;font-size:8px;color:#94a0a9;margin-top:3px}
+#dashboardPage .office-row-arrow{color:#91a5a9;font-size:15px}
+#dashboardPage .office-quick-link{width:100%;display:flex;align-items:center;gap:10px;padding:12px 0;border:0;border-top:1px solid #edf1f4;background:transparent;text-align:right}
+#dashboardPage .office-quick-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:#edf5f4;color:#188e7d;font-size:15px;flex:0 0 31px}
+#dashboardPage .office-quick-link>span:nth-child(2){flex:1;min-width:0}
+#dashboardPage .office-quick-link b{display:block;font-size:10px;color:#31495a}
+#dashboardPage .office-quick-link small{display:block;font-size:8px;color:#94a0a9;margin-top:3px}
+#dashboardPage .office-quick-link i{font-style:normal;color:#82999d}
+#dashboardPage .office-quick-link:hover b,#dashboardPage .office-quick-link:hover i{color:#16977f}
+#dashboardPage .dash-main .seller-form{padding:20px;border:1px solid #e5ebf0;border-radius:16px;background:#fff;box-shadow:0 5px 16px rgba(25,48,70,.035)}
+#dashboardPage .dash-main .seller-form h3{font-size:14px;color:#20394b;font-weight:900}
+#dashboardPage .dash-main .seller-form>.note{font-size:10px;line-height:2}
+#dashboardPage .tiles{gap:10px;margin:15px 0}
+#dashboardPage .tile{min-height:94px;padding:14px;border:1px solid #e5ebf0;border-radius:13px;background:#fff}
+#dashboardPage .tile b{color:#20394b}
+#dashboardPage .table-wrap{overflow-x:auto;border:1px solid #e5ebf0;border-radius:12px}
+#dashboardPage .table{min-width:540px}
+#dashboardPage .table th{background:#f2f6f8;color:#667d8a}
+body.dark #dashboardPage.seller{--office-ink:#e7f0f3;--office-muted:#9aabb2;--office-line:#354a54;background:#121f29;border-color:#344852;box-shadow:0 20px 55px #0004}
+body.dark #dashboardPage .seller-head h2{color:#edf4f5}
+body.dark #dashboardPage .seller-head p{color:#a7b8bf}
+body.dark #dashboardPage .office-market-btn{background:#20343e;border-color:#3a505a;color:#e1ecef}
+body.dark #dashboardPage .office-welcome{background:linear-gradient(112deg,#102537,#173d4a 56%,#15564f)}
+body.dark #dashboardPage #wwSellerPreviewBanner{background:#193b37!important;border-color:#35675e!important}
+body.dark #dashboardPage #wwSellerPreviewBanner b{color:#9ce3d3}
+body.dark #dashboardPage #wwSellerPreviewBanner p{color:#b4c9c8}
+body.dark #dashboardPage .office-section-heading h3,body.dark #dashboardPage .office-panel-heading h3{color:#e6eff1}
+body.dark #dashboardPage .office-section-heading p,body.dark #dashboardPage .office-start-panel>p{color:#a2b3bb}
+body.dark #dashboardPage .office-preview-pill{background:#203640;border-color:#3b535d;color:#c0d0d4}
+body.dark #dashboardPage .office-metric,body.dark #dashboardPage .office-panel,body.dark #dashboardPage .dash-main .seller-form{background:#1b2e38;border-color:#354b55;box-shadow:none}
+body.dark #dashboardPage .office-metric small{color:#b5c5ca}
+body.dark #dashboardPage .office-metric b{color:#e1eff0}
+body.dark #dashboardPage .office-metric em,body.dark #dashboardPage .office-start-row small,body.dark #dashboardPage .office-quick-link small{color:#9aadb4}
+body.dark #dashboardPage .office-start-row,body.dark #dashboardPage .office-quick-link{border-color:#344a54}
+body.dark #dashboardPage .office-start-row b,body.dark #dashboardPage .office-quick-link b{color:#dce9eb}
+body.dark #dashboardPage .office-step-number,body.dark #dashboardPage .office-quick-icon,body.dark #dashboardPage .office-panel-icon{background:#24483f;color:#a3e6d6}
+body.dark #dashboardPage .dash-main .seller-form h3{color:#e1eff0}
+body.dark #dashboardPage .table th{background:#223943;color:#c3d2d7}
+@media(max-width:980px){
+ #dashboardPage .office-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dashboardPage .office-lower-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ #dashboardPage.seller{width:calc(100% - 20px);padding:14px;margin:13px auto 28px;border-radius:18px}
+ #dashboardPage .dash{grid-template-columns:1fr;gap:14px}
+ #dashboardPage .dash-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:10px}
+ #dashboardPage .office-nav-caption,#dashboardPage .office-nav-divider,#dashboardPage .office-nav-foot{grid-column:1/-1}
+ #dashboardPage .office-nav-caption{padding:4px 8px}
+ #dashboardPage .dash-nav button{min-height:42px;padding:7px;font-size:9px}
+ #dashboardPage .office-welcome{min-height:145px;padding:20px;border-radius:15px}
+ #dashboardPage .office-welcome-mark{width:75px;height:75px;flex-basis:75px;border-radius:22px}
+ #dashboardPage .office-welcome-mark span{font-size:42px}
+}
+@media(max-width:480px){
+ #dashboardPage .seller-head{align-items:flex-start;gap:8px}
+ #dashboardPage .office-title-symbol{width:40px;height:40px;border-radius:12px}
+ #dashboardPage .seller-head h2{font-size:20px}
+ #dashboardPage .seller-head p{font-size:9px}
+ #dashboardPage .office-market-btn{font-size:9px;padding:9px 10px}
+ #dashboardPage .office-welcome-mark{display:none}
+ #dashboardPage .office-welcome h2{font-size:19px}
+ #dashboardPage .office-welcome p{font-size:9px}
+ #dashboardPage .office-metric-grid{gap:8px}
+ #dashboardPage .office-metric{min-height:130px;padding:12px}
+ #dashboardPage .office-metric b{font-size:20px}
+ #dashboardPage .office-panel{padding:14px}
+}
+
 </style><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
@@ -403,7 +584,7 @@ body.dark #dashboardPage .ww-empty-icon{background:#23483f;color:#9ce5d2}
 </div>
 </div>
 </div></div>
-<div class="wrap seller hidden" id="dashboardPage"><div class="seller-head"><div><h2>دفتر من</h2><p>مدیریت ویترین و کارهای روزانه فروشگاه</p></div><button class="btn light" onclick="marketView()">بازگشت به بازار</button></div><div id="wwSellerPreviewBanner" class="note hidden" style="border:1px solid var(--teal);border-radius:12px;padding:14px;margin:12px 0"><div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>پیش‌نمایش دفتر فروشنده · مشاهده امکانات</b><p style="margin:6px 0 0">به دفتر فروشگاه خوش آمدی. می‌توانی بخش‌های مختلف، ویترین، مدیریت کالاها، انبار و سایر امکانات را بررسی کنی. برای فعال‌شدن امکان مدیریت و انتشار کالا، لازم است اطلاعات فروشندگی را تکمیل و مراحل بررسی را طی کنی.</p><p style="margin:6px 0 0">اگر مایل هستی ثبت‌نام فروشندگی را تکمیل کنی، از بخش پروفایل اقدام کن؛ مشاهده دفتر من نیازی به تکمیل اطلاعات ندارد.</p></div><button type="button" class="btn green" id="wwCompleteSellerRegistrationBtn" onclick="wwOpenProfile()">رفتن به پروفایل</button></div><p id="wwSellerApplicationStatus" class="note" style="margin:8px 0 0" aria-live="polite"></p></div><div class="dash"><aside class="dash-nav"><button class="active" onclick="dashTab('overview',this)">▦ نمای کلی مغازه</button><button onclick="dashTab('goods',this)">▤ ویترین</button><button onclick="dashTab('stock',this)">▥ انبار</button><button onclick="dashTab('orders',this)">🧾 سفارش‌ها</button><button onclick="dashTab('visits',this)">◉ بازدیدهای مغازه</button><button onclick="dashTab('reviews',this)">★ امتیاز و نظر مشتریان</button><button onclick="dashTab('profile',this)">⚙ مشخصات مغازه</button><button onclick="dashTab('support',this)">✉ پشتیبانی و تماس با مدیریت</button></aside><div class="dash-main" id="dashContent"></div></div></div>
+<div class="wrap seller hidden" id="dashboardPage"><div class="seller-head"><div class="office-title-lockup"><span class="office-title-symbol">W</span><div><h2>دفتر من</h2><p>پنل مدیریت فروشگاه <span class="office-title-separator">•</span> همه ابزارهای فروشگاه در یک نگاه</p></div></div><button class="btn light office-market-btn" onclick="marketView()"><span>←</span> بازگشت به بازار</button></div><div id="wwSellerPreviewBanner" class="note hidden" style="border:1px solid var(--teal);border-radius:12px;padding:14px;margin:12px 0"><div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>پیش‌نمایش دفتر فروشنده · مشاهده امکانات</b><p style="margin:6px 0 0">به دفتر فروشگاه خوش آمدی. می‌توانی بخش‌های مختلف، ویترین، مدیریت کالاها، انبار و سایر امکانات را بررسی کنی. برای فعال‌شدن امکان مدیریت و انتشار کالا، لازم است اطلاعات فروشندگی را تکمیل و مراحل بررسی را طی کنی.</p><p style="margin:6px 0 0">اگر مایل هستی ثبت‌نام فروشندگی را تکمیل کنی، از بخش پروفایل اقدام کن؛ مشاهده دفتر من نیازی به تکمیل اطلاعات ندارد.</p></div><button type="button" class="btn green" id="wwCompleteSellerRegistrationBtn" onclick="wwOpenProfile()">رفتن به پروفایل</button></div><p id="wwSellerApplicationStatus" class="note" style="margin:8px 0 0" aria-live="polite"></p></div><div class="office-welcome"><div class="office-welcome-copy"><span class="office-kicker">WIN WIN · SELLER SPACE</span><h2>همه‌چیز برای مدیریت فروشگاهت، یک‌جا.</h2><p>از ویترین و کالاها تا موجودی و ارتباط با خریداران؛ فضای کاری فروشگاهت اینجاست.</p></div><div class="office-welcome-mark"><span>W</span><i>✦</i></div></div><div class="dash"><aside class="dash-nav"><div class="office-nav-caption">فضای مدیریت</div><button class="active" onclick="dashTab('overview',this)"><span class="office-nav-icon">⌂</span><span>نمای کلی</span></button><button onclick="dashTab('goods',this)"><span class="office-nav-icon">▤</span><span>ویترین و کالاها</span></button><button onclick="dashTab('stock',this)"><span class="office-nav-icon">▥</span><span>انبار و موجودی</span></button><button onclick="dashTab('orders',this)"><span class="office-nav-icon">⇄</span><span>درخواست‌های خرید</span></button><button onclick="dashTab('visits',this)"><span class="office-nav-icon">◉</span><span>آمار بازدید</span></button><button onclick="dashTab('reviews',this)"><span class="office-nav-icon">☆</span><span>امتیاز و دیدگاه‌ها</span></button><div class="office-nav-divider"></div><div class="office-nav-caption">تنظیمات و ارتباط</div><button onclick="dashTab('profile',this)"><span class="office-nav-icon">⚙</span><span>مشخصات فروشگاه</span></button><button onclick="dashTab('support',this)"><span class="office-nav-icon">✉</span><span>پشتیبانی</span></button><div class="office-nav-foot"><span class="office-status-dot"></span><span>محیط پیش‌نمایش دفتر</span></div></aside><div class="dash-main" id="dashContent"></div></div></div>
 <footer><div class="wrap foot"><span>© وین‌وین · بازار تخصصی کناف</span><span>بازار فروشندگان مستقل</span><span><a href="admin.html">مرکز مدیریت (نسخه نمایشی)</a></span><span><a href="legal.html" target="_blank" rel="noopener">قوانین، قراردادها و حریم خصوصی</a></span></div></footer>
 <script>
 const stores={};
@@ -455,7 +636,7 @@ function wwSellerPreviewTab(tab,btn){
  const shell=(heading,desc,inner)=>'<section class="seller-form" style="background:var(--card)"><h3>'+heading+'</h3><p class="note">'+desc+'</p>'+inner+'</section>';
  const empty='<div class="ww-empty-state compact"><div class="ww-empty-icon">⌁</div><b>هنوز داده‌ای ثبت نشده است</b><p>این بخش پس از فعال‌سازی فروشگاه و ثبت اطلاعات واقعی تکمیل می‌شود.</p></div>';
  let body='';
- if(tab==='overview')body=shell('نمای کلی فروشگاه','در این صفحه خلاصه وضعیت فروشگاه، کالاها و فعالیت‌های آن را می‌بینی.','<div class="tiles"><div class="tile"><small>تعداد کالاها</small><b>—</b></div><div class="tile"><small>بازدیدها</small><b>—</b></div><div class="tile"><small>درخواست‌های خرید</small><b>—</b></div><div class="tile"><small>امتیاز فروشگاه</small><b>—</b></div></div><p class="note">کارت‌های آماری فقط پس از شروع فعالیت و ثبت داده واقعی مقدار می‌گیرند.</p>');
+ if(tab==='overview')body='<div class="office-section-heading"><div><span class="office-section-eyebrow">YOUR STORE AT A GLANCE</span><h3>نمای کلی فروشگاه</h3><p>وضعیت بخش‌های اصلی فروشگاهت را از اینجا دنبال کن.</p></div><span class="office-preview-pill"><i></i> پیش‌نمایش</span></div><div class="office-metric-grid"><div class="office-metric"><span class="office-metric-icon teal">▤</span><small>کالاهای ویترین</small><b>—</b><em>پس از ثبت کالا نمایش داده می‌شود</em></div><div class="office-metric"><span class="office-metric-icon blue">◉</span><small>بازدید فروشگاه</small><b>—</b><em>آمار پس از فعال‌شدن ثبت بازدید</em></div><div class="office-metric"><span class="office-metric-icon amber">⇄</span><small>درخواست‌های خرید</small><b>—</b><em>درخواست‌های دریافتی اینجا می‌آیند</em></div><div class="office-metric"><span class="office-metric-icon violet">☆</span><small>امتیاز فروشگاه</small><b>—</b><em>پس از ثبت دیدگاه مشتریان</em></div></div><div class="office-lower-grid"><section class="office-panel office-start-panel"><div class="office-panel-heading"><div><span class="office-section-eyebrow">GET STARTED</span><h3>از اینجا شروع کن</h3></div><span class="office-panel-icon">✦</span></div><p>برای ساخت ویترین حرفه‌ای، این بخش‌ها را به‌ترتیب تکمیل کن.</p><div class="office-start-row"><span class="office-step-number">۱</span><div><b>تکمیل مشخصات فروشگاه</b><small>نام، راه‌های ارتباطی و معرفی فروشگاه</small></div><span class="office-row-arrow">←</span></div><div class="office-start-row"><span class="office-step-number">۲</span><div><b>طراحی هویت بصری</b><small>انتخاب لوگو، تصویر سردر و ظاهر ویترین</small></div><span class="office-row-arrow">←</span></div><div class="office-start-row"><span class="office-step-number">۳</span><div><b>افزودن کالاها</b><small>ثبت تصویر، مشخصات، قیمت و موجودی</small></div><span class="office-row-arrow">←</span></div></section><section class="office-panel office-side-panel"><div class="office-panel-heading"><div><span class="office-section-eyebrow">TOOLS & SUPPORT</span><h3>دسترسی سریع</h3></div><span class="office-panel-icon">⌘</span></div><button class="office-quick-link" onclick="dashTab('goods',document.querySelector('.dash-nav button[onclick*=\'goods\']'))"><span class="office-quick-icon">▤</span><span><b>مدیریت ویترین</b><small>مشاهده و مدیریت کالاها</small></span><i>←</i></button><button class="office-quick-link" onclick="dashTab('stock',document.querySelector('.dash-nav button[onclick*=\'stock\']'))"><span class="office-quick-icon">▥</span><span><b>انبار و موجودی</b><small>بررسی وضعیت موجودی کالاها</small></span><i>←</i></button><button class="office-quick-link" onclick="dashTab('support',document.querySelector('.dash-nav button[onclick*=\'support\']'))"><span class="office-quick-icon">✉</span><span><b>ارتباط با پشتیبانی</b><small>راهنمایی و پیگیری درخواست‌ها</small></span><i>←</i></button></section></div>';
  if(tab==='goods')body=shell('ویترین و کاتالوگ کالاها','ساختار هر کارت کالا در بازار و صفحه اختصاصی فروشگاه به این شکل خواهد بود.','<div class="tiles"><div class="tile"><small>تصویر کالا</small><b>جایگاه تصویر</b></div><div class="tile"><small>عنوان و دسته‌بندی</small><b>نام کالا</b></div><div class="tile"><small>قیمت و واحد فروش</small><b>قیمت / واحد</b></div><div class="tile"><small>موجودی و وضعیت</small><b>وضعیت موجودی</b></div></div><p class="note">در فرم واقعی ثبت کالا، مشخصات فنی، برند، توضیحات، نحوه فروش، تخفیف و تصاویر هم ثبت می‌شوند.</p>'+empty);
  if(tab==='stock')body=shell('انبار و موجودی','در این قسمت وضعیت موجودی کالاهای خودت را یکجا مشاهده می‌کنی.','<div class="table-wrap"><table class="table"><tr><th>کالا</th><th>مقدار موجودی</th><th>واحد</th><th>وضعیت</th><th>آخرین تأیید</th></tr></table></div>'+empty);
  if(tab==='orders')body=shell('درخواست‌های خرید','درخواست‌هایی که خریداران با رضایت خود برای فروشگاهت ارسال می‌کنند، اینجا قابل مشاهده خواهند بود.','<ol><li>مشاهده اقلام و تعداد درخواستی</li><li>بررسی درخواست و اطلاعات تماس مجاز</li><li>تماس مستقیم با خریدار برای هماهنگی</li></ol><p class="note">درخواست خرید به‌تنهایی سفارش قطعی یا رزرو کالا نیست.</p>'+empty);
