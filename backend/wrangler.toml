@@ -6,7 +6,9 @@ compatibility_date = "2026-12-19"
 # 1) Create a Cloudflare D1 database and replace the placeholder database_id.
 # 2) Apply backend/migrations/0001_purchase_requests.sql.
 # 3) Set ALLOWED_ORIGINS to the exact production site origin(s).
-# 4) Configure the chosen authentication provider and encryption secrets.
+# 4) Configure authentication/encryption secrets and session settings.
+# 5) After choosing an SMS vendor, set SMS_PROVIDER and add its adapter; store
+#    API credentials only with `wrangler secret put`, never in this file.
 # Never commit credentials, tokens, private keys, or encryption keys.
 
 [vars]
