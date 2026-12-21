@@ -413,6 +413,18 @@ body.dark #dashboardPage .table th{background:#223943;color:#c3d2d7}
  #dashboardPage .office-panel{padding:14px}
 }
 
+
+/* WIN WIN · distinct visual identity for seller workspace sections */
+.office-section-hero{--hero-a:#087d68;--hero-b:#42b99a;--hero-ink:#fff;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:174px;margin:0 0 17px;padding:24px 28px;border:1px solid rgba(255,255,255,.13);border-radius:20px;color:var(--hero-ink);background:linear-gradient(112deg,var(--hero-a),var(--hero-b));box-shadow:0 14px 32px color-mix(in srgb,var(--hero-a) 18%,transparent)}
+.office-section-hero:before,.office-section-hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.16);border-radius:50%;pointer-events:none}
+.office-section-hero:before{width:280px;height:280px;left:8%;top:-175px}.office-section-hero:after{width:190px;height:190px;left:19%;bottom:-145px}
+.office-hero-copy{position:relative;z-index:2;max-width:670px}.office-hero-kicker{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.76);font-size:9px;font-weight:900;letter-spacing:1.5px}.office-hero-kicker:before{content:"";width:19px;height:2px;border-radius:4px;background:rgba(255,255,255,.75)}
+.office-hero-copy h2{margin:8px 0 5px;color:#fff;font-size:clamp(20px,2.4vw,27px);font-weight:900;line-height:1.5}.office-hero-copy p{margin:0;max-width:570px;color:rgba(255,255,255,.84);font-size:11px;line-height:2}.office-hero-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:13px;color:rgba(255,255,255,.78);font-size:9px}.office-hero-meta span{display:inline-flex;align-items:center;gap:6px}.office-hero-meta i{width:6px;height:6px;border-radius:50%;background:#c8f7df;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.office-hero-visual{position:relative;flex:0 0 142px;width:142px;height:126px;display:grid;place-items:center}.office-hero-orbit{position:absolute;width:118px;height:118px;border:1px solid rgba(255,255,255,.28);border-radius:38px;transform:rotate(35deg);background:rgba(255,255,255,.07);box-shadow:inset 0 0 30px rgba(255,255,255,.07)}.office-hero-orbit:before,.office-hero-orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.2);border-radius:50%}.office-hero-orbit:before{inset:13px}.office-hero-orbit:after{inset:28px}.office-hero-symbol{position:relative;z-index:1;width:70px;height:70px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.36);border-radius:23px;background:rgba(255,255,255,.17);color:#fff;font-size:34px;font-weight:700;box-shadow:0 12px 25px rgba(0,0,0,.13);backdrop-filter:blur(8px)}.office-hero-spark{position:absolute;top:8px;right:13px;color:#e5ffd5;font-size:23px}.office-hero-mini{position:absolute;bottom:2px;left:0;padding:6px 10px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:rgba(8,42,37,.2);color:#fff;font-size:8px;font-weight:800;backdrop-filter:blur(8px)}
+.office-section-hero.tone-goods{--hero-a:#075c50;--hero-b:#21a987}.office-section-hero.tone-stock{--hero-a:#536d22;--hero-b:#a1b94a}.office-section-hero.tone-orders{--hero-a:#075d69;--hero-b:#23a8a0}.office-section-hero.tone-visits{--hero-a:#176b61;--hero-b:#56bca5}.office-section-hero.tone-reviews{--hero-a:#466b45;--hero-b:#9aaf58}.office-section-hero.tone-profile{--hero-a:#164f43;--hero-b:#369b78}.office-section-hero.tone-support{--hero-a:#23665a;--hero-b:#71b99b}
+#dashboardPage .office-section-hero+.seller-form{margin-top:0}#dashboardPage .office-section-hero+.section-head{margin-top:0}
+body.dark #dashboardPage .office-section-hero{border-color:rgba(255,255,255,.12);box-shadow:0 16px 34px rgba(0,0,0,.2)}
+@media(max-width:620px){.office-section-hero{min-height:145px;padding:18px 17px;border-radius:16px;gap:8px}.office-hero-copy h2{font-size:19px}.office-hero-copy p{font-size:10px}.office-hero-visual{flex-basis:88px;width:88px;height:100px}.office-hero-orbit{width:82px;height:82px;border-radius:27px}.office-hero-symbol{width:53px;height:53px;border-radius:17px;font-size:26px}.office-hero-spark{top:0;right:0}.office-hero-mini{left:-3px;bottom:0;font-size:7px;padding:5px 7px}.office-hero-meta{margin-top:8px;gap:8px}}
 </style><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
@@ -584,6 +596,19 @@ function wwSellerPreviewView(){
  wwRefreshSellerApplicationStatus();
  wwSellerPreviewTab('overview',document.querySelector('.dash-nav button'));window.scrollTo(0,0)
 }
+
+function wwOfficeSectionHero(tab,title){
+ const info={
+  goods:['PRODUCT SHOWCASE','ثبت و مدیریت کالاها','کاتالوگ فروشگاهت را منظم، کامل و آماده نمایش در بازار نگه دار.','▤','کاتالوگ کالا'],
+  stock:['INVENTORY CONTROL','انبار و موجودی','موجودی کالاها را یکجا ببین و وضعیت هر قلم را با دقت مدیریت کن.','▥','کنترل موجودی'],
+  orders:['BUYER REQUESTS','درخواست‌های خرید','درخواست‌های دریافتی را بررسی کن و برای هماهنگی مستقیم با خریدار اقدام کن.','⇄','ارتباط با خریدار'],
+  visits:['STORE INSIGHTS','آمار بازدید و ارتباط','نمایی روشن از دیده‌شدن فروشگاه و توجه خریداران به کالاهایت داشته باش.','◉','گزارش عملکرد'],
+  reviews:['CUSTOMER VOICE','امتیاز و نظر مشتریان','بازخوردهای واقعی مشتریان به شناخت بهتر کیفیت خدمات فروشگاه کمک می‌کند.','☆','صدای مشتری'],
+  profile:['STORE IDENTITY','مشخصات و هویت فروشگاه','اطلاعات تماس و ظاهر اختصاصی ویترین فروشگاهت را مدیریت کن.','⚙','هویت فروشگاه'],
+  support:['WIN WIN CARE','پشتیبانی و خدمات ویژه','برای راهنمایی، پیگیری مشکلات و ارتباط با تیم پشتیبانی از این بخش استفاده کن.','✉','مرکز پشتیبانی']
+ }[tab]||['SELLER WORKSPACE',title,'ابزارهای مدیریت فروشگاه در یک فضای یکپارچه.','✦','دفتر فروشگاه'];
+ return '<section class="office-section-hero tone-'+tab+'"><div class="office-hero-copy"><span class="office-hero-kicker">'+info[0]+'</span><h2>'+info[1]+'</h2><p>'+info[2]+'</p><div class="office-hero-meta"><span><i></i> فضای اختصاصی فروشگاه</span><span>'+info[4]+'</span></div></div><div class="office-hero-visual" aria-hidden="true"><span class="office-hero-orbit"></span><span class="office-hero-symbol">'+info[3]+'</span><span class="office-hero-spark">✦</span><span class="office-hero-mini">WIN WIN · OFFICE</span></div></section>';
+}
 function wwSellerPreviewTab(tab,btn){
  document.querySelectorAll('.dash-nav button').forEach(b=>b.classList.toggle('active',b===btn));
  const c=document.getElementById('dashContent');if(!c)return;
@@ -599,7 +624,7 @@ function wwSellerPreviewTab(tab,btn){
  if(tab==='reviews')body=shell('امتیاز و نظر مشتریان','پس از دریافت بازخورد واقعی، میانگین امتیاز و دیدگاه‌های منتشرشده را در این قسمت می‌بینی.','<div class="tiles"><div class="tile"><small>میانگین امتیاز</small><b>—</b></div><div class="tile"><small>تعداد دیدگاه‌ها</small><b>—</b></div></div>'+empty);
  if(tab==='profile')body=shell('مشخصات و هویت فروشگاه','اطلاعات هویتی و نمای ظاهری فروشگاه در این قسمت مدیریت می‌شود.','<div class="table-wrap"><table class="table"><tr><th>بخش</th><th>جزئیات قابل تنظیم پس از فعال‌سازی</th></tr><tr><td>نام و معرفی فروشگاه</td><td>نام تجاری، توضیحات و شعار کوتاه</td></tr><tr><td>هویت بصری</td><td>لوگو، تصویر سردر، بنر و رنگ‌های فروشگاه</td></tr><tr><td>اطلاعات تماس</td><td>شماره تماس، نشانی و محدوده فعالیت</td></tr><tr><td>ساعات کاری</td><td>روزها و ساعت پاسخ‌گویی</td></tr></table></div>'+empty);
  if(tab==='support')body=shell('پشتیبانی و خدمات ویژه','برای راهنمایی، پیشنهاد، درخواست تبلیغات و خدمات ویژه، پس از فعال‌سازی از این بخش با مدیریت ارتباط می‌گیری.','<ul><li>پرسش و راهنمایی</li><li>گزارش مشکل فنی</li><li>پیشنهاد و انتقاد</li><li>درخواست تبلیغات و خدمات ویژه</li></ul>'+empty);
- c.innerHTML='<h3 style="margin:0 0 14px">'+(title[tab]||'پیش‌نمایش دفتر فروشنده')+'</h3>'+body;
+ c.innerHTML=(tab==='overview'?'':wwOfficeSectionHero(tab,title[tab]||'پیش‌نمایش دفتر فروشنده'))+body;
 }
 let wwSelectedRegisterRole=null;
 function switchAuthMode(mode){
@@ -803,7 +828,7 @@ function dashTab(tab,btn){
  if(tab==='visits')body='<div class="tiles"><div class="tile"><small>بازدید امروز</small><b>۰</b></div><div class="tile"><small>بازدید این هفته</small><b>۰</b></div><div class="tile"><small>بازدید این ماه</small><b>۰</b></div><div class="tile"><small>تماس‌ها</small><b>۰</b></div></div>'+empty;
  if(tab==='reviews')body='<div class="tiles"><div class="tile"><small>میانگین امتیاز</small><b>—</b></div><div class="tile"><small>تعداد نظرها</small><b>۰</b></div></div>'+empty;
  if(tab==='support')body='<p class="note">برای ارتباط با پشتیبانی وین‌وین، ابتدا نام کاربری حساب خودت را وارد کن.</p><div class="seller-form" style="background:var(--card)"><div class="ww-support-entry"><span style="font-size:28px">☎</span><div><b>مرکز پشتیبانی وین‌وین</b><p class="note">پیگیری پرسش‌ها، مشکلات فنی، پیشنهادها و درخواست خدمات ویژه</p></div><button type="button" class="btn green" onclick="wwOpenSupport(\'seller\')">ورود به پشتیبانی</button></div></div>'; if(tab==='profile')body='<p class="note">اطلاعات مغازه را از بخش مشخصات فروشگاه تکمیل کن. هنوز اطلاعاتی برای نمایش ذخیره نشده است.</p><table class="table"><tr><th>عنوان</th><th>اطلاعات</th></tr><tr><td>نام مغازه</td><td>'+safeText(shop.name||'ثبت نشده')+'</td></tr><tr><td>توضیحات</td><td>'+safeText(shop.desc||'ثبت نشده')+'</td></tr><tr><td>موقعیت</td><td>'+((shop.latitude&&shop.longitude)?'ثبت شده':'ثبت نشده')+'</td></tr></table>';
- c.innerHTML='<div class="section-head"><h2 style="font-size:16px">'+title+'</h2><span class="note">اطلاعات واقعی فروشگاه پس از ثبت توسط خودت نمایش داده می‌شود.</span></div>'+body;
+ c.innerHTML=(tab==='overview'?'<div class="section-head"><h2 style="font-size:16px">'+title+'</h2><span class="note">اطلاعات واقعی فروشگاه پس از ثبت توسط خودت نمایش داده می‌شود.</span></div>':wwOfficeSectionHero(tab,title))+body;
 }
 function wwSubmitSupportMessage(){
  const subject=document.getElementById('wwSupportSubject').value.trim(),message=document.getElementById('wwSupportMessage').value.trim();
