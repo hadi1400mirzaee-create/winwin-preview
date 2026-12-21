@@ -40,7 +40,7 @@ export default {
         service: "winwin-api",
         status: "scaffold-only",
         authentication_enabled: false,
-        sms_adapter_ready: true,
+        sms_adapter_contract_available: true,
         sms_provider_configured: false,
         purchase_requests_enabled: false
       }, 200, cors);
