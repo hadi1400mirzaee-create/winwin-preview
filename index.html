@@ -242,7 +242,7 @@ body.dark .cta{background:#1b3a38;border-color:#315c54}body.dark .cta h2{color:#
 </div>
 </div>
 </div></div>
-<div class="wrap seller hidden" id="dashboardPage"><div class="seller-head"><div><h2>دفتر من</h2><p>مدیریت ویترین و کارهای روزانه فروشگاه</p></div><button class="btn light" onclick="marketView()">بازگشت به بازار</button></div><div id="wwSellerPreviewBanner" class="note hidden" style="border:1px solid var(--teal);border-radius:12px;padding:14px;margin:12px 0"><b>حالت آشنایی با دفتر فروشنده · فقط مشاهده</b><p style="margin:6px 0 0">این نسخه برای آشنایی با بخش‌های فروشگاه است. در این حالت هیچ اطلاعاتی ثبت، ویرایش یا حذف نمی‌شود و هیچ کالایی به بازار اضافه نخواهد شد.</p></div><div class="dash"><aside class="dash-nav"><button class="active" onclick="dashTab('overview',this)">▦ نمای کلی مغازه</button><button onclick="dashTab('goods',this)">▤ ویترین</button><button onclick="dashTab('stock',this)">▥ انبار</button><button onclick="dashTab('orders',this)">🧾 سفارش‌ها</button><button onclick="dashTab('visits',this)">◉ بازدیدهای مغازه</button><button onclick="dashTab('reviews',this)">★ امتیاز و نظر مشتریان</button><button onclick="dashTab('profile',this)">⚙ مشخصات مغازه</button><button onclick="dashTab('support',this)">✉ پشتیبانی و تماس با مدیریت</button></aside><div class="dash-main" id="dashContent"></div></div></div>
+<div class="wrap seller hidden" id="dashboardPage"><div class="seller-head"><div><h2>دفتر من</h2><p>مدیریت ویترین و کارهای روزانه فروشگاه</p></div><button class="btn light" onclick="marketView()">بازگشت به بازار</button></div><div id="wwSellerPreviewBanner" class="note hidden" style="border:1px solid var(--teal);border-radius:12px;padding:14px;margin:12px 0"><div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>حالت آشنایی با دفتر فروشنده · فقط مشاهده</b><p style="margin:6px 0 0">ساختار بخش‌های فروشگاه را بررسی کن. تا تکمیل مراحل و تأیید مدیریت، امکان ثبت، ویرایش یا حذف اطلاعات و انتشار کالا وجود ندارد.</p></div><button type="button" class="btn green" id="wwCompleteSellerRegistrationBtn" onclick="wwContinueSellerRegistration()">تکمیل ثبت‌نام فروشندگی</button></div><p id="wwSellerApplicationStatus" class="note" style="margin:8px 0 0" aria-live="polite"></p></div><div class="dash"><aside class="dash-nav"><button class="active" onclick="dashTab('overview',this)">▦ نمای کلی مغازه</button><button onclick="dashTab('goods',this)">▤ ویترین</button><button onclick="dashTab('stock',this)">▥ انبار</button><button onclick="dashTab('orders',this)">🧾 سفارش‌ها</button><button onclick="dashTab('visits',this)">◉ بازدیدهای مغازه</button><button onclick="dashTab('reviews',this)">★ امتیاز و نظر مشتریان</button><button onclick="dashTab('profile',this)">⚙ مشخصات مغازه</button><button onclick="dashTab('support',this)">✉ پشتیبانی و تماس با مدیریت</button></aside><div class="dash-main" id="dashContent"></div></div></div>
 <footer><div class="wrap foot"><span>© وین‌وین · بازار تخصصی کناف</span><span>بازار فروشندگان مستقل</span><span><a href="admin.html">مرکز مدیریت (نسخه نمایشی)</a></span><span><a href="legal.html" target="_blank" rel="noopener">قوانین، قراردادها و حریم خصوصی</a></span></div></footer>
 <script>
 const stores={};
@@ -255,11 +255,32 @@ function dashboardView(){
  document.getElementById('marketPage').classList.add('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.add('hidden');document.getElementById('dashboardPage').classList.remove('hidden');
  document.getElementById('dashboardPage').dataset.preview='false';dashTab('overview',document.querySelector('.dash-nav button'));window.scrollTo(0,0)
 }
+function wwRefreshSellerApplicationStatus(){
+ let app={};try{app=JSON.parse(localStorage.getItem('ww-seller-application')||'{}')}catch(e){}
+ const btn=document.getElementById('wwCompleteSellerRegistrationBtn'),status=document.getElementById('wwSellerApplicationStatus');
+ if(app.status==='pending-review'){
+  if(btn){btn.disabled=true;btn.textContent='درخواست ثبت شده'}
+  if(status)status.textContent='درخواست تکمیل ثبت‌نام در پیش‌نمایش این مرورگر ثبت شده و در انتظار بررسی است. فعال‌سازی واقعی پس از اتصال سامانه به سرور و فرایند بررسی انجام می‌شود.';
+ }else{
+  if(btn){btn.disabled=false;btn.textContent='تکمیل ثبت‌نام فروشندگی'}
+  if(status)status.textContent='هر زمان آماده بودی، از همین‌جا مشخصات فروشگاه و پذیرش مقررات را تکمیل کن.';
+ }
+}
+function wwContinueSellerRegistration(){
+ if(localStorage.getItem('ww-role')!=='seller'){alert('ابتدا باید با حساب فروشنده وارد شوی.');return}
+ let app={};try{app=JSON.parse(localStorage.getItem('ww-seller-application')||'{}')}catch(e){}
+ if(app.status==='pending-review'){alert('درخواست تکمیل ثبت‌نام قبلاً ثبت شده و در انتظار بررسی است.');return}
+ showRegister('onboarding');
+ const fields={sellerFirstName:app.firstName||'',sellerLastName:app.lastName||'',sellerPhone:app.phone||localStorage.getItem('ww-account-phone')||'',sellerEmail:app.email||'',sellerShopName:app.shopName||'',sellerShopAddress:app.address||''};
+ Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value});
+ wwSignupShow(3);
+}
 function wwSellerPreviewView(){
  if(localStorage.getItem('ww-role')!=='seller')return marketView();
  localStorage.setItem('ww-seller-preview','true');
  document.getElementById('marketPage').classList.add('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.add('hidden');document.getElementById('dashboardPage').classList.remove('hidden');
  document.getElementById('dashboardPage').dataset.preview='true';document.getElementById('wwSellerPreviewBanner')?.classList.remove('hidden');
+ wwRefreshSellerApplicationStatus();
  wwSellerPreviewTab('overview',document.querySelector('.dash-nav button'));window.scrollTo(0,0)
 }
 function wwSellerPreviewTab(tab,btn){
@@ -374,7 +395,8 @@ function wwSubmitSellerApplication(){
  if(!app.shopName){document.getElementById('wwSellerSubmitMessage').textContent='ابتدا مشخصات فروشگاه را تکمیل کن.';wwSignupShow(3);return}
  app.acceptedAt=new Date().toISOString();app.acceptance={terms:'0.1-draft',privacy:'0.1-draft',seller:'0.1-draft',adsOptIn:document.getElementById('acceptAds').checked};
  app.status='pending-review';localStorage.setItem('ww-seller-application',JSON.stringify(app));
- document.getElementById('wwSellerSubmitMessage').textContent='درخواست در پیش‌نمایش این مرورگر ثبت شد؛ فعال‌سازی واقعی فروشندگی و بررسی مدارک هنوز به زیرساخت سرور و فرایند بررسی متصل نشده است. تا آن زمان دفتر فروشنده فعال نمی‌شود.';
+ document.getElementById('wwSellerSubmitMessage').textContent='درخواست تکمیل ثبت‌نام در پیش‌نمایش این مرورگر ثبت شد. فعال‌سازی واقعی فروشندگی پس از اتصال سرور و بررسی مدیریت انجام می‌شود.';
+ setTimeout(()=>wwSellerPreviewView(),900);
 }
 async function loginUser(){
  const username=document.getElementById('loginUsername').value.trim(),password=document.getElementById('loginPassword').value,msg=document.getElementById('loginMessage');
