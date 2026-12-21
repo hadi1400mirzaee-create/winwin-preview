@@ -276,7 +276,7 @@ function wwRefreshSellerApplicationStatus(){
 }
 function wwContinueSellerRegistration(){
  if(localStorage.getItem('ww-role')!=='seller'){alert('ابتدا باید با حساب فروشنده وارد شوی.');return}
- let app={};try{app=JSON.parse(localStorage.getItem('ww-seller-application')||'{}')}catch(e){}
+ let app=wwGetCurrentSellerApplication();
  if(app.status==='pending-review'){alert('درخواست تکمیل ثبت‌نام قبلاً ثبت شده و در انتظار بررسی است.');return}
  showRegister('onboarding');
  const fields={sellerFirstName:app.firstName||'',sellerLastName:app.lastName||'',sellerPhone:app.phone||'',sellerEmail:app.email||'',sellerShopName:app.shopName||'',sellerShopAddress:app.address||''};
@@ -402,7 +402,7 @@ function wwSellerDetailsContinue(){
 }
 function wwSubmitSellerApplication(){
  const ids=['acceptTerms','acceptPrivacy','acceptSeller'];if(ids.some(id=>!document.getElementById(id).checked)){document.getElementById('wwSellerSubmitMessage').textContent='برای ادامه، هر سه مورد الزامی را جداگانه مطالعه و تأیید کن.';return}
- let app={};try{app=JSON.parse(localStorage.getItem('ww-seller-application')||'{}')}catch(e){}
+ let app=wwGetCurrentSellerApplication();
  if(!app.shopName){document.getElementById('wwSellerSubmitMessage').textContent='ابتدا مشخصات فروشگاه را تکمیل کن.';wwSignupShow(3);return}
  app.acceptedAt=new Date().toISOString();app.acceptance={terms:'0.1-draft',privacy:'0.1-draft',seller:'0.1-draft',adsOptIn:document.getElementById('acceptAds').checked};
  app.status='pending-review';wwSetCurrentSellerApplication(app);
