@@ -1,16 +1,29 @@
 PRAGMA foreign_keys = ON;
 
--- Authentication foundation. No OTP or password data is accepted until the
--- Worker implementation, D1 binding, secrets and SMS adapter are configured.
+-- Phone number is the username. Plaintext phone identifiers are not duplicated
+-- in the credentials table; users.phone_lookup_hash is the unique lookup key.
 CREATE TABLE IF NOT EXISTS user_credentials (
   user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-  username TEXT NOT NULL,
-  username_normalized TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
   password_hash_algorithm TEXT NOT NULL,
   password_changed_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
+
+-- Registration is finalized only after successful phone OTP verification.
+CREATE TABLE IF NOT EXISTS pending_registrations (
+  id TEXT PRIMARY KEY,
+  phone_e164_encrypted TEXT NOT NULL,
+  phone_lookup_hash TEXT NOT NULL UNIQUE,
+  phone_key_version TEXT NOT NULL,
+  password_hash TEXT NOT NULL,
+  password_hash_algorithm TEXT NOT NULL,
+  role TEXT NOT NULL CHECK (role IN ('seller', 'worker', 'user')),
+  expires_at TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE INDEX IF NOT EXISTS idx_pending_registrations_expiry
+  ON pending_registrations(expires_at);
 
 CREATE TABLE IF NOT EXISTS phone_verification_challenges (
   id TEXT PRIMARY KEY,
@@ -23,10 +36,17 @@ CREATE TABLE IF NOT EXISTS phone_verification_challenges (
   attempts INTEGER NOT NULL DEFAULT 0 CHECK (attempts >= 0),
   max_attempts INTEGER NOT NULL DEFAULT 5 CHECK (max_attempts BETWEEN 1 AND 10),
   consumed_at TEXT,
+  locked_at TEXT,
+  delivery_status TEXT NOT NULL DEFAULT 'pending'
+    CHECK (delivery_status IN ('pending', 'sent', 'failed')),
+  provider_message_id TEXT,
+  request_ip_hash TEXT,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 CREATE INDEX IF NOT EXISTS idx_phone_challenges_lookup_created
   ON phone_verification_challenges(phone_lookup_hash, purpose, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_phone_challenges_expiry
+  ON phone_verification_challenges(expires_at);
 
 CREATE TABLE IF NOT EXISTS legal_acceptances (
   id TEXT PRIMARY KEY,
