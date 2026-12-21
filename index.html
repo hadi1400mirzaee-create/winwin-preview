@@ -134,6 +134,56 @@ body.dark .cta{background:#1b3a38;border-color:#315c54}body.dark .cta h2{color:#
 </div>
 </div>
 <div id="registerFormBox" class="hidden">
+<div class="seller-form" id="wwSignupWizard">
+<div class="note" style="color:var(--teal);font-weight:700">ثبت‌نام مرحله‌ای · حساب اولیه و رایگان</div>
+<div id="wwSignupStage1">
+<h3>مرحله ۱ از ۲ · شماره موبایل</h3>
+<p class="note">شماره موبایل خودت را وارد کن. پس از اتصال سرویس پیامکی، کد تأیید به همین شماره ارسال می‌شود.</p>
+<label for="wwSignupPhone">شماره موبایل</label><input id="wwSignupPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷">
+<p class="note" style="color:#d39a45">ارسال و تأیید پیامک هنوز به سرویس پیامکی متصل نشده است. برای جلوگیری از تأیید ساختگی، فعلاً فقط پیش‌نمایش محلی در دسترس است و شماره تأییدشده محسوب نمی‌شود.</p>
+<button type="button" class="btn green" onclick="wwSignupContinuePreview()">ادامه در نسخه پیش‌نمایش</button>
+</div>
+<div id="wwSignupStage2" class="hidden">
+<h3>مرحله ۲ از ۲ · ساخت حساب اولیه</h3>
+<p class="note">این حساب فقط امکان ورود و مشاهده بازار را دارد. هیچ دسترسی مدیریتی یا فروشندگی با آن فعال نمی‌شود.</p>
+<div class="form-grid">
+<div><label for="registerUsername">نام کاربری *</label><input id="registerUsername" autocomplete="username" placeholder="۴ تا ۲۴ نویسه انگلیسی، عدد یا . _ -" oninput="updateRegisterSubmit()"></div>
+<div><label for="registerPassword">رمز عبور *</label><input id="registerPassword" type="password" autocomplete="new-password" placeholder="حداقل ۸ نویسه" oninput="updateRegisterSubmit()"></div>
+<div><label for="registerPasswordConfirm">تکرار رمز عبور *</label><input id="registerPasswordConfirm" type="password" autocomplete="new-password" placeholder="تکرار رمز عبور" oninput="updateRegisterSubmit()"></div>
+</div>
+<button type="button" class="btn green" id="completeRegisterBtn" disabled onclick="completeRegistration()">ساخت حساب اولیه و ورود به بازار</button>
+</div>
+<div id="wwSellerStage3" class="hidden">
+<h3>مرحله ۳ · مشخصات فروشنده و فروشگاه</h3>
+<p class="note">این مرحله اختیاری است. می‌توانی فعلاً به بازار برگردی و هر زمان خواستی ثبت فروشگاه را ادامه بدهی.</p>
+<div class="form-grid">
+<div><label for="sellerFirstName">نام *</label><input id="sellerFirstName" autocomplete="given-name" placeholder="نام"></div>
+<div><label for="sellerLastName">نام خانوادگی *</label><input id="sellerLastName" autocomplete="family-name" placeholder="نام خانوادگی"></div>
+<div><label for="sellerPhone">شماره تماس *</label><input id="sellerPhone" type="tel" inputmode="tel" placeholder="شماره تماس"></div>
+<div><label for="sellerEmail">ایمیل (اختیاری)</label><input id="sellerEmail" type="email" placeholder="example@email.com"></div>
+<div><label for="sellerShopName">نام فروشگاه *</label><input id="sellerShopName" placeholder="نام فروشگاه"></div>
+<div><label for="sellerShopAddress">نشانی یا محدوده فعالیت *</label><input id="sellerShopAddress" placeholder="نشانی یا محدوده فعالیت"></div>
+</div>
+<button type="button" class="btn green" onclick="wwSellerDetailsContinue()">ادامه به بررسی مقررات</button>
+<button type="button" class="btn light" onclick="marketView()">فعلاً بازگشت به بازار</button>
+<p class="note" id="wwSellerDetailsMessage" aria-live="polite"></p>
+</div>
+<div id="wwSellerStage4" class="hidden">
+<h3>مرحله ۴ · مطالعه و پذیرش مقررات</h3>
+<p class="note">پیش از درخواست فعال‌سازی فروشگاه، متن کامل هر سند را مطالعه کن.</p>
+<p><a href="legal.html#general" target="_blank" rel="noopener">شرایط عمومی استفاده</a></p>
+<p><a href="legal.html#privacy" target="_blank" rel="noopener">سیاست حریم خصوصی</a></p>
+<p><a href="legal.html#seller" target="_blank" rel="noopener">قرارداد ارائه خدمات به فروشنده</a></p>
+<p><a href="legal.html#content" target="_blank" rel="noopener">سیاست محتوای مجاز و ممنوع</a></p>
+<label style="display:flex;gap:9px;align-items:flex-start;line-height:2"><input type="checkbox" id="acceptTerms" style="width:auto;margin-top:7px"> شرایط عمومی استفاده را می‌پذیرم.</label>
+<label style="display:flex;gap:9px;align-items:flex-start;line-height:2"><input type="checkbox" id="acceptPrivacy" style="width:auto;margin-top:7px"> سیاست حریم خصوصی را می‌پذیرم.</label>
+<label style="display:flex;gap:9px;align-items:flex-start;line-height:2"><input type="checkbox" id="acceptSeller" style="width:auto;margin-top:7px"> قرارداد و تعهدنامه فروشنده را می‌پذیرم.</label>
+<label style="display:flex;gap:9px;align-items:flex-start;line-height:2"><input type="checkbox" id="acceptAds" style="width:auto;margin-top:7px"> دریافت پیام‌های تبلیغاتی را می‌پذیرم (اختیاری).</label>
+<button type="button" class="btn green" onclick="wwSubmitSellerApplication()">ثبت درخواست فعال‌سازی فروشگاه</button>
+<p class="note" id="wwSellerSubmitMessage" aria-live="polite"></p>
+</div>
+</div>
+</div>
 <div class="seller-form">
 <h3>نوع کاربری خودت را انتخاب کن</h3>
 <div class="form-grid"><button type="button" class="btn light" id="sellerRoleBtn" onclick="chooseRegisterRole('seller')">فروشنده</button><button type="button" class="btn light" id="workerRoleBtn" onclick="chooseRegisterRole('worker')">استادکار</button><button type="button" class="btn light" id="userRoleBtn" onclick="chooseRegisterRole('user')">کاربر</button></div>
@@ -185,7 +235,7 @@ body.dark .cta{background:#1b3a38;border-color:#315c54}body.dark .cta h2{color:#
 <script>
 const stores={};
 function marketView(){document.getElementById('marketPage').classList.remove('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.add('hidden');window.scrollTo(0,0)}
-function dashboardView(){if(localStorage.getItem('ww-role')!=='seller'){showRegister();return}document.getElementById('marketPage').classList.add('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.add('hidden');document.getElementById('dashboardPage').classList.remove('hidden');dashTab('overview',document.querySelector('.dash-nav button'));window.scrollTo(0,0)}
+function dashboardView(){if(localStorage.getItem('ww-role')!=='seller'||localStorage.getItem('ww-seller-approved')!=='true'){showRegister();return}document.getElementById('marketPage').classList.add('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.add('hidden');document.getElementById('dashboardPage').classList.remove('hidden');dashTab('overview',document.querySelector('.dash-nav button'));window.scrollTo(0,0)}
 let wwSelectedRegisterRole=null;
 function switchAuthMode(mode){
  const login=mode!=='register',lb=document.getElementById('loginFormBox'),rb=document.getElementById('registerFormBox');
@@ -198,20 +248,26 @@ function switchAuthMode(mode){
  const legacy=document.getElementById('legacyUpgradeBox');if(legacy)legacy.classList.toggle('hidden',!login||!oldRole);
  const msg=document.getElementById('loginMessage');if(msg)msg.textContent=localStorage.getItem('ww-role')?'این مرورگر هم‌اکنون یک حساب فعال دارد. برای ورود دوباره، نام کاربری و رمز همان حساب را وارد کن.':'';
 }
-function showRegister(role){
+function wwSignupShow(stage){
+ ['wwSignupStage1','wwSignupStage2','wwSellerStage3','wwSellerStage4'].forEach((id,i)=>document.getElementById(id)?.classList.toggle('hidden',i+1!==stage));
+}
+function showRegister(mode){
  document.getElementById('marketPage').classList.add('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('registerPage').classList.remove('hidden');document.getElementById('basketPage').classList.add('hidden');
- wwSelectedRegisterRole=null;document.getElementById('registerAcceptances').classList.add('hidden');
- document.getElementById('registerMessage').textContent='ابتدا یکی از سه نقش فروشنده، استادکار یا کاربر را انتخاب کن.';
+ ['registerUsername','registerPassword','registerPasswordConfirm','wwSignupPhone','sellerFirstName','sellerLastName','sellerPhone','sellerEmail','sellerShopName','sellerShopAddress'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
  ['acceptTerms','acceptPrivacy','acceptSeller','acceptAds'].forEach(id=>{const el=document.getElementById(id);if(el)el.checked=false});
- ['sellerRoleBtn','workerRoleBtn','userRoleBtn'].forEach(id=>document.getElementById(id).classList.remove('green'));
- document.getElementById('sellerCommitmentBox').classList.add('hidden');document.getElementById('sellerContactFields').classList.add('hidden');
- ['sellerFirstName','sellerLastName','sellerPhone','sellerEmail','registerUsername','registerPassword','registerPasswordConfirm'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
- document.getElementById('sellerContactError').textContent='';updateRegisterSubmit();
- switchAuthMode(['seller','worker','user'].includes(role)?'register':'login');
- if(['seller','worker','user'].includes(role))chooseRegisterRole(role);
+ document.getElementById('wwSellerDetailsMessage').textContent='';document.getElementById('wwSellerSubmitMessage').textContent='';
+ switchAuthMode(['login','seller','onboarding'].includes(mode)?'login':'register');
+ if(mode==='onboarding'&&localStorage.getItem('ww-current-username')){document.getElementById('wwSignupPhone').value=localStorage.getItem('ww-account-phone')||'';wwSignupShow(3)}
+ else wwSignupShow(1);
  window.scrollTo(0,0);
 }
-function chooseRegisterRole(role){if(!['seller','worker','user'].includes(role))return;wwSelectedRegisterRole=role;document.getElementById('registerAcceptances').classList.remove('hidden');document.getElementById('sellerCommitmentBox').classList.toggle('hidden',role!=='seller');document.getElementById('sellerContactFields').classList.toggle('hidden',role!=='seller');['seller','worker','user'].forEach(r=>document.getElementById(r+'RoleBtn').classList.toggle('green',r===role));document.getElementById('registerMessage').textContent=role==='seller'?'نقش فروشنده انتخاب شد؛ پس از پذیرش شرایط، فقط دفتر فروشگاه خودت در دسترست خواهد بود.':role==='worker'?'نقش استادکار انتخاب شد؛ فقط به بازار دسترسی خواهی داشت.':'نقش کاربر انتخاب شد؛ فقط به بازار دسترسی خواهی داشت.';updateRegisterSubmit()}
+function wwSignupContinuePreview(){
+ const phone=wwDigits(document.getElementById('wwSignupPhone').value);
+ if(!/^09[0-9]{9}$/.test(phone)){alert('شماره موبایل معتبر با ۱۱ رقم وارد کن.');return}
+ localStorage.setItem('ww-pending-phone',phone);
+ wwSignupShow(2);
+}
+function chooseRegisterRole(role){return}
 function wwUsernameValid(v){return /^[a-zA-Z0-9._-]{4,24}$/.test(String(v||''))}
 function wwGetLocalAccounts(){try{return JSON.parse(localStorage.getItem('ww-local-accounts')||'[]')}catch(e){return []}}
 async function wwMakePasswordRecord(password){
@@ -226,30 +282,37 @@ async function wwVerifyPassword(password,record){
  return hash===record.hash;
 }
 function updateRegisterSubmit(){
- const role=wwSelectedRegisterRole,username=document.getElementById('registerUsername')?.value.trim()||'',password=document.getElementById('registerPassword')?.value||'',confirmPassword=document.getElementById('registerPasswordConfirm')?.value||'';
- const contactOk=role!=='seller'||(document.getElementById('sellerFirstName').value.trim()&&document.getElementById('sellerLastName').value.trim()&&/^09[0-9]{9}$/.test(wwDigits(document.getElementById('sellerPhone').value)));
- const credentialsOk=wwUsernameValid(username)&&password.length>=8&&password===confirmPassword;
- const ok=!!role&&credentialsOk&&document.getElementById('acceptTerms').checked&&document.getElementById('acceptPrivacy').checked&&(role!=='seller'||(document.getElementById('acceptSeller').checked&&contactOk));
- document.getElementById('completeRegisterBtn').disabled=!ok;
- const error=document.getElementById('sellerContactError');if(error&&role==='seller')error.textContent=contactOk?'':'نام، نام خانوادگی و شماره تماس معتبر را وارد کن.';
+ const username=document.getElementById('registerUsername')?.value.trim()||'',password=document.getElementById('registerPassword')?.value||'',confirmPassword=document.getElementById('registerPasswordConfirm')?.value||'';
+ const btn=document.getElementById('completeRegisterBtn');if(btn)btn.disabled=!(wwUsernameValid(username)&&password.length>=8&&password===confirmPassword);
 }
 async function completeRegistration(){
- if(!wwSelectedRegisterRole)return;updateRegisterSubmit();if(document.getElementById('completeRegisterBtn').disabled)return;
- const username=document.getElementById('registerUsername').value.trim(),normalized=username.toLowerCase(),password=document.getElementById('registerPassword').value;
- const accounts=wwGetLocalAccounts();if(accounts.some(a=>a.usernameNormalized===normalized)){alert('این نام کاربری در همین مرورگر قبلاً استفاده شده است. نام دیگری انتخاب کن.');return}
- if(wwSelectedRegisterRole==='seller'){
-  const email=document.getElementById('sellerEmail').value.trim();if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('لطفاً نشانی ایمیل را درست وارد کن یا خالی بگذار.');return}
-  const profile={firstName:document.getElementById('sellerFirstName').value.trim(),lastName:document.getElementById('sellerLastName').value.trim(),phone:document.getElementById('sellerPhone').value.trim(),email};localStorage.setItem('ww-seller-contact',JSON.stringify(profile));
- }
- const btn=document.getElementById('completeRegisterBtn');btn.disabled=true;btn.textContent='در حال ساخت حساب…';
+ updateRegisterSubmit();const btn=document.getElementById('completeRegisterBtn');if(!btn||btn.disabled)return;
+ const phone=localStorage.getItem('ww-pending-phone')||'',username=document.getElementById('registerUsername').value.trim(),normalized=username.toLowerCase(),password=document.getElementById('registerPassword').value,accounts=wwGetLocalAccounts();
+ if(!phone){alert('ابتدا شماره موبایل را وارد کن.');wwSignupShow(1);return}
+ if(accounts.some(a=>a.usernameNormalized===normalized)){alert('این نام کاربری قبلاً در همین مرورگر استفاده شده است.');return}
+ btn.disabled=true;btn.textContent='در حال ساخت حساب…';
  try{
-  const passwordRecord=await wwMakePasswordRecord(password),acceptedAt=new Date().toISOString();
-  const record={role:wwSelectedRegisterRole,termsVersion:'0.1-draft',privacyVersion:'0.1-draft',sellerCommitmentVersion:wwSelectedRegisterRole==='seller'?'0.1-draft':null,acceptedAt,adsOptIn:document.getElementById('acceptAds').checked};
-  accounts.push({username,usernameNormalized:normalized,...passwordRecord,role:wwSelectedRegisterRole,acceptance:record,createdAt:acceptedAt});
-  localStorage.setItem('ww-local-accounts',JSON.stringify(accounts));localStorage.setItem('ww-current-username',username);localStorage.setItem('ww-role',wwSelectedRegisterRole);localStorage.setItem('ww-acceptance',JSON.stringify(record));localStorage.removeItem('ww-legacy-role');
-  wwRefreshAccountUI();if(wwSelectedRegisterRole==='seller')dashboardView();else marketView();
- }catch(e){alert('ساخت اطلاعات ورود در این مرورگر ممکن نشد. دوباره تلاش کن.');}
- finally{btn.disabled=false;btn.textContent='تأیید و ادامه';}
+  const passwordRecord=await wwMakePasswordRecord(password),createdAt=new Date().toISOString();
+  const record={username,usernameNormalized:normalized,...passwordRecord,role:'user',phone,phoneVerified:false,registrationMode:'local-preview',acceptance:null,createdAt};
+  accounts.push(record);localStorage.setItem('ww-local-accounts',JSON.stringify(accounts));localStorage.setItem('ww-current-username',username);localStorage.setItem('ww-role','user');localStorage.setItem('ww-account-phone',phone);localStorage.setItem('ww-phone-verified','false');localStorage.removeItem('ww-pending-phone');
+  wwRefreshAccountUI();marketView();alert('حساب اولیه در پیش‌نمایش همین مرورگر ساخته شد. شماره موبایل هنوز با پیامک تأیید نشده و حساب، دسترسی فروشندگی یا مدیریتی ندارد.');
+ }catch(e){alert('ساخت حساب در این مرورگر انجام نشد. دوباره تلاش کن.')}
+ finally{btn.disabled=false;btn.textContent='ساخت حساب اولیه و ورود به بازار'}
+}
+function wwSellerDetailsContinue(){
+ const first=document.getElementById('sellerFirstName').value.trim(),last=document.getElementById('sellerLastName').value.trim(),phone=wwDigits(document.getElementById('sellerPhone').value),shop=document.getElementById('sellerShopName').value.trim(),address=document.getElementById('sellerShopAddress').value.trim(),email=document.getElementById('sellerEmail').value.trim(),msg=document.getElementById('wwSellerDetailsMessage');
+ if(!first||!last||!/^09[0-9]{9}$/.test(phone)||!shop||!address){msg.textContent='نام، نام خانوادگی، شماره تماس معتبر، نام فروشگاه و نشانی یا محدوده فعالیت را تکمیل کن.';return}
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='ایمیل واردشده معتبر نیست.';return}
+ localStorage.setItem('ww-seller-application',JSON.stringify({firstName:first,lastName:last,phone,email,shopName:shop,address,submittedAt:null}));
+ wwSignupShow(4);
+}
+function wwSubmitSellerApplication(){
+ const ids=['acceptTerms','acceptPrivacy','acceptSeller'];if(ids.some(id=>!document.getElementById(id).checked)){document.getElementById('wwSellerSubmitMessage').textContent='برای ادامه، هر سه مورد الزامی را جداگانه مطالعه و تأیید کن.';return}
+ let app={};try{app=JSON.parse(localStorage.getItem('ww-seller-application')||'{}')}catch(e){}
+ if(!app.shopName){document.getElementById('wwSellerSubmitMessage').textContent='ابتدا مشخصات فروشگاه را تکمیل کن.';wwSignupShow(3);return}
+ app.acceptedAt=new Date().toISOString();app.acceptance={terms:'0.1-draft',privacy:'0.1-draft',seller:'0.1-draft',adsOptIn:document.getElementById('acceptAds').checked};
+ app.status='pending-review';localStorage.setItem('ww-seller-application',JSON.stringify(app));
+ document.getElementById('wwSellerSubmitMessage').textContent='درخواست در پیش‌نمایش این مرورگر ثبت شد؛ فعال‌سازی واقعی فروشندگی و بررسی مدارک هنوز به زیرساخت سرور و فرایند بررسی متصل نشده است. تا آن زمان دفتر فروشنده فعال نمی‌شود.';
 }
 async function loginUser(){
  const username=document.getElementById('loginUsername').value.trim(),password=document.getElementById('loginPassword').value,msg=document.getElementById('loginMessage');
@@ -259,7 +322,7 @@ async function loginUser(){
  try{
   const valid=await wwVerifyPassword(password,account);if(!valid){msg.textContent='نام کاربری یا رمز عبور درست نیست.';return}
   localStorage.setItem('ww-current-username',account.username);localStorage.setItem('ww-role',account.role);localStorage.setItem('ww-acceptance',JSON.stringify(account.acceptance||{}));localStorage.removeItem('ww-legacy-role');wwRefreshAccountUI();
-  if(account.role==='seller')dashboardView();else marketView();
+  if(account.role==='seller'&&account.sellerApproved===true)dashboardView();else marketView();
  }catch(e){msg.textContent='امکان بررسی رمز در این مرورگر وجود ندارد.'}
 }
 async function upgradeLegacyAccount(){
@@ -275,8 +338,8 @@ async function upgradeLegacyAccount(){
   if(role==='seller')dashboardView();else marketView();
  }catch(e){msg.textContent='ذخیره اطلاعات ورود انجام نشد؛ دوباره تلاش کن.'}
 }
-function wwRefreshAccountUI(){const role=localStorage.getItem('ww-role'),username=localStorage.getItem('ww-current-username');const a=document.getElementById('accountButton'),o=document.getElementById('officeButton'),l=document.getElementById('logoutButton'),b=document.getElementById('basketButton');if(a)a.textContent=role?(username?'حساب من':'تکمیل ورود حساب'):'ثبت‌نام و ورود';if(o)o.classList.toggle('hidden',role!=='seller');if(l)l.classList.toggle('hidden',!role);if(b)b.classList.toggle('hidden',!role);document.querySelectorAll('.save-product').forEach(x=>x.classList.toggle('hidden',!role));if(role&&typeof decorateSaveButtons==='function')decorateSaveButtons(document)}
-function accountAction(){showRegister('login')}
+function wwRefreshAccountUI(){const role=localStorage.getItem('ww-role'),username=localStorage.getItem('ww-current-username');const a=document.getElementById('accountButton'),o=document.getElementById('officeButton'),l=document.getElementById('logoutButton'),b=document.getElementById('basketButton');if(a)a.textContent=role?(username?'حساب من':'تکمیل ورود حساب'):'ثبت‌نام و ورود';if(o)o.classList.toggle('hidden',role!=='seller'||localStorage.getItem('ww-seller-approved')!=='true');if(l)l.classList.toggle('hidden',!role);if(b)b.classList.toggle('hidden',!role);document.querySelectorAll('.save-product').forEach(x=>x.classList.toggle('hidden',!role));if(role&&typeof decorateSaveButtons==='function')decorateSaveButtons(document)}
+function accountAction(){showRegister(localStorage.getItem('ww-role')&&localStorage.getItem('ww-role')!=='seller'?'onboarding':'login')}
 function logoutUser(){if(!confirm('از حساب کاربری در این دستگاه خارج می‌شوی. اطلاعات حساب و پذیرش قوانین حذف نمی‌شود. ادامه می‌دهی؟'))return;const role=localStorage.getItem('ww-role');if(role&&!localStorage.getItem('ww-current-username'))localStorage.setItem('ww-legacy-role',role);localStorage.removeItem('ww-role');localStorage.removeItem('ww-current-username');wwRefreshAccountUI();showRegister('login')}
 (function(){wwRefreshAccountUI();})();
 let wwActiveCategory='همه';
