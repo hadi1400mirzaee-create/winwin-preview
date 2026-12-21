@@ -180,7 +180,7 @@ body.dark .cta{background:#1b3a38;border-color:#315c54}body.dark .cta h2{color:#
 </div>
 </div>
 </div></div>
-<div class="wrap seller hidden" id="dashboardPage"><div class="seller-head"><div><h2>دفتر من</h2><p>مدیریت ویترین و کارهای روزانه فروشگاه</p></div><button class="btn light" onclick="marketView()">بازگشت به بازار</button></div><div class="dash"><aside class="dash-nav"><button class="active" onclick="dashTab('overview',this)">▦ نمای کلی مغازه</button><button onclick="dashTab('goods',this)">▤ ویترین</button><button onclick="dashTab('stock',this)">▥ انبار و موجودی</button><button onclick="dashTab('orders',this)">🧾 سفارش‌ها</button><button onclick="dashTab('visits',this)">◉ بازدیدهای مغازه</button><button onclick="dashTab('reviews',this)">★ امتیاز و نظر مشتریان</button><button onclick="dashTab('profile',this)">⚙ مشخصات مغازه</button></aside><div class="dash-main" id="dashContent"></div></div></div>
+<div class="wrap seller hidden" id="dashboardPage"><div class="seller-head"><div><h2>دفتر من</h2><p>مدیریت ویترین و کارهای روزانه فروشگاه</p></div><button class="btn light" onclick="marketView()">بازگشت به بازار</button></div><div class="dash"><aside class="dash-nav"><button class="active" onclick="dashTab('overview',this)">▦ نمای کلی مغازه</button><button onclick="dashTab('goods',this)">▤ ویترین</button><button onclick="dashTab('stock',this)">▥ انبار</button><button onclick="dashTab('orders',this)">🧾 سفارش‌ها</button><button onclick="dashTab('visits',this)">◉ بازدیدهای مغازه</button><button onclick="dashTab('reviews',this)">★ امتیاز و نظر مشتریان</button><button onclick="dashTab('profile',this)">⚙ مشخصات مغازه</button></aside><div class="dash-main" id="dashContent"></div></div></div>
 <footer><div class="wrap foot"><span>© وین‌وین · بازار تخصصی کناف</span><span>بازار فروشندگان مستقل</span><span><a href="admin.html">مرکز مدیریت (نسخه نمایشی)</a></span><span><a href="legal.html" target="_blank" rel="noopener">قوانین، قراردادها و حریم خصوصی</a></span></div></footer>
 <script>
 const stores={};
@@ -312,7 +312,7 @@ function storeTab(tab,btn){document.querySelectorAll('.tabs button').forEach(b=>
 function dashTab(tab,btn){
  document.querySelectorAll('.dash-nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');
  const c=document.getElementById('dashContent'),title={overview:'نمای کلی مغازه',goods:'ویترین',stock:'مدیریت کالاهای موجود و اضافه کردن کالای جدید',orders:'درخواست‌های خرید',visits:'بازدیدهای مغازه',reviews:'امتیاز و نظر مشتریان',profile:'مشخصات مغازه'}[tab]||'دفتر من';
- const items=wwGetProducts(),shop=(()=>{try{return JSON.parse(localStorage.getItem('ww-shop')||'{}')}catch(e){return {}}})();
+ const items=wwGetProducts().filter(p=>(p.shopId||wwCurrentShopId())===wwCurrentShopId()),shop=(()=>{try{return JSON.parse(localStorage.getItem('ww-shop')||'{}')}catch(e){return {}}})();
  const empty='<div class="ww-empty-state compact"><div class="ww-empty-icon">⌁</div><b>هنوز اطلاعاتی ثبت نشده است</b><p>با ثبت اولین اطلاعات، این بخش به‌روزرسانی می‌شود.</p></div>';
  let body='';
  if(tab==='overview')body='<div class="tiles"><div class="tile"><small>تعداد کالاها</small><b>'+items.length.toLocaleString('fa-IR')+'</b></div><div class="tile"><small>بازدیدها</small><b>۰</b></div><div class="tile"><small>درخواست‌های خرید</small><b>۰</b></div><div class="tile"><small>امتیاز مغازه</small><b>—</b></div></div>'+empty;
@@ -525,9 +525,9 @@ function addSellerProduct(event){
 }
 function renderWwProducts(){
  const box=document.getElementById('wwProductList');if(!box)return;
- const items=wwGetProducts();
+ const items=wwGetProducts().map((x,i)=>({x,i})).filter(({x})=>(x.shopId||wwCurrentShopId())===wwCurrentShopId());
  box.innerHTML='<h3 style="font-size:13px;margin:18px 0 8px">مدیریت کالاهای ثبت‌شده ('+items.length+')</h3>'+
- (items.length?items.map((x,i)=>'<div class="ww-manage-row">'+(x.image?'<img src="'+x.image+'" style="width:58px;height:52px;object-fit:cover;border-radius:8px">':'<div class="shop-icon">▤</div>')+
+ (items.length?items.map(({x,i})=>'<div class="ww-manage-row">'+(x.image?'<img src="'+x.image+'" style="width:58px;height:52px;object-fit:cover;border-radius:8px">':'<div class="shop-icon">▤</div>')+
  '<div class="ww-info"><b>'+safeText(x.name)+'</b><small>'+safeText(x.category||'بدون دسته')+' · '+safeText(x.saleMode||'نحوه فروش ثبت نشده')+' · '+safeText(x.price||'قیمت ثبت نشده')+' تومان / '+safeText(x.unit||'واحد')+(Number(x.discountPercent)>0?' · تخفیف '+Number(x.discountPercent)+'٪':'')+' · موجودی: '+safeText(x.stock||'ثبت نشده')+'</small></div>'+
  '<div class="ww-actions"><button type="button" onclick="wwEditProduct('+i+')">ویرایش</button><button type="button" onclick="wwEditStock('+i+')">اصلاح موجودی</button><button type="button" class="danger" onclick="wwDeleteProduct('+i+')">حذف</button></div></div>').join(''):'<p class="note">هنوز کالایی اضافه نکرده‌ای. از فرم بالا اولین کالا را ثبت کن.</p>');
 }
@@ -576,10 +576,10 @@ dashTab=function(tab,button){
  if(tab==='stock'){renderWwProducts();wwRenderMarketProducts()}
  if(tab==='stock'){
   const c=document.getElementById('dashContent');if(c){
-   const items=wwGetProducts();
+   const items=wwGetProducts().map((x,i)=>({x,i})).filter(({x})=>(x.shopId||wwCurrentShopId())===wwCurrentShopId());
    c.insertAdjacentHTML('beforeend','<div class="seller-form"><h3>مدیریت کالاهای موجود</h3><p class="note">موجودی هر کالا را از همین بخش تغییر بده.</p><div id="wwStockList"></div></div>');
    const list=document.getElementById('wwStockList');
-   list.innerHTML=items.length?items.map((x,i)=>'<div class="ww-manage-row"><div class="ww-info"><b>'+safeText(x.name)+'</b><small>موجودی فعلی: '+safeText(x.stock||'ثبت نشده')+'</small></div><div class="ww-actions"><button type="button" onclick="wwEditStock('+i+')">تغییر موجودی</button></div></div>').join(''):'<p class="note">هنوز کالایی ثبت نشده است.</p>';
+   list.innerHTML=items.length?items.map(({x,i})=>'<div class="ww-manage-row"><div class="ww-info"><b>'+safeText(x.name)+'</b><small>موجودی فعلی: '+safeText(x.stock||'ثبت نشده')+'</small></div><div class="ww-actions"><button type="button" onclick="wwEditStock('+i+')">تغییر موجودی</button></div></div>').join(''):'<p class="note">هنوز کالایی ثبت نشده است.</p>';
   }
  }
 };
