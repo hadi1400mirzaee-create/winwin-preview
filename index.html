@@ -524,6 +524,19 @@ body.dark .ww-drawer-categories .ww-category.active{background:#204b45;border-co
 body.dark .ww-advertising{background:var(--bg)}
 @media(max-width:780px){.ww-desktop-nav{display:none!important}.ww-menu-trigger{margin-right:auto}.head{gap:9px}}
 @media(max-width:560px){.ww-ad-card{padding:16px;gap:11px;flex-wrap:wrap}.ww-ad-symbol{width:42px;height:42px;flex-basis:42px}.ww-ad-copy{flex:1 1 calc(100% - 60px)}.ww-ad-copy h2{font-size:14px}.ww-ad-card button{margin-right:53px}.ww-ad-note{text-align:right}}
+
+.ww-drawer-category-entry{width:100%;display:flex;align-items:center;gap:11px;text-align:right;padding:15px 13px;margin:2px 0 16px;border:1px solid #dce8e7;border-radius:13px;background:linear-gradient(110deg,#eaf5f2,#fff);color:#183b49;font:700 12px Vazirmatn,Tahoma,sans-serif}
+.ww-drawer-category-entry>span{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#d7eee7;color:#137d70;font-size:20px}
+.ww-drawer-category-entry b{flex:1}.ww-drawer-category-entry small{font-size:9px;color:#71868c;font-weight:500}.ww-drawer-category-entry i{font-style:normal;color:#159b83;font-size:17px}
+#categoryPage .ww-categories{padding:10px 0 25px}
+#categoryPage .ww-categories>.wrap{width:100%}
+#categoryPage .ww-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#resultsPage .ww-products-section{padding:14px 0 30px}
+#resultsPage .ww-products-section .section-head{display:none}
+body.dark .ww-drawer-category-entry{background:linear-gradient(110deg,#1d3d40,#20313a);border-color:#3a555c;color:#e5eff0}
+body.dark .ww-drawer-category-entry>span{background:#244f49;color:#8ce0c7}
+@media(max-width:900px){#categoryPage .ww-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#categoryPage .ww-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
@@ -532,15 +545,16 @@ body.dark .ww-advertising{background:var(--bg)}
 <aside class="ww-menu-drawer" id="wwMenuDrawer" aria-label="منوی اصلی وین‌وین" aria-hidden="true">
  <div class="ww-drawer-head"><div><b>WIN WIN</b><small>دسترسی سریع به بازار</small></div><button type="button" onclick="wwCloseMenu()" aria-label="بستن منو">×</button></div>
  <div class="ww-drawer-links">
-  <button type="button" onclick="wwMenuGo('home')"><span>⌂</span> صفحه اصلی و جست‌وجو</button>
-  <button type="button" onclick="wwMenuGo('market')"><span>⌕</span> کالاهای بازار</button>
-  <button type="button" onclick="wwMenuGo('shops')"><span>▣</span> فروشگاه‌های بازار</button>
   <button type="button" onclick="showBasket();wwCloseMenu()"><span>♡</span> لیست کالاهای انتخابی من</button>
   <button type="button" onclick="accountAction();wwCloseMenu()"><span>♙</span> پروفایل و حساب کاربری</button>
   <button type="button" onclick="dashboardView();wwCloseMenu()"><span>▤</span> دفتر من <small>ویژه فروشندگان</small></button>
  </div>
- <div class="ww-drawer-category-title"><b>دسته‌بندی کالاها</b><small>برای دیدن کالاهای هر گروه انتخاب کن</small></div>
- <div class="ww-drawer-categories"><section id="ww-categories" class="ww-categories"><div class="wrap"><div class="section-head"><div><h2>از کدام گروه کالا شروع می‌کنی؟</h2><p>با انتخاب یک دسته، کالاهای همان گروه را ببین.</p></div><button class="ww-all-link" onclick="filter('همه',this)">همه کالاها ←</button></div><div class="ww-category-grid">
+ <button class="ww-drawer-category-entry" type="button" onclick="wwOpenCategories()"><span>▦</span><b>دسته‌بندی‌ها</b><small>مشاهده همه گروه‌های کالا</small><i>←</i></button>
+
+ <div class="ww-drawer-footer"><a href="legal.html" target="_blank" rel="noopener">قوانین و حریم خصوصی</a><a href="#support" onclick="wwCloseMenu()">راهنما و پشتیبانی</a></div>
+</aside>
+<main id="marketPage"><main id="marketPage">
+<div class="hero ww-hero"><div class="wrap ww-hero-inner"><div class="ww-hero-copy"><div class="eyebrow">● بازار تخصصی کناف و ساخت خشک · </div><h1>مصالح کناف و ساخت خشک را<br><em>هوشمندانه پیدا کن.</em></h1><p>محصول موردنظرت را جست‌وجو کن، قیمت و موجودی فروشگاه‌ها را مقایسه کن و مستقیم با فروشنده تماس بگیر.</p><div class="search ww-search"><input id="q" placeholder="مثلاً صفحه گچی، استاد، رانر یا پیچ..." aria-label="جست‌وجوی کالا"><button class="btn green" onclick="search()">جست‌وجو</button></div><div class="hints"><span>جست‌وجوهای پرکاربرد:</span><button onclick="quick('صفحه')">صفحه گچی</button><button onclick="quick('استاد')">پروفیل استاد</button><button onclick="quick('پیچ')">پیچ کناف</button><button onclick="quick('بتونه')">بتونه</button></div></div><div class="ww-hero-note"><span class="ww-note-icon">⌕</span><b>بازار کناف و ساخت خشک وین‌وین</b><small>کالاها و فروشگاه‌ها را یک‌جا ببین؛ انتخاب و خرید را مستقیم با فروشنده انجام بده.</small><a href="#" onclick="wwToggleMenu();return false">دسته‌بندی کالاها را ببین ↓</a></div></div></d<section class="ww-advertising" id="ww-advertising"><div class="wrap"><div class="ww-ad-card"><div class="ww-ad-symbol">✦</div><div class="ww-ad-copy"><span>جایگاه معرفی و تبلیغات</span><h2>فروشگاهت را در بازار وین‌وین بیشتر دیده کن.</h2><p>فضایی برای معرفی فروشگاه‌ها، محصولات و خدمات مرتبط با کناف و ساخت خشک.</p></div><button class="btn" type="button" onclick="showRegister('seller')">معرفی فروشگاه من</button></div><div class="ww-ad-note">در حال حاضر آگهی فعالی ثبت نشده است.</div></div></section></main><main id="categoryPage" class="hidden"><div class="wrap seller"><div class="seller-head"><div><h2>دسته‌بندی‌های کالا</h2><p>گروه موردنظرت را انتخاب کن تا کالاهای همان دسته را ببینی.</p></div><button class="btn light" type="button" onclick="marketView()">بازگشت به صفحه اصلی</button></div><section id="ww-categories" class="ww-categories"><div class="wrap"><div class="section-head"><div><h2>از کدام گروه کالا شروع می‌کنی؟</h2><p>با انتخاب یک دسته، کالاهای همان گروه را ببین.</p></div><button class="ww-all-link" onclick="filter('همه',this)">همه کالاها ←</button></div><div class="ww-category-grid">
 <button class="ww-category active" onclick="filter('همه',this)"><span>⌂</span><b>همه کالاها</b><small>مشاهده کل بازار</small></button>
 <button class="ww-category" onclick="filter('صفحات و پنل‌ها',this)"><span>▤</span><b>صفحات و پنل‌ها</b><small>گچ‌برگ، سیمانی، آکوستیک و دکوراتیو</small></button>
 <button class="ww-category" onclick="filter('سازه و مقاطع فلزی',this)"><span>〣</span><b>سازه و مقاطع فلزی</b><small>استاد، رانر، پروفیل، قوطی و نبشی</small></button>
@@ -563,13 +577,7 @@ body.dark .ww-advertising{background:var(--bg)}
 <button class="ww-category" disabled aria-disabled="true" title="در مراحل بعدی توسعه فعال می‌شود"><span>ϟ</span><b>تأسیسات برقی</b><small>سیم، کابل و تجهیزات برق</small></button>
 <button class="ww-category" disabled aria-disabled="true" title="در مراحل بعدی توسعه فعال می‌شود"><span>⌂</span><b>نما و محوطه‌سازی</b><small>مصالح نما و محوطه</small></button>
 <button class="ww-category" onclick="filter('ابزار و یراق',this)"><span>🔧</span><b>ابزار و یراق</b><small>یراق‌آلات، دستگیره، لولا و ابزارآلات</small></button>
-</div></div></section></div>
- <div class="ww-drawer-footer"><a href="legal.html" target="_blank" rel="noopener">قوانین و حریم خصوصی</a><a href="#support" onclick="wwCloseMenu()">راهنما و پشتیبانی</a></div>
-</aside>
-<main id="marketPage">
-<div class="hero ww-hero"><div class="wrap ww-hero-inner"><div class="ww-hero-copy"><div class="eyebrow">● بازار تخصصی کناف و ساخت خشک · </div><h1>مصالح کناف و ساخت خشک را<br><em>هوشمندانه پیدا کن.</em></h1><p>محصول موردنظرت را جست‌وجو کن، قیمت و موجودی فروشگاه‌ها را مقایسه کن و مستقیم با فروشنده تماس بگیر.</p><div class="search ww-search"><input id="q" placeholder="مثلاً صفحه گچی، استاد، رانر یا پیچ..." aria-label="جست‌وجوی کالا"><button class="btn green" onclick="search()">جست‌وجو</button></div><div class="hints"><span>جست‌وجوهای پرکاربرد:</span><button onclick="quick('صفحه')">صفحه گچی</button><button onclick="quick('استاد')">پروفیل استاد</button><button onclick="quick('پیچ')">پیچ کناف</button><button onclick="quick('بتونه')">بتونه</button></div></div><div class="ww-hero-note"><span class="ww-note-icon">⌕</span><b>بازار کناف و ساخت خشک وین‌وین</b><small>کالاها و فروشگاه‌ها را یک‌جا ببین؛ انتخاب و خرید را مستقیم با فروشنده انجام بده.</small><a href="#" onclick="wwToggleMenu();return false">دسته‌بندی کالاها را ببین ↓</a></div></div></div><section class="ww-advertising" id="ww-advertising"><div class="wrap"><div class="ww-ad-card"><div class="ww-ad-symbol">✦</div><div class="ww-ad-copy"><span>جایگاه معرفی و تبلیغات</span><h2>فروشگاهت را در بازار وین‌وین بیشتر دیده کن.</h2><p>فضایی برای معرفی فروشگاه‌ها، محصولات و خدمات مرتبط با کناف و ساخت خشک.</p></div><button class="btn" type="button" onclick="showRegister('seller')">معرفی فروشگاه من</button></div><div class="ww-ad-note">در حال حاضر آگهی فعالی ثبت نشده است.</div></div></section><section id="market" class="ww-products-section"><div class="wrap"><div class="section-head"><div><h2>کالاهای بازار</h2><p>محصولات فروشگاه‌ها را ببین و برای قیمت و شرایط خرید با آن‌ها ارتباط بگیر.</p></div><span class="ww-market-tag">کناف و ساخت خشک</span></div><div class="ww-product-toolbar"><span id="wwResultLabel">نمایش کالاهای همه دسته‌ها</span><span>قیمت و موجودی را فروشنده اعلام می‌کند</span></div><div class="products ww-products" id="productGrid"><div class="ww-empty-state"><div class="ww-empty-icon">▤</div><b>هنوز کالایی در بازار ثبت نشده است</b><p>در شروع فعالیت، تمرکز بازار روی کالاهای کناف و ساخت خشک است.</p><button class="btn green" onclick="showRegister('seller')">ثبت‌نام فروشنده</button></div></div></div></section><section id="shops"><div class="wrap"><div class="section-head"><div><h2>گشت‌وگذار در مغازه‌های بازار</h2><p>هر فروشنده یک مغازه مستقل با ویترین اختصاصی خودش دارد.</p></div></div><div class="shops"><div class="ww-empty-state"><div class="ww-empty-icon">⌂</div><b>هنوز فروشگاهی به وین‌وین نپیوسته است</b><p>اولین فروشگاه‌ها پس از ثبت‌نام و تکمیل اطلاعات، در این بخش نمایش داده می‌شوند.</p><button class="btn green" onclick="showRegister('seller')">ساخت اولین مغازه</button></div></div></div></section>
-<section><div class="wrap cta"><div><h2>فروشنده‌ای؟ مغازه خودت را در بازار داشته باش.</h2><p>محصولاتت را در ویترین خودت قرار بده و در بازار کناف دیده شو.</p></div><button class="btn dark" onclick="showRegister('seller')">ساخت دفتر فروشندگی</button></div></section>
-</main>
+</div></div></section></div></main><main id="resultsPage" class="hidden"><div class="wrap seller"><div class="seller-head"><div><h2 id="wwResultsTitle">نتایج جست‌وجو</h2><p>برای قیمت و شرایط نهایی، مستقیماً با فروشنده هماهنگ کن.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn light" type="button" onclick="wwOpenCategories()">دسته‌بندی‌ها</button><button class="btn light" type="button" onclick="marketView()">بازگشت به صفحه اصلی</button></div></div><section id="market" class="ww-products-section"><div class="wrap"><div class="section-head"><div><h2>کالاهای بازار</h2><p>محصولات فروشگاه‌ها را ببین و برای قیمت و شرایط خرید با آن‌ها ارتباط بگیر.</p></div><span class="ww-market-tag">کناف و ساخت خشک</span></div><div class="ww-product-toolbar"><span id="wwResultLabel">نمایش کالاهای همه دسته‌ها</span><span>قیمت و موجودی را فروشنده اعلام می‌کند</span></div><div class="products ww-products" id="productGrid"><div class="ww-empty-state"><div class="ww-empty-icon">▤</div><b>هنوز کالایی در بازار ثبت نشده است</b><p>در شروع فعالیت، تمرکز بازار روی کالاهای کناف و ساخت خشک است.</p><button class="btn green" onclick="showRegister('seller')">ثبت‌نام فروشنده</button></div></div></div></section></div></main>
 <div class="wrap seller hidden" id="storePage"></div>
 <div class="wrap seller hidden" id="basketPage"><div class="seller-head"><div><h2>لیست کالاهای انتخابی من</h2><p>کالاهایی که نشان کرده‌ای تا بعداً راحت پیدایشان کنی؛ این فهرست شخصی است و به معنی سفارش، رزرو یا پرداخت نیست.</p></div><button class="btn light" onclick="wwGoBack()">بازگشت به بازار</button></div><div id="basketItems"></div></div>
 <div class="wrap seller hidden" id="registerPage">
@@ -668,7 +676,10 @@ body.dark .ww-advertising{background:var(--bg)}
 <footer><div class="wrap foot"><span>© وین‌وین · بازار تخصصی کناف</span><span>بازار فروشندگان مستقل</span><span><a href="admin.html">مرکز مدیریت (نسخه نمایشی)</a></span><span><a href="legal.html" target="_blank" rel="noopener">قوانین، قراردادها و حریم خصوصی</a></span></div></footer>
 <script>
 const stores={};
-function marketView(){document.getElementById('marketPage').classList.remove('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.add('hidden');window.scrollTo(0,0)}
+function wwOpenCategories(){wwHidePublicViews();document.getElementById('categoryPage').classList.remove('hidden');wwCloseMenu();window.scrollTo(0,0)}
+function wwHidePublicViews(){['marketPage','categoryPage','resultsPage','storePage','dashboardPage','registerPage','basketPage'].forEach(id=>document.getElementById(id)?.classList.add('hidden'))}
+function marketView(){wwHidePublicViews();document.getElementById('marketPage').classList.remove('hidden');wwCloseMenu();window.scrollTo(0,0)}
+function wwOpenCategories(){wwHidePublicViews();document.getElementById('categoryPage').classList.remove('hidden');wwCloseMenu();window.scrollTo(0,0)}
 function wwCurrentAccountKey(base){const username=(localStorage.getItem('ww-current-username')||'').trim().toLowerCase();return username?base+':'+encodeURIComponent(username):base+':no-active-account'}
 function wwIsCurrentSellerApproved(){const username=localStorage.getItem('ww-current-username')||'';let accounts=[];try{accounts=JSON.parse(localStorage.getItem('ww-local-accounts')||'[]')}catch(e){}const account=accounts.find(x=>x.username===username);return !!(account&&account.sellerApproved===true)}
 function wwGetCurrentSellerApplication(){try{return JSON.parse(localStorage.getItem(wwCurrentAccountKey('ww-seller-application'))||'{}')}catch(e){return {}}}
@@ -910,18 +921,18 @@ function wwApplyProductFilters(){
  });
  const label=document.getElementById('wwResultLabel');if(label)label.textContent=shown?'نتیجه نمایش: '+shown+' کالا':'هنوز کالایی برای نمایش ثبت نشده است';
 }
-function search(){wwApplyProductFilters();document.getElementById('market').scrollIntoView({behavior:'smooth'})}
+function search(){wwActiveCategory='همه';document.querySelectorAll('#categoryPage .ww-category').forEach(b=>b.classList.toggle('active',b.textContent.includes('همه کالاها')));wwHidePublicViews();document.getElementById('resultsPage').classList.remove('hidden');wwApplyProductFilters();const q=(document.getElementById('q')?.value||'').trim();document.getElementById('wwResultsTitle').textContent=q?'نتایج جست‌وجو برای «'+q+'»':'همه کالاهای بازار';window.scrollTo(0,0)}
 function quick(q){document.getElementById('q').value=q;search()}
 
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 wwApplyProductFilters();
 function filter(cat,btn){
- wwCloseMenu();
- wwActiveCategory=cat;
+ wwCloseMenu();wwActiveCategory=cat;
  document.querySelectorAll('.ww-category').forEach(b=>b.classList.toggle('active',b===btn));
- if(!btn&&cat==='همه')document.querySelector('.ww-category')?.classList.add('active');
- wwApplyProductFilters();
- document.getElementById('market').scrollIntoView({behavior:'smooth'});
+ if(!btn&&cat==='همه')document.querySelector('#categoryPage .ww-category')?.classList.add('active');
+ const q=document.getElementById('q');if(q)q.value='';
+ wwHidePublicViews();document.getElementById('resultsPage').classList.remove('hidden');wwApplyProductFilters();
+ document.getElementById('wwResultsTitle').textContent=cat==='همه'?'همه کالاهای بازار':'کالاهای دسته «'+cat+'»';window.scrollTo(0,0);
 }
 function openStore(id){wwOpenStore(id);}
 function wwGetRatings(){try{return JSON.parse(localStorage.getItem('ww-ratings')||'{}')}catch(e){return {}}}
@@ -1413,7 +1424,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')wwCloseSupport()});
 
 function wwToggleMenu(){const open=!document.body.classList.contains('ww-menu-open');document.body.classList.toggle('ww-menu-open',open);const d=document.getElementById('wwMenuDrawer'),b=document.getElementById('wwMenuBackdrop'),t=document.getElementById('wwMenuTrigger');d?.setAttribute('aria-hidden',String(!open));b?.setAttribute('aria-hidden',String(!open));t?.setAttribute('aria-expanded',String(open))}
 function wwCloseMenu(){document.body.classList.remove('ww-menu-open');document.getElementById('wwMenuDrawer')?.setAttribute('aria-hidden','true');document.getElementById('wwMenuBackdrop')?.setAttribute('aria-hidden','true');document.getElementById('wwMenuTrigger')?.setAttribute('aria-expanded','false')}
-function wwMenuGo(target){wwCloseMenu();if(target==='home'){marketView();return}if(target==='market'||target==='shops'){marketView();setTimeout(()=>document.getElementById(target)?.scrollIntoView({behavior:'smooth',block:'start'}),30)}}
+function wwMenuGo(target){wwCloseMenu();if(target==='home')marketView()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')wwCloseMenu()});
 </script>
 </body></html>
