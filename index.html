@@ -250,14 +250,15 @@ body.dark .cta{background:#1b3a38;border-color:#315c54}body.dark .cta h2{color:#
 const stores={};
 function marketView(){document.getElementById('marketPage').classList.remove('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.add('hidden');window.scrollTo(0,0)}
 function wwCurrentAccountKey(base){const username=(localStorage.getItem('ww-current-username')||'').trim().toLowerCase();return username?base+':'+encodeURIComponent(username):base+':no-active-account'}
+function wwIsCurrentSellerApproved(){const username=localStorage.getItem('ww-current-username')||'';let accounts=[];try{accounts=JSON.parse(localStorage.getItem('ww-local-accounts')||'[]')}catch(e){}const account=accounts.find(x=>x.username===username);return !!(account&&account.sellerApproved===true)}
 function wwGetCurrentSellerApplication(){try{return JSON.parse(localStorage.getItem(wwCurrentAccountKey('ww-seller-application'))||'{}')}catch(e){return {}}}
 function wwSetCurrentSellerApplication(value){localStorage.setItem(wwCurrentAccountKey('ww-seller-application'),JSON.stringify(value||{}))}
 function dashboardView(){
  if(localStorage.getItem('ww-role')!=='seller'){showRegister();return}
  const sellerApp=wwGetCurrentSellerApplication();
  const sellerDetailsComplete=!!(sellerApp.firstName&&sellerApp.lastName&&sellerApp.phone&&sellerApp.shopName&&sellerApp.address);
- if(localStorage.getItem('ww-seller-approved')!=='true'&&!(sellerDetailsComplete&&sellerApp.status==='pending-review')){wwOpenProfile();return}
- if(localStorage.getItem('ww-seller-approved')!=='true'){wwSellerPreviewView();return}
+ if(!wwIsCurrentSellerApproved()&&!(sellerDetailsComplete&&sellerApp.status==='pending-review')){wwOpenProfile();return}
+ if(!wwIsCurrentSellerApproved()){wwSellerPreviewView();return}
  localStorage.removeItem('ww-seller-preview');
  document.getElementById('wwSellerPreviewBanner')?.classList.add('hidden');
  document.getElementById('marketPage').classList.add('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.add('hidden');document.getElementById('dashboardPage').classList.remove('hidden');
@@ -386,7 +387,7 @@ async function completeRegistration(){
   const role=wwSelectedRegisterRole||'user';
   const record={username,usernameNormalized:normalized,...passwordRecord,role,phone,phoneVerified:false,registrationMode:'local-preview',sellerApproved:false,acceptance:null,createdAt};
   accounts.push(record);localStorage.setItem('ww-local-accounts',JSON.stringify(accounts));localStorage.setItem('ww-current-username',username);localStorage.setItem('ww-role',role);localStorage.setItem('ww-account-phone',phone);localStorage.setItem(wwCurrentAccountKey('ww-seller-application'),'{}');localStorage.setItem('ww-phone-verified','false');localStorage.removeItem('ww-pending-phone');
-  if(role==='seller'){localStorage.setItem('ww-seller-preview','true');localStorage.removeItem('ww-seller-approved')}
+  if(role==='seller'){localStorage.setItem('ww-seller-preview','true')}
   wwRefreshAccountUI();
   if(role==='seller'){wwSellerPreviewView();alert('حساب فروشنده اولیه ساخته شد. می‌توانی دفتر فروشگاه را فقط مشاهده کنی؛ تا زمان فعال‌سازی، هیچ امکان ویرایش یا ثبت اطلاعاتی نداری.')}
   else{marketView();alert('حساب اولیه ساخته شد و اکنون می‌توانی بازار را مشاهده کنی.');}
