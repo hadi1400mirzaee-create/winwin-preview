@@ -121,6 +121,17 @@ body.dark .cta{background:#1b3a38;border-color:#315c54}body.dark .cta h2{color:#
 </div>
 <button type="button" class="btn green" style="margin-top:12px" onclick="loginUser()">ورود</button>
 <p class="note" id="loginMessage" aria-live="polite"></p>
+<div class="note" style="margin-top:12px">نام کاربری حساب جدید همان شماره موبایلی است که هنگام ثبت‌نام وارد کرده‌ای.</div>
+<button type="button" class="btn light" onclick="wwShowRecovery()" style="margin-top:8px">فراموشی رمز عبور</button>
+<div id="wwRecoveryBox" class="seller-form hidden" style="margin-top:12px">
+<h3>بازیابی رمز عبور</h3><p class="note">بازیابی با کد پیامکی شماره ثبت‌شده انجام می‌شود. سرویس پیامکی هنوز متصل نیست.</p>
+<label for="wwRecoveryPhone">شماره موبایل (نام کاربری)</label><input id="wwRecoveryPhone" type="tel" inputmode="tel" placeholder="۰۹xxxxxxxxx">
+<button type="button" class="btn light" disabled>ارسال کد پیامکی · در انتظار اتصال سرویس</button>
+<label for="wwRecoveryCode">کد پیامک</label><input id="wwRecoveryCode" inputmode="numeric" placeholder="کد تأیید" disabled>
+<label for="wwRecoveryPassword">رمز عبور جدید</label><input id="wwRecoveryPassword" type="password" disabled>
+<label for="wwRecoveryPassword2">تکرار رمز جدید</label><input id="wwRecoveryPassword2" type="password" disabled>
+<button type="button" class="btn green" disabled>تأیید کد و تنظیم رمز جدید</button>
+<p class="note">بازیابی واقعی باید با OTP سمت سرور انجام شود؛ بازیابی محلی بدون پیامک امن نیست.</p></div>
 <div id="legacyUpgradeBox" class="seller-form hidden">
 <h3>تکمیل ورود حساب قبلی</h3>
 <p class="note">حساب قبلی این مرورگر قبل از اضافه‌شدن نام کاربری و رمز ساخته شده است. می‌توانی بدون پذیرش دوباره قوانین، برای همان نقش نام کاربری و رمز تعیین کنی. این کار فقط روی همین مرورگر اثر دارد.</p>
@@ -147,7 +158,7 @@ body.dark .cta{background:#1b3a38;border-color:#315c54}body.dark .cta h2{color:#
 <h3>مرحله ۲ از ۲ · ساخت حساب اولیه</h3>
 <p class="note">این حساب فقط امکان ورود و مشاهده بازار را دارد. هیچ دسترسی مدیریتی یا فروشندگی با آن فعال نمی‌شود.</p>
 <div class="form-grid">
-<div><label for="registerUsername">نام کاربری *</label><input id="registerUsername" autocomplete="username" placeholder="۴ تا ۲۴ نویسه انگلیسی، عدد یا . _ -" oninput="updateRegisterSubmit()"></div>
+<div><label for="registerPhoneDisplay">نام کاربری شما</label><input id="registerPhoneDisplay" readonly aria-readonly="true" placeholder="شماره موبایل مرحله قبل"></div>
 <div><label for="registerPassword">رمز عبور *</label><input id="registerPassword" type="password" autocomplete="new-password" placeholder="حداقل ۸ نویسه" oninput="updateRegisterSubmit()"></div>
 <div><label for="registerPasswordConfirm">تکرار رمز عبور *</label><input id="registerPasswordConfirm" type="password" autocomplete="new-password" placeholder="تکرار رمز عبور" oninput="updateRegisterSubmit()"></div>
 </div>
@@ -264,7 +275,9 @@ function showRegister(mode){
 function wwSignupContinuePreview(){
  const phone=wwDigits(document.getElementById('wwSignupPhone').value);
  if(!/^09[0-9]{9}$/.test(phone)){alert('شماره موبایل معتبر با ۱۱ رقم وارد کن.');return}
+ if(wwGetLocalAccounts().some(a=>wwDigits(a.phone||'')===phone)){alert('برای این شماره در این مرورگر حسابی وجود دارد. از بخش ورود استفاده کن.');switchAuthMode('login');document.getElementById('loginUsername').value=phone;return}
  localStorage.setItem('ww-pending-phone',phone);
+ const display=document.getElementById('registerPhoneDisplay');if(display)display.value=phone;
  wwSignupShow(2);
 }
 function chooseRegisterRole(role){return}
@@ -282,20 +295,21 @@ async function wwVerifyPassword(password,record){
  return hash===record.hash;
 }
 function updateRegisterSubmit(){
- const username=document.getElementById('registerUsername')?.value.trim()||'',password=document.getElementById('registerPassword')?.value||'',confirmPassword=document.getElementById('registerPasswordConfirm')?.value||'';
- const btn=document.getElementById('completeRegisterBtn');if(btn)btn.disabled=!(wwUsernameValid(username)&&password.length>=8&&password===confirmPassword);
+ const phone=localStorage.getItem('ww-pending-phone')||'',password=document.getElementById('registerPassword')?.value||'',confirmPassword=document.getElementById('registerPasswordConfirm')?.value||'';
+ const btn=document.getElementById('completeRegisterBtn');if(btn)btn.disabled=!(/^09[0-9]{9}$/.test(phone)&&password.length>=8&&password===confirmPassword);
 }
+function wwShowRecovery(){const box=document.getElementById('wwRecoveryBox');if(box)box.classList.toggle('hidden');const v=document.getElementById('loginUsername')?.value.trim()||'';if(v)document.getElementById('wwRecoveryPhone').value=v}
 async function completeRegistration(){
  updateRegisterSubmit();const btn=document.getElementById('completeRegisterBtn');if(!btn||btn.disabled)return;
- const phone=localStorage.getItem('ww-pending-phone')||'',username=document.getElementById('registerUsername').value.trim(),normalized=username.toLowerCase(),password=document.getElementById('registerPassword').value,accounts=wwGetLocalAccounts();
- if(!phone){alert('ابتدا شماره موبایل را وارد کن.');wwSignupShow(1);return}
- if(accounts.some(a=>a.usernameNormalized===normalized)){alert('این نام کاربری قبلاً در همین مرورگر استفاده شده است.');return}
+ const phone=localStorage.getItem('ww-pending-phone')||'',username=phone,normalized=phone,password=document.getElementById('registerPassword').value,accounts=wwGetLocalAccounts();
+ if(!/^09[0-9]{9}$/.test(phone)){alert('ابتدا شماره موبایل معتبر را وارد کن.');wwSignupShow(1);return}
+ if(accounts.some(a=>wwDigits(a.phone||'')===phone||a.usernameNormalized===normalized)){alert('برای این شماره در این مرورگر حسابی وجود دارد. از بخش ورود استفاده کن.');return}
  btn.disabled=true;btn.textContent='در حال ساخت حساب…';
  try{
   const passwordRecord=await wwMakePasswordRecord(password),createdAt=new Date().toISOString();
   const record={username,usernameNormalized:normalized,...passwordRecord,role:'user',phone,phoneVerified:false,registrationMode:'local-preview',acceptance:null,createdAt};
   accounts.push(record);localStorage.setItem('ww-local-accounts',JSON.stringify(accounts));localStorage.setItem('ww-current-username',username);localStorage.setItem('ww-role','user');localStorage.setItem('ww-account-phone',phone);localStorage.setItem('ww-phone-verified','false');localStorage.removeItem('ww-pending-phone');
-  wwRefreshAccountUI();marketView();alert('حساب اولیه در پیش‌نمایش همین مرورگر ساخته شد. شماره موبایل هنوز با پیامک تأیید نشده و حساب، دسترسی فروشندگی یا مدیریتی ندارد.');
+  wwRefreshAccountUI();marketView();alert('حساب اولیه با شماره موبایل به‌عنوان نام کاربری در پیش‌نمایش همین مرورگر ساخته شد. شماره هنوز با پیامک تأیید نشده و حساب، دسترسی فروشندگی یا مدیریتی ندارد.');
  }catch(e){alert('ساخت حساب در این مرورگر انجام نشد. دوباره تلاش کن.')}
  finally{btn.disabled=false;btn.textContent='ساخت حساب اولیه و ورود به بازار'}
 }
@@ -317,7 +331,7 @@ function wwSubmitSellerApplication(){
 async function loginUser(){
  const username=document.getElementById('loginUsername').value.trim(),password=document.getElementById('loginPassword').value,msg=document.getElementById('loginMessage');
  if(!username||!password){msg.textContent='نام کاربری و رمز عبور را وارد کن.';return}
- const account=wwGetLocalAccounts().find(a=>a.usernameNormalized===username.toLowerCase());
+ const account=wwGetLocalAccounts().find(a=>a.usernameNormalized===username.toLowerCase()||wwDigits(a.phone||'')===wwDigits(username));
  if(!account){msg.textContent='نام کاربری یا رمز عبور درست نیست. اگر حساب قبلی را قبل از اضافه‌شدن رمز ساخته‌ای، بخش تکمیل حساب قبلی را استفاده کن.';return}
  try{
   const valid=await wwVerifyPassword(password,account);if(!valid){msg.textContent='نام کاربری یا رمز عبور درست نیست.';return}
