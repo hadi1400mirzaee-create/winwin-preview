@@ -40,14 +40,15 @@ export default {
         service: "winwin-api",
         status: "scaffold-only",
         authentication_enabled: false,
-        sms_configured: false,
+        sms_adapter_ready: true,
+        sms_provider_configured: false,
         purchase_requests_enabled: false
       }, 200, cors);
     }
 
-    // Explicitly fail closed: route contracts exist, but no credentials or
-    // personal data are accepted until D1, crypto, session and SMS adapters
-    // have been implemented, configured and security-tested.
+    // Routes are deliberately fail-closed until D1, password hashing,
+    // cryptographic keys, session handling and a tested SMS provider adapter
+    // are fully implemented and configured.
     if (AUTH_ROUTES.has(url.pathname) || url.pathname.startsWith("/v1/")) {
       return json({
         error: "service_not_configured",
