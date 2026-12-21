@@ -298,6 +298,7 @@ function showRegister(mode){
  document.getElementById('marketPage').classList.add('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('registerPage').classList.remove('hidden');document.getElementById('basketPage').classList.add('hidden');
  ['registerUsername','registerPassword','registerPasswordConfirm','wwSignupPhone','sellerFirstName','sellerLastName','sellerPhone','sellerEmail','sellerShopName','sellerShopAddress'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
  ['acceptTerms','acceptPrivacy','acceptSeller','acceptAds'].forEach(id=>{const el=document.getElementById(id);if(el)el.checked=false});
+ wwSelectedRegisterRole=null;['wwStageSellerRole','wwStageWorkerRole','wwStageUserRole'].forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('green');el.classList.add('light')}});
  document.getElementById('wwSellerDetailsMessage').textContent='';document.getElementById('wwSellerSubmitMessage').textContent='';
  switchAuthMode(mode==='login'?'login':'register');
  if(mode==='onboarding'&&localStorage.getItem('ww-current-username')){document.getElementById('wwSignupPhone').value=localStorage.getItem('ww-account-phone')||'';wwSignupShow(3)}
@@ -322,6 +323,7 @@ function chooseRegisterRole(role){
  });
  const msg=document.getElementById('wwStageRoleMessage');if(msg)msg.textContent='نوع حساب انتخاب‌شده: '+labels[role];
  const oldMsg=document.getElementById('registerMessage');if(oldMsg)oldMsg.textContent='نوع حساب انتخاب‌شده: '+labels[role];
+ updateRegisterSubmit();
 }
 function wwUsernameValid(v){return /^[a-zA-Z0-9._-]{4,24}$/.test(String(v||''))}
 function wwGetLocalAccounts(){try{return JSON.parse(localStorage.getItem('ww-local-accounts')||'[]')}catch(e){return []}}
@@ -338,7 +340,7 @@ async function wwVerifyPassword(password,record){
 }
 function updateRegisterSubmit(){
  const phone=localStorage.getItem('ww-pending-phone')||'',password=document.getElementById('registerPassword')?.value||'',confirmPassword=document.getElementById('registerPasswordConfirm')?.value||'';
- const btn=document.getElementById('completeRegisterBtn');if(btn)btn.disabled=!(/^09[0-9]{9}$/.test(phone)&&password.length>=8&&password===confirmPassword);
+ const btn=document.getElementById('completeRegisterBtn');if(btn)btn.disabled=!(wwSelectedRegisterRole&&/^09[0-9]{9}$/.test(phone)&&password.length>=8&&password===confirmPassword);
 }
 function wwShowRecovery(){const box=document.getElementById('wwRecoveryBox');if(box)box.classList.toggle('hidden');const v=document.getElementById('loginUsername')?.value.trim()||'';if(v)document.getElementById('wwRecoveryPhone').value=v}
 async function completeRegistration(){
