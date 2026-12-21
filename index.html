@@ -256,7 +256,7 @@ function showRegister(mode){
  ['registerUsername','registerPassword','registerPasswordConfirm','wwSignupPhone','sellerFirstName','sellerLastName','sellerPhone','sellerEmail','sellerShopName','sellerShopAddress'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
  ['acceptTerms','acceptPrivacy','acceptSeller','acceptAds'].forEach(id=>{const el=document.getElementById(id);if(el)el.checked=false});
  document.getElementById('wwSellerDetailsMessage').textContent='';document.getElementById('wwSellerSubmitMessage').textContent='';
- switchAuthMode(['login','seller','onboarding'].includes(mode)?'login':'register');
+ switchAuthMode(mode==='login'?'login':'register');
  if(mode==='onboarding'&&localStorage.getItem('ww-current-username')){document.getElementById('wwSignupPhone').value=localStorage.getItem('ww-account-phone')||'';wwSignupShow(3)}
  else wwSignupShow(1);
  window.scrollTo(0,0);
