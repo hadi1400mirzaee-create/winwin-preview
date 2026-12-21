@@ -104,7 +104,7 @@ body.dark .cta{background:#1b3a38;border-color:#315c54}body.dark .cta h2{color:#
 <section><div class="wrap cta"><div><h2>فروشنده‌ای؟ مغازه خودت را در بازار داشته باش.</h2><p>محصولاتت را در ویترین خودت قرار بده و در بازار کناف دیده شو.</p></div><button class="btn dark" onclick="showRegister('seller')">ساخت دفتر فروشندگی</button></div></section>
 </main>
 <div class="wrap seller hidden" id="storePage"></div>
-<div class="wrap seller hidden" id="basketPage"><div class="seller-head"><div><h2>لیست کالاهای انتخابی من</h2><p>کالاهایی که نشان کرده‌ای تا بعداً راحت پیدایشان کنی؛ این فهرست شخصی است و به معنی سفارش، رزرو یا پرداخت نیست.</p></div><button class="btn light" onclick="marketView()">بازگشت به بازار</button></div><div id="basketItems"></div></div>
+<div class="wrap seller hidden" id="basketPage"><div class="seller-head"><div><h2>لیست کالاهای انتخابی من</h2><p>کالاهایی که نشان کرده‌ای تا بعداً راحت پیدایشان کنی؛ این فهرست شخصی است و به معنی سفارش، رزرو یا پرداخت نیست.</p></div><button class="btn light" onclick="wwGoBack()">بازگشت به بازار</button></div><div id="basketItems"></div></div>
 <div class="wrap seller hidden" id="registerPage">
 <div class="seller-head"><div><h2>ساخت حساب در وین‌وین</h2><p>مشاهده بازار، جست‌وجو و مقایسه کالاها بدون ثبت‌نام امکان‌پذیر است. برای ساخت حساب، نوع کاربری خودت را انتخاب کن؛ فروشنده برای ساخت و مدیریت مغازه به حساب فروشنده نیاز دارد.</p></div><button class="btn light" onclick="marketView()">ادامه بدون ثبت‌نام</button></div>
 <div class="seller-form" id="authModeCard">
@@ -628,7 +628,7 @@ function decorateSaveButtons(root=document){
 }
 function showBasket(){if(!localStorage.getItem('ww-role')){showRegister();return}document.getElementById('marketPage').classList.add('hidden');document.getElementById('storePage').classList.add('hidden');document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.remove('hidden');renderBasket();window.scrollTo(0,0)}
 function wwBasketQty(i,delta){const items=getBasket();if(!items[i])return;items[i].quantity=Math.max(1,(Number(items[i].quantity)||1)+delta);putBasket(items);renderBasket()}
-function wwBasketDetail(i){const x=getBasket()[i];if(!x)return;const fields=[['دسته‌بندی',x.category],['برند / سازنده',x.brand],['عرض',x.width],['طول',x.length],['ضخامت',x.thickness],['کد رنگ',x.colorCode],['توضیحات',x.description],['سایر مشخصات',x.extra],['موجودی ثبت‌شده',x.stock],['واحد فروش',x.unit],['نحوه فروش',x.saleMode]];const rows=fields.filter(z=>z[1]).map(z=>'<div class="ww-spec-row"><span>'+safeText(z[0])+'</span><b>'+safeText(z[1])+'</b></div>').join('');const modal=document.getElementById('wwProductDetailModal');if(!modal)return;modal.innerHTML='<div class="ww-detail-backdrop" onclick="this.parentElement.classList.add(\'hidden\')"><div class="ww-detail-card" onclick="event.stopPropagation()"><button class="btn light" onclick="document.getElementById(\'wwProductDetailModal\').classList.add(\'hidden\')">بستن ×</button><h3>'+safeText(x.name)+'</h3>'+(x.image?'<img class="ww-detail-image" src="'+x.image+'" alt="">':'')+'<p class="note">فروشگاه: '+safeText(x.shop||'')+'</p>'+(rows||'<p class="note">فروشنده برای این کالا مشخصات تکمیلی ثبت نکرده است.</p>')+'</div></div>';modal.classList.remove('hidden')}
+function wwBasketDetail(i){const x=getBasket()[i];if(!x)return;const fields=[['دسته‌بندی',x.category],['برند / سازنده',x.brand],['عرض',x.width],['طول',x.length],['ضخامت',x.thickness],['کد رنگ',x.colorCode],['توضیحات',x.description],['سایر مشخصات',x.extra],['موجودی ثبت‌شده',x.stock],['واحد فروش',x.unit],['نحوه فروش',x.saleMode]];const rows=fields.filter(z=>z[1]).map(z=>'<div class="ww-spec-row"><span>'+safeText(z[0])+'</span><b>'+safeText(z[1])+'</b></div>').join('');const modal=document.getElementById('wwProductDetailModal');if(!modal)return;modal.innerHTML='<div class="ww-detail-backdrop" onclick="wwCloseProductDetail()"><div class="ww-detail-card" onclick="event.stopPropagation()"><button class="btn light" onclick="wwCloseProductDetail()">بستن ×</button><h3>'+safeText(x.name)+'</h3>'+(x.image?'<img class="ww-detail-image" src="'+x.image+'" alt="">':'')+'<p class="note">فروشگاه: '+safeText(x.shop||'')+'</p>'+(rows||'<p class="note">فروشنده برای این کالا مشخصات تکمیلی ثبت نکرده است.</p>')+'</div></div>';modal.classList.remove('hidden')}
 function renderBasket(){
  const box=document.getElementById('basketItems');if(!box)return;const items=getBasket();
  if(!items.length){box.innerHTML='<p class="note">هنوز کالایی انتخاب نکرده‌ای. در بازار، روی «افزودن به لیست انتخابی» بزن.</p>';return}
@@ -663,7 +663,7 @@ function wwCurrentShopId(){const username=(localStorage.getItem('ww-current-user
 function wwGetShopProfiles(){try{return JSON.parse(localStorage.getItem('ww-shops')||'{}')}catch(e){return {}}}
 function wwGetShopProfile(id){const all=wwGetShopProfiles();if(all[id])return all[id];const current=(()=>{try{return JSON.parse(localStorage.getItem('ww-shop')||'{}')}catch(e){return {}}})();return current.shopId===id?current:{}}
 function wwSaveShopProfile(data){const all=wwGetShopProfiles();all[data.shopId]=data;localStorage.setItem('ww-shops',JSON.stringify(all));localStorage.setItem('ww-shop',JSON.stringify(data))}
-function wwOpenStore(id){const products=wwGetProducts().filter(p=>(p.shopId||wwCurrentShopId())===id);const shop=wwGetShopProfile(id);const page=document.getElementById('storePage');if(!page)return;document.getElementById('marketPage').classList.add('hidden');document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.add('hidden');page.classList.remove('hidden');page.dataset.store=id;const name=shop.name||products[0]?.shopName||'ویترین فروشگاه';const logo=shop.logo&&shop.logo!=='about:blank'?'<img src="'+shop.logo+'" alt="" style="width:54px;height:54px;object-fit:contain;border-radius:10px">':'';const banner=shop.banner&&shop.banner!=='about:blank'?'<img src="'+shop.banner+'" alt="" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:12px 0">':'';page.innerHTML='<div class="seller-head"><div style="display:flex;align-items:center;gap:12px">'+logo+'<div><h2>'+safeText(name)+'</h2><p>'+safeText(shop.desc||'ویترین محصولات فروشگاه در وین‌وین')+'</p></div></div><button class="btn light" type="button" onclick="marketView()">بازگشت به بازار</button></div>'+banner+'<div class="seller-form"><h3>کاتالوگ کالاهای این فروشگاه</h3><p class="note">با انتخاب هر کالا می‌توانی مشخصات آن را ببینی و به لیست انتخابی اضافه کنی.</p><div class="products">'+(products.length?products.map(p=>'<article class="product"><div class="product-art">'+(p.image?'<img class="ww-market-image" src="'+p.image+'" alt="">':'▤')+'</div><div class="product-info"><b>'+safeText(p.name||'کالای بدون نام')+'</b><small>'+safeText(p.category||'')+' · '+safeText(p.unit||'واحد')+' · '+safeText(p.stock||'موجودی نامشخص')+'</small><div class="product-foot">'+(p.price?wwMoney(wwMoneyNumber(p.price)||p.price)+' / '+safeText(p.unit||'واحد'):'استعلام قیمت')+'</div><button type="button" class="btn light" onclick="wwAddStoreProduct(\''+String(p.id).replace(/'/g,'')+'\')">＋ افزودن به لیست انتخابی</button></div></article>').join(''):'<p class="note">هنوز کالایی در این فروشگاه ثبت نشده است.</p>')+'</div></div>';window.scrollTo(0,0)}
+function wwOpenStore(id){const products=wwGetProducts().filter(p=>(p.shopId||wwCurrentShopId())===id);const shop=wwGetShopProfile(id);const page=document.getElementById('storePage');if(!page)return;document.getElementById('marketPage').classList.add('hidden');document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('registerPage').classList.add('hidden');document.getElementById('basketPage').classList.add('hidden');page.classList.remove('hidden');page.dataset.store=id;const name=shop.name||products[0]?.shopName||'ویترین فروشگاه';const logo=shop.logo&&shop.logo!=='about:blank'?'<img src="'+shop.logo+'" alt="" style="width:54px;height:54px;object-fit:contain;border-radius:10px">':'';const banner=shop.banner&&shop.banner!=='about:blank'?'<img src="'+shop.banner+'" alt="" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:12px 0">':'';page.innerHTML='<div class="seller-head"><div style="display:flex;align-items:center;gap:12px">'+logo+'<div><h2>'+safeText(name)+'</h2><p>'+safeText(shop.desc||'ویترین محصولات فروشگاه در وین‌وین')+'</p></div></div><button class="btn light" type="button" onclick="wwGoBack()">بازگشت به بازار</button></div>'+banner+'<div class="seller-form"><h3>کاتالوگ کالاهای این فروشگاه</h3><p class="note">با انتخاب هر کالا می‌توانی مشخصات آن را ببینی و به لیست انتخابی اضافه کنی.</p><div class="products">'+(products.length?products.map(p=>'<article class="product"><div class="product-art">'+(p.image?'<img class="ww-market-image" src="'+p.image+'" alt="">':'▤')+'</div><div class="product-info"><b>'+safeText(p.name||'کالای بدون نام')+'</b><small>'+safeText(p.category||'')+' · '+safeText(p.unit||'واحد')+' · '+safeText(p.stock||'موجودی نامشخص')+'</small><div class="product-foot">'+(p.price?wwMoney(wwMoneyNumber(p.price)||p.price)+' / '+safeText(p.unit||'واحد'):'استعلام قیمت')+'</div><button type="button" class="btn light" onclick="wwAddStoreProduct(\''+String(p.id).replace(/'/g,'')+'\')">＋ افزودن به لیست انتخابی</button></div></article>').join(''):'<p class="note">هنوز کالایی در این فروشگاه ثبت نشده است.</p>')+'</div></div>';window.scrollTo(0,0)}
 function wwAddStoreProduct(id){const p=wwGetProducts().find(x=>String(x.id)===String(id));if(p)saveProductToBasket(p)}
 function wwBasketGoStore(i){const x=getBasket()[i];if(x)wwOpenStore(x.shopId||wwCurrentShopId())}
 
@@ -791,5 +791,101 @@ body.dark .ww-basket-item{background:#1b2b35;border-color:#344650}body.dark .ww-
 #authModeCard{margin-top:14px}
 @media(max-width:520px){.auth-mode-tabs{grid-template-columns:1fr 1fr}}
 </style>
+
+<script>
+/* WIN WIN layered navigation: browser Back, Android Back and in-page Back */
+(function(){
+ if(window.__wwLayerNavigationInstalled)return;
+ window.__wwLayerNavigationInstalled=true;
+ const ids=['marketPage','storePage','dashboardPage','registerPage','basketPage'];
+ const visible=id=>{const el=document.getElementById(id);return !!el&&!el.classList.contains('hidden')};
+ const routeNow=()=>{
+  if(visible('wwProductDetailModal'))return 'product-detail';
+  if(visible('storePage'))return 'store';
+  if(visible('basketPage'))return 'basket';
+  if(visible('dashboardPage'))return 'dashboard';
+  if(visible('registerPage'))return 'register';
+  return 'market';
+ };
+ const capture=()=>({
+  route:routeNow(),
+  visible:Object.fromEntries(ids.map(id=>[id,visible(id)])),
+  storeId:document.getElementById('storePage')?.dataset.store||null,
+  storeHTML:visible('storePage')?(document.getElementById('storePage')?.innerHTML||null):null,
+  dashboardPreview:document.getElementById('dashboardPage')?.dataset.preview||'false',
+  modalVisible:visible('wwProductDetailModal'),
+  modalHTML:document.getElementById('wwProductDetailModal')?.innerHTML||'',
+  scrollX:window.scrollX||0,
+  scrollY:window.scrollY||0
+ });
+ const restore=snap=>{
+  if(!snap){window.marketViewOriginal?.();return}
+  ids.forEach(id=>document.getElementById(id)?.classList.toggle('hidden',!snap.visible?.[id]));
+  const store=document.getElementById('storePage');
+  if(store&&snap.route==='store'&&snap.storeHTML!==null){store.innerHTML=snap.storeHTML;if(snap.storeId)store.dataset.store=snap.storeId}
+  const dash=document.getElementById('dashboardPage');
+  if(dash)dash.dataset.preview=snap.dashboardPreview||'false';
+  const modal=document.getElementById('wwProductDetailModal');
+  if(modal){modal.innerHTML=snap.modalHTML||'';modal.classList.toggle('hidden',!snap.modalVisible)}
+  requestAnimationFrame(()=>window.scrollTo(snap.scrollX||0,snap.scrollY||0));
+ };
+ let busy=false;
+ const currentState=()=>history.state&&history.state.wwLayerNav?history.state:{wwLayerNav:true,route:routeNow(),snapshot:capture()};
+ const navigate=(target,action)=>{
+  if(busy){action();return}
+  const current=currentState();
+  const from=routeNow();
+  if(target&&target!==from){
+   history.replaceState({...current,route:from,snapshot:capture()},'');
+   history.pushState({wwLayerNav:true,route:target,snapshot:null},'');
+  }
+  busy=true;
+  try{action()}finally{busy=false}
+  const next=currentState();
+  history.replaceState({...next,route:routeNow(),snapshot:capture()},'');
+ };
+ const wrap=(name,targetFn)=>{
+  const original=window[name];
+  if(typeof original!=='function'||original.__wwWrapped)return;
+  const wrapped=function(...args){
+   if(busy)return original.apply(this,args);
+   return navigate(targetFn(...args),()=>original.apply(this,args));
+  };
+  wrapped.__wwWrapped=true;
+  wrapped.__wwOriginal=original;
+  window[name]=wrapped;
+ };
+ wrap('marketView',()=> 'market');
+ wrap('dashboardView',()=> 'dashboard');
+ wrap('showRegister',mode=> 'register');
+ wrap('showBasket',()=> 'basket');
+ wrap('wwOpenStore',()=> 'store');
+ wrap('wwBasketDetail',()=> 'product-detail');
+ window.marketViewOriginal=window.marketView?.__wwOriginal||window.marketView;
+ window.wwGoBack=function(){
+  if(history.state?.wwLayerNav&&history.state.route!=='market'){history.back();return}
+  if(routeNow()!=='market'){history.back();return}
+  if(history.length>1)history.back();
+ };
+ window.wwCloseProductDetail=function(){
+  if(routeNow()==='product-detail'&&history.state?.wwLayerNav){history.back();return}
+  document.getElementById('wwProductDetailModal')?.classList.add('hidden');
+ };
+ if('scrollRestoration'in history)history.scrollRestoration='manual';
+ if(!history.state?.wwLayerNav){
+  history.replaceState({wwLayerNav:true,route:routeNow(),snapshot:capture()},'');
+ }else{
+  history.replaceState({...history.state,route:routeNow(),snapshot:capture()},'');
+ }
+ window.addEventListener('popstate',event=>{
+  const state=event.state;
+  if(state?.wwLayerNav){restore(state.snapshot||{route:state.route,visible:{marketPage:state.route==='market',storePage:state.route==='store',dashboardPage:state.route==='dashboard',registerPage:state.route==='register',basketPage:state.route==='basket'},modalVisible:state.route==='product-detail'});history.replaceState({...state,route:routeNow(),snapshot:capture()},'');}
+  else {restore({route:'market',visible:{marketPage:true,storePage:false,dashboardPage:false,registerPage:false,basketPage:false},modalVisible:false,scrollY:0,scrollX:0});}
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&routeNow()==='product-detail'){e.preventDefault();window.wwCloseProductDetail()}
+ });
+})();
+</script>
 </body></html>
 <style>.ww-store-name-link{border:0;background:transparent;color:var(--teal);font:inherit;font-size:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}.ww-store-link-card:focus-within{outline:2px solid var(--teal);outline-offset:2px}</style>
