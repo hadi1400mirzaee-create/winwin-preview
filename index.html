@@ -558,7 +558,28 @@ body.dark .ww-drawer-category-entry>span{background:#244f49;color:#8ce0c7}
 @media(max-width:900px){#categoryPage .ww-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){#categoryPage .ww-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-</head>
+
+<style>
+/* WIN WIN: direct seller contact, service profile and demo quote requests */
+.ww-service-panel{border:1px solid var(--line);border-radius:14px;padding:15px;margin:14px 0;background:var(--card,#fff)}
+.ww-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ww-service-grid label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.ww-service-grid input,.ww-service-grid textarea,.ww-service-grid select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:11px}
+.ww-service-checks{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0}
+.ww-service-checks label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink)}
+.ww-service-pill{display:inline-flex;padding:5px 9px;border-radius:20px;background:rgba(21,155,131,.1);color:var(--teal);font-size:9px;font-weight:800;margin:3px}
+.ww-contact-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ww-demo-warning{border:1px solid #e8c878;background:#fff8e6;color:#76551b;border-radius:10px;padding:10px 12px;font-size:10px;line-height:1.9;margin:10px 0}
+.ww-quote-form{display:grid;gap:10px}.ww-quote-form label{font-size:11px;color:var(--muted)}
+.ww-quote-form input,.ww-quote-form textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.ww-quote-consent{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.9}
+.ww-service-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff)}
+.ww-service-filter select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:10px}
+.ww-request-item{border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0;background:var(--card,#fff)}
+.ww-request-status{font-size:9px;font-weight:800;border-radius:20px;padding:4px 8px;background:#e8f5f1;color:#087c68}
+body.dark .ww-demo-warning{background:#3a321d;color:#f5d995;border-color:#75602b}
+@media(max-width:560px){.ww-service-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
 <div class="top"><div class="wrap">وین‌وین؛ بازار تخصصی کناف و ساخت خشک</div></div>
 <header><div class="wrap head"><a class="brand" href="#" onclick="marketView()" aria-label="وین‌وین"><img class="brand-logo" src="assets/winwin-logo.svg" alt="لوگوی WIN WIN"><span class="brand-caption"><strong>WIN WIN</strong><small>بازار کناف و ساخت خشک</small></span></a><nav class="ww-desktop-nav"><a href="#" onclick="marketView();return false">صفحه اصلی</a></nav><button class="btn light hidden" id="basketButton" type="button" onclick="showBasket()" aria-label="سبد انتخابی" title="سبد انتخابی" style="position:relative;display:inline-flex;align-items:center;gap:5px;padding:8px 11px"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span id="basketCount" style="font-size:10px">۰</span></button><button class="btn light hidden" id="profileButton" type="button" onclick="wwOpenProfile()" aria-label="پروفایل"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-left:5px"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"/></svg>پروفایل</button><button class="btn light" id="accountButton" onclick="accountAction()">ثبت‌نام و ورود</button><button class="btn dark hidden" id="officeButton" onclick="dashboardView()">دفتر من</button><button class="btn light hidden" id="logoutButton" onclick="logoutUser()">خروج</button></div><button class="btn light ww-menu-trigger" type="button" onclick="wwToggleMenu()" aria-label="باز کردن منوی اصلی" aria-expanded="false" id="wwMenuTrigger"><span class="ww-burger-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>منو</span></button><button class="btn light" id="themeToggle" onclick="toggleTheme()">☾ تم تاریک</button></header><div class="ww-menu-backdrop" id="wwMenuBackdrop" onclick="wwCloseMenu()" aria-hidden="true"></div>
@@ -1487,6 +1508,126 @@ function wwOpenMenuInfo(kind){
 }
 function wwCloseMenuInfo(){const layer=document.getElementById('wwMenuInfoLayer');if(layer)layer.style.display='none'}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')wwCloseMenu()});
+</script>
+
+<script>
+/* Preview-only direct contact and request-for-quote flow. No network request is made. */
+(function(){
+ const oldMarketRender=window.wwRenderMarketProducts;
+ window.wwServicesForShop=function(id){const p=wwGetShopProfile(id)||{};return p.services||{}};
+ window.wwEscapeAttr=function(v){return safeText(v??'').replace(/'/g,'&#39;')};
+ window.wwServiceBadges=function(services){
+  const labels={delivery:'حمل',installation:'نصب و اجرا',consulting:'مشاوره',estimate:'برآورد مصالح'};
+  return Object.keys(labels).filter(k=>services&&services[k]).map(k=>'<span class="ww-service-pill">'+labels[k]+'</span>').join('');
+ };
+ window.wwOpenQuote=function(productId){
+  const p=wwGetProducts().find(x=>String(x.id)===String(productId));if(!p)return;
+  const shopId=p.shopId||wwCurrentShopId(),shop=wwGetShopProfile(shopId),services=shop.services||{};
+  const modal=document.getElementById('wwProductDetailModal');if(!modal)return;
+  const shopName=shop.name||p.shopName||'فروشگاه ثبت‌نشده';
+  const phone=shop.phone||'',city=shop.city||'شهر ثبت نشده';
+  modal.classList.remove('hidden');
+  modal.innerHTML='<div class="ww-detail-backdrop" onclick="if(event.target===this)wwCloseProductDetail()"><div class="ww-detail-card" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="ww-market-tag">جزئیات کالا</span><button class="btn light" type="button" onclick="wwCloseProductDetail()">بستن ×</button></div><h3>'+safeText(p.name||'کالا')+'</h3>'+(p.image?'<img class="ww-detail-image" src="'+p.image+'" alt="">':'')+'<div class="ww-spec-row"><span>فروشگاه</span><b>'+safeText(shopName)+'</b></div><div class="ww-spec-row"><span>شهر</span><b>'+safeText(city)+'</b></div><div class="ww-spec-row"><span>قیمت</span><b>'+(p.price?safeText(wwMoney(wwMoneyNumber(p.price)||p.price)+' / '+(p.unit||'واحد')):'نیازمند استعلام')+'</b></div><div class="ww-spec-row"><span>موجودی</span><b>'+safeText(p.stock||'استعلام موجودی')+'</b></div><div class="ww-service-panel"><b>خدمات فروشگاه</b><div style="margin-top:7px">'+(wwServiceBadges(services)||'<span class="note">خدمتی ثبت نشده است.</span>')+'</div><p class="note">'+safeText(services.area||'محدوده خدمت‌رسانی ثبت نشده')+'</p><p class="note">'+safeText(services.costNote||'توضیح هزینه خدمات ثبت نشده')+'</p></div><div class="ww-contact-row">'+(phone?'<a class="btn green" href="tel:'+encodeURIComponent(phone)+'">تماس با فروشنده</a>':'<span class="note">شماره تماس فروشگاه ثبت نشده است.</span>')+'<button class="btn dark" type="button" onclick="wwShowQuoteForm(\''+wwEscapeAttr(p.id)+'\')">درخواست قیمت</button></div><div id="wwQuoteFormMount"></div><p class="note">وین‌وین فروشنده کالا نیست؛ قیمت نهایی و شرایط معامله مستقیماً با فروشگاه هماهنگ می‌شود.</p></div></div>';
+ };
+ window.wwShowQuoteForm=function(productId){
+  const p=wwGetProducts().find(x=>String(x.id)===String(productId));if(!p)return;
+  const shop=wwGetShopProfile(p.shopId||wwCurrentShopId()),mount=document.getElementById('wwQuoteFormMount');if(!mount)return;
+  const account=localStorage.getItem('ww-current-username')||'';
+  mount.innerHTML='<div class="ww-service-panel"><h3 style="margin:0 0 8px">درخواست قیمت</h3><div class="ww-demo-warning"><b>نسخه نمایشی:</b> این درخواست به فروشنده ارسال نمی‌شود و فقط برای نمایش روند کار در همین مرورگر ثبت خواهد شد.</div><form class="ww-quote-form" onsubmit="wwSubmitDemoQuote(event,\''+wwEscapeAttr(p.id)+'\')"><div><label>کالا</label><input value="'+safeText(p.name||'')+'" readonly></div><div><label>تعداد درخواستی</label><input id="wwQuoteQty" required inputmode="decimal" placeholder="مثلاً ۲۰"></div><div><label>توضیحات تکمیلی (اختیاری)</label><textarea id="wwQuoteNote" rows="3" placeholder="مشخصات، زمان موردنیاز یا توضیح دیگر"></textarea></div><div class="ww-demo-warning">اطلاعاتی که در صورت فعال بودن سرور به فروشنده می‌رسد:<br><b>فروشگاه مقصد:</b> '+safeText(shop.name||p.shopName||'فروشگاه')+'<br><b>نام کاربری/شماره تماس شما:</b> '+safeText(account||'در حساب نمایشی ثبت نشده')+'<br><b>کالا، تعداد و توضیحات:</b> مطابق اطلاعات بالا</div><label class="ww-quote-consent"><input id="wwQuoteConsent" type="checkbox" required style="margin-top:5px"> با آگاهی از موارد بالا، رضایت می‌دهم این اطلاعات در نسخه عملیاتی برای همین فروشگاه ارسال شود.</label><button class="btn green" type="submit">ثبت نمایشی درخواست قیمت</button></form></div>';
+ };
+ window.wwSubmitDemoQuote=function(event,productId){
+  event.preventDefault();const p=wwGetProducts().find(x=>String(x.id)===String(productId));if(!p)return;
+  const consent=document.getElementById('wwQuoteConsent');if(!consent?.checked){alert('برای ادامه باید رضایت خودت را اعلام کنی.');return}
+  const items=(()=>{try{return JSON.parse(localStorage.getItem('ww-demo-quote-requests')||'[]')}catch(e){return []}})();
+  const shopId=p.shopId||wwCurrentShopId(),shop=wwGetShopProfile(shopId);
+  const rec={id:'DEMO-'+Date.now().toString(36).toUpperCase(),shopId,shopName:shop.name||p.shopName||'فروشگاه',productId:p.id,productName:p.name,quantity:document.getElementById('wwQuoteQty')?.value||'',note:document.getElementById('wwQuoteNote')?.value||'',customer:localStorage.getItem('ww-current-username')||'کاربر نمایشی',status:'new',createdAt:new Date().toISOString(),demo:true};
+  items.unshift(rec);localStorage.setItem('ww-demo-quote-requests',JSON.stringify(items));
+  const mount=document.getElementById('wwQuoteFormMount');
+  if(mount)mount.innerHTML='<div class="ww-demo-warning"><b>درخواست نمایشی ثبت شد.</b><br>این اطلاعات فقط در حافظه همین مرورگر ذخیره شد؛ هیچ پیامی به فروشنده یا سرور ارسال نشده است.</div>';
+ };
+ window.wwCloseProductDetail=function(){document.getElementById('wwProductDetailModal')?.classList.add('hidden')};
+ window.wwRenderMarketProducts=function(){
+  const grid=document.getElementById('productGrid');if(!grid)return;
+  grid.querySelectorAll('[data-ww-custom="1"]').forEach(el=>el.remove());
+  wwGetProducts().forEach(x=>{
+   const card=document.createElement('article');card.className='product ww-store-link-card';card.dataset.wwCustom='1';card.dataset.name=x.name||'';card.dataset.cat=wwCanonicalCategory(x.category)||'ابزار دستی و برقی';card.dataset.storeId=x.shopId||wwCurrentShopId();card.dataset.productId=x.id;card.title='مشاهده جزئیات کالا و ارتباط با فروشنده';card.style.cursor='pointer';
+   const art=document.createElement('div');art.className='product-art';if(x.image){const img=document.createElement('img');img.src=x.image;img.alt=x.name;img.className='ww-market-image';art.appendChild(img)}else art.textContent='▤';
+   const info=document.createElement('div');info.className='product-info';const title=document.createElement('b');title.textContent=x.name||'کالای بدون نام';
+   const shop=wwGetShopProfile(x.shopId||wwCurrentShopId()),small=document.createElement('small');small.textContent=(shop.name||x.shopName||'فروشگاه')+' · '+(shop.city||'شهر ثبت نشده')+' · '+(x.category||'سایر کالاها');
+   const foot=document.createElement('div');foot.className='product-foot';const base=wwMoneyNumber(x.price),discount=Math.min(99,Math.max(0,Number(x.discountPercent)||0));foot.textContent=base?wwMoney(Math.round(base*(100-discount)/100))+' / '+(x.unit||'واحد'):'درخواست قیمت';
+   const actions=document.createElement('div');actions.className='ww-contact-row';actions.innerHTML='<button class="btn green" type="button">جزئیات و تماس</button><button class="btn light" type="button">درخواست قیمت</button>';
+   actions.children[0].addEventListener('click',e=>{e.stopPropagation();wwOpenQuote(x.id)});actions.children[1].addEventListener('click',e=>{e.stopPropagation();wwOpenQuote(x.id);setTimeout(()=>wwShowQuoteForm(x.id),0)});
+   card.addEventListener('click',()=>wwOpenQuote(x.id));info.append(title,small,foot,actions);card.append(art,info);grid.appendChild(card);
+  });
+  if(typeof decorateSaveButtons==='function')decorateSaveButtons(grid);
+ };
+ const oldStore=window.wwOpenStore;
+ window.wwOpenStore=function(id){
+  const products=wwGetProducts().filter(p=>(p.shopId||wwCurrentShopId())===id),shop=wwGetShopProfile(id)||{},page=document.getElementById('storePage');if(!page)return;
+  wwHidePublicViews();page.classList.remove('hidden');page.dataset.store=id;
+  const services=shop.services||{},phone=shop.phone||'',name=shop.name||products[0]?.shopName||'ویترین فروشگاه';
+  const logo=shop.logo&&shop.logo!=='about:blank'?'<img src="'+shop.logo+'" alt="" style="width:54px;height:54px;object-fit:contain;border-radius:10px">':'';
+  const serviceBox='<div class="ww-service-panel"><h3>خدمات فروشگاه</h3><div>'+ (wwServiceBadges(services)||'<span class="note">هنوز خدمتی ثبت نشده است.</span>')+'</div><p class="note">محدوده خدمت‌رسانی: '+safeText(services.area||'ثبت نشده')+'</p><p class="note">توضیح هزینه: '+safeText(services.costNote||'ثبت نشده')+'</p></div>';
+  page.innerHTML='<div class="seller-head"><div style="display:flex;align-items:center;gap:12px">'+logo+'<div><h2>'+safeText(name)+'</h2><p>'+safeText(shop.city||'شهر ثبت نشده')+' · '+safeText(shop.desc||'ویترین فروشگاه در وین‌وین')+'</p></div></div><div class="ww-contact-row">'+(phone?'<a class="btn green" href="tel:'+encodeURIComponent(phone)+'">تماس با فروشنده</a>':'')+'<button class="btn light" type="button" onclick="wwShareStore(\''+String(id).replace(/'/g,'')+'\')">اشتراک‌گذاری</button><button class="btn light" type="button" onclick="wwGoBack()">بازگشت</button></div></div>'+serviceBox+'<div class="seller-form"><h3>کالاهای فروشگاه</h3><div class="products">'+(products.length?products.map(p=>'<article class="product"><div class="product-art">'+(p.image?'<img class="ww-market-image" src="'+p.image+'" alt="">':'▤')+'</div><div class="product-info"><b>'+safeText(p.name||'کالا')+'</b><small>'+safeText(p.category||'')+' · '+safeText(p.unit||'واحد')+' · '+safeText(p.stock||'استعلام موجودی')+'</small><div class="product-foot">'+(p.price?safeText(wwMoney(wwMoneyNumber(p.price)||p.price)+' / '+(p.unit||'واحد')):'استعلام قیمت')+'</div><div class="ww-contact-row"><button type="button" class="btn green" onclick="wwOpenQuote(\''+wwEscapeAttr(p.id)+'\')">جزئیات کالا</button><button type="button" class="btn light" onclick="wwOpenQuote(\''+wwEscapeAttr(p.id)+'\');setTimeout(()=>wwShowQuoteForm(\''+wwEscapeAttr(p.id)+'\'),0)">درخواست قیمت</button></div></div></article>').join(''):'<p class="note">هنوز کالایی در این فروشگاه ثبت نشده است.</p>')+'</div></div>';
+  window.scrollTo(0,0);
+ };
+ const originalDash=window.dashTab;
+ window.dashTab=function(tab,button){
+  originalDash(tab,button);
+  if(tab==='profile'){
+   const c=document.getElementById('dashContent');if(c&&!c.querySelector('#wwServicesForm'))wwAppendServicesForm(c);
+  }
+  if(tab==='orders')wwRenderDemoSellerRequests();
+ };
+ window.wwSellerPreviewTabOriginal=window.wwSellerPreviewTab;
+ window.wwSellerPreviewTab=function(tab,button){
+  window.wwSellerPreviewTabOriginal(tab,button);
+  if(tab==='profile'){
+   const c=document.getElementById('dashContent');if(c&&!c.querySelector('#wwServicesForm'))wwAppendServicesForm(c);
+  }
+  if(tab==='orders')wwRenderDemoSellerRequests();
+ };
+ window.wwAppendServicesForm=function(container){
+  const id=wwCurrentShopId(),shop=wwGetShopProfile(id)||{},v=shop.services||{};
+  const checks=[['delivery','حمل'],['installation','نصب و اجرا'],['consulting','مشاوره'],['estimate','برآورد مصالح']];
+  container.insertAdjacentHTML('beforeend','<section class="ww-service-panel"><h3>خدمات و محدوده فعالیت فروشگاه</h3><p class="note">خدماتی را که واقعاً ارائه می‌کنی انتخاب کن. این اطلاعات در ویترین فروشگاه و کنار کالاها نمایش داده می‌شوند.</p><form id="wwServicesForm" onsubmit="wwSaveServices(event)"><div class="ww-service-grid"><div><label>نام شهر</label><input id="wwShopCity" value="'+safeText(shop.city||'')+'" placeholder="شهر محل فعالیت"></div><div><label>شماره تماس فروشگاه</label><input id="wwShopPhone" value="'+safeText(shop.phone||'')+'" inputmode="tel" placeholder="شماره پاسخ‌گویی"></div></div><div class="ww-service-checks">'+checks.map(([k,label])=>'<label><input type="checkbox" id="wwService_'+k+'" '+(v[k]?'checked':'')+'> '+label+'</label>').join('')+'</div><div class="ww-service-grid"><div><label>محدوده خدمت‌رسانی</label><input id="wwServiceArea" value="'+safeText(v.area||'')+'" placeholder="مثلاً شهرها یا محدوده‌های پوشش"></div><div><label>توضیح هزینه خدمات</label><input id="wwServiceCost" value="'+safeText(v.costNote||'')+'" placeholder="مثلاً هزینه با توجه به فاصله و حجم کار"></div><div style="grid-column:1/-1"><label>توضیحات خدمات (اختیاری)</label><textarea id="wwServiceDescription" rows="3" placeholder="جزئیات شرایط حمل، اجرا یا مشاوره">'+safeText(v.description||'')+'</textarea></div></div><button class="btn green" type="submit" style="margin-top:12px">ذخیره خدمات فروشگاه</button><p class="note" id="wwServicesSaved"></p></form></section>');
+ };
+ window.wwSaveServices=function(event){
+  event.preventDefault();const id=wwCurrentShopId(),old=wwGetShopProfile(id)||{};
+  const services={delivery:!!document.getElementById('wwService_delivery')?.checked,installation:!!document.getElementById('wwService_installation')?.checked,consulting:!!document.getElementById('wwService_consulting')?.checked,estimate:!!document.getElementById('wwService_estimate')?.checked,area:document.getElementById('wwServiceArea')?.value.trim()||'',costNote:document.getElementById('wwServiceCost')?.value.trim()||'',description:document.getElementById('wwServiceDescription')?.value.trim()||''};
+  const data={...old,shopId:id,city:document.getElementById('wwShopCity')?.value.trim()||'',phone:document.getElementById('wwShopPhone')?.value.trim()||'',services};
+  wwSaveShopProfile(data);const msg=document.getElementById('wwServicesSaved');if(msg)msg.textContent='اطلاعات خدمات فقط در همین مرورگر ذخیره شد؛ هنوز روی سرور یا نسخه عمومی ثبت نمی‌شود.';
+ };
+ window.wwRenderDemoSellerRequests=function(){
+  const box=document.getElementById('dashContent');if(!box)return;
+  const all=(()=>{try{return JSON.parse(localStorage.getItem('ww-demo-quote-requests')||'[]')}catch(e){return []}})().filter(x=>x.shopId===wwCurrentShopId());
+  const host=box.querySelector('#wwDemoRequests');if(!host)return;
+  host.innerHTML=all.length?all.map((r,i)=>'<div class="ww-request-item"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>'+safeText(r.productName)+'</b><span class="ww-request-status">'+({new:'جدید',contacted:'تماس گرفته شد',closed:'بسته شد'}[r.status]||'جدید')+'</span></div><p class="note">تعداد: '+safeText(r.quantity)+' · '+safeText(new Date(r.createdAt).toLocaleString('fa-IR'))+'</p><p class="note">توضیحات: '+safeText(r.note||'—')+'</p><p class="note">شناسه مشتری نمایشی: '+safeText(r.customer)+'</p><div class="ww-contact-row"><button class="btn light" onclick="wwSetDemoRequestStatus('+i+',\'contacted\')">تماس گرفته شد</button><button class="btn light" onclick="wwSetDemoRequestStatus('+i+',\'closed\')">بسته شد</button></div></div>').join(''):'<div class="ww-empty-state compact"><b>هنوز درخواست نمایشی وجود ندارد</b><p>در نسخه فعلی هیچ درخواست واقعی به فروشگاه ارسال نمی‌شود.</p></div>';
+ };
+ window.wwSetDemoRequestStatus=function(index,status){
+  const all=(()=>{try{return JSON.parse(localStorage.getItem('ww-demo-quote-requests')||'[]')}catch(e){return []}})().filter(x=>x.shopId===wwCurrentShopId());
+  const rec=all[index];if(!rec)return;rec.status=status;const global=(()=>{try{return JSON.parse(localStorage.getItem('ww-demo-quote-requests')||'[]')}catch(e){return []}})();const at=global.findIndex(x=>x.id===rec.id);if(at>=0)global[at]=rec;localStorage.setItem('ww-demo-quote-requests',JSON.stringify(global));wwRenderDemoSellerRequests();
+ };
+ const priorDashRender=window.wwSellerPreviewTab;
+ /* Add a requests host after either office renderer has built its content. */
+ const wrapOrders=fn=>function(tab,button){fn(tab,button);if(tab==='orders'){const c=document.getElementById('dashContent');if(c){let host=c.querySelector('#wwDemoRequests');if(!host){host=document.createElement('div');host.id='wwDemoRequests';c.appendChild(host)}wwRenderDemoSellerRequests()}}};
+ window.dashTab=wrapOrders(window.dashTab);
+ window.wwSellerPreviewTab=wrapOrders(window.wwSellerPreviewTab);
+ const oldFilter=window.wwApplyProductFilters;
+ window.wwApplyProductFilters=function(){
+  oldFilter?.();const grid=document.getElementById('productGrid');if(!grid)return;
+  const val=document.getElementById('wwServiceFilter')?.value||'all';
+  grid.querySelectorAll('.ww-store-link-card').forEach(card=>{const p=wwGetProducts().find(x=>String(x.id)===String(card.dataset.productId));const services=wwGetShopProfile(p?.shopId||wwCurrentShopId()).services||{};if(val!=='all'&&!services[val])card.style.display='none'});
+ };
+ document.addEventListener('DOMContentLoaded',()=>{
+  const grid=document.getElementById('productGrid');if(grid&&!document.getElementById('wwServiceFilter'))grid.insertAdjacentHTML('beforebegin','<div class="ww-service-filter"><b style="font-size:10px">فیلتر خدمات فروشگاه‌ها:</b><select id="wwServiceFilter" onchange="wwApplyProductFilters()"><option value="all">همه خدمات</option><option value="delivery">دارای حمل</option><option value="installation">دارای نصب و اجرا</option><option value="consulting">دارای مشاوره</option><option value="estimate">دارای برآورد مصالح</option></select></div>');
+  window.wwRenderMarketProducts();window.wwApplyProductFilters();
+ });
+ if(document.readyState!=='loading'){
+  const grid=document.getElementById('productGrid');if(grid&&!document.getElementById('wwServiceFilter'))grid.insertAdjacentHTML('beforebegin','<div class="ww-service-filter"><b style="font-size:10px">فیلتر خدمات فروشگاه‌ها:</b><select id="wwServiceFilter" onchange="wwApplyProductFilters()"><option value="all">همه خدمات</option><option value="delivery">دارای حمل</option><option value="installation">دارای نصب و اجرا</option><option value="consulting">دارای مشاوره</option><option value="estimate">دارای برآورد مصالح</option></select></div>');
+  window.wwRenderMarketProducts();window.wwApplyProductFilters();
+ }
+})();
 </script>
 </body></html>
 <style>.ww-store-name-link{border:0;background:transparent;color:var(--teal);font:inherit;font-size:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}.ww-store-link-card:focus-within{outline:2px solid var(--teal);outline-offset:2px}</style>
