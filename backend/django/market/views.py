@@ -112,14 +112,17 @@ def create_quote(request):
     items=data.get("items")
     if not isinstance(items,list) or not items or len(items)>30:return fail("اقلام درخواست معتبر نیست.")
     consent_text="با ارسال این درخواست، نام و شماره تماس حساب شما و جزئیات اقلام به فروشگاه انتخاب‌شده ارائه می‌شود. درخواست به‌تنهایی سفارش قطعی یا رزرو کالا نیست."
+    validated=[]
+    for item in items:
+        p=Product.objects.filter(pk=item.get("product_id"),approved=True,offers__store=store).first()
+        try:qty=Decimal(str(item.get("quantity","")))
+        except (InvalidOperation,ValueError):return fail("تعداد یکی از کالاها معتبر نیست.")
+        if not p or not qty.is_finite() or qty<=0:return fail("یکی از اقلام درخواست معتبر نیست.")
+        validated.append((p,qty,str(item.get("unit",""))[:40]))
     with transaction.atomic():
         q=QuoteRequest.objects.create(buyer=request.user,store=store,note=str(data.get("note",""))[:2000],consent_text=consent_text,consented_at=timezone.now())
-        for item in items:
-            p=Product.objects.filter(pk=item.get("product_id"),approved=True).first()
-            try:qty=Decimal(str(item.get("quantity","")))
-            except (InvalidOperation,ValueError):return fail("تعداد یکی از کالاها معتبر نیست.")
-            if not p or qty<=0:return fail("یکی از اقلام درخواست معتبر نیست.")
-            QuoteItem.objects.create(request=q,product_name_snapshot=p.name,quantity=qty,unit_snapshot=str(item.get("unit",""))[:40])
+        for p,qty,unit in validated:
+            QuoteItem.objects.create(request=q,product_name_snapshot=p.name,quantity=qty,unit_snapshot=unit)
     return JsonResponse({"ok":True,"request_id":str(q.id),"message":"درخواست ثبت شد؛ هماهنگی معامله مستقیماً انجام می‌شود."},status=201)
 
 @require_GET
