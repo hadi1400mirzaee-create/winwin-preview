@@ -51,11 +51,13 @@ def registration_start(request):
     phone=str(data.get("phone","")).strip();password=str(data.get("password",""));role=data.get("role","user")
     if not phone or len(phone)>16 or role not in ("seller","worker","user"):return fail("اطلاعات ثبت‌نام معتبر نیست.")
     if len(password)<12:return fail("رمز عبور باید حداقل ۱۲ نویسه باشد.")
+    if data.get("terms_accepted") is not True or data.get("privacy_accepted") is not True:return fail("پذیرش شرایط استفاده و حریم خصوصی لازم است.")
+    if role=="seller" and data.get("seller_terms_accepted") is not True:return fail("پذیرش تعهدنامه فروشنده لازم است.")
     if User.objects.filter(phone=phone).exists():return fail("در صورت امکان ثبت‌نام، کد تأیید ارسال می‌شود.",202)
     if not settings.SMS_PROVIDER or len(settings.OTP_HMAC_KEY)<32:return fail("زیرساخت پیامک هنوز فعال نشده است.",503)
     code=f"{secrets.randbelow(1000000):06d}";now=timezone.now()
     with transaction.atomic():
-        PendingRegistration.objects.update_or_create(phone=phone,defaults={"password_hash":make_password(password),"role":role,"expires_at":now+timedelta(minutes=15)})
+        PendingRegistration.objects.update_or_create(phone=phone,defaults={"password_hash":make_password(password),"role":role,"terms_accepted":True,"privacy_accepted":True,"seller_terms_accepted":role=="seller","expires_at":now+timedelta(minutes=15)})
         OTPChallenge.objects.filter(phone=phone,purpose="register",consumed_at__isnull=True).delete()
         OTPChallenge.objects.create(phone=phone,purpose="register",code_hmac=otp_digest(phone,"register",code),expires_at=now+timedelta(minutes=3),resend_after=now+timedelta(seconds=60))
     try:send_otp(phone,code,"register")
@@ -79,8 +81,9 @@ def registration_verify(request):
     with transaction.atomic():
         user=User.objects.create(phone=phone,password=pending.password_hash,role=pending.role,phone_verified_at=timezone.now())
         challenge.consumed_at=timezone.now();challenge.save(update_fields=["consumed_at"]);pending.delete()
-        LegalAcceptance.objects.create(user=user,document_key="terms",version="draft-1")
-        LegalAcceptance.objects.create(user=user,document_key="privacy",version="draft-1")
+        if pending.terms_accepted: LegalAcceptance.objects.create(user=user,document_key="terms",version="draft-1")
+        if pending.privacy_accepted: LegalAcceptance.objects.create(user=user,document_key="privacy",version="draft-1")
+        if pending.seller_terms_accepted: LegalAcceptance.objects.create(user=user,document_key="seller",version="draft-1")
     login(request,user,backend="django.contrib.auth.backends.ModelBackend")
     return JsonResponse({"ok":True,"role":user.role})
 
