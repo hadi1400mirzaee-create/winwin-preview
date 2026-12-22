@@ -1,0 +1,22 @@
+name: Django backend checks
+on:
+  push:
+    branches: [feature/django-platform-mvp]
+    paths: ['backend/django/**', '.github/workflows/django-checks.yml']
+  pull_request:
+    paths: ['backend/django/**', '.github/workflows/django-checks.yml']
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/django
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q config market manage.py
+      - run: python manage.py check --settings=config.settings_test
+      - run: python manage.py test market --settings=config.settings_test
