@@ -1,3 +1,6 @@
+import os
+os.environ.setdefault("DJANGO_SECRET_KEY","test-only-secret-key-not-for-production")
+os.environ.setdefault("DEBUG","True")
 from .settings import *
 DEBUG = True
 DATABASES = {"default": {"ENGINE":"django.db.backends.sqlite3","NAME":":memory:"}}
