@@ -111,3 +111,34 @@ class QuoteItem(models.Model):
     product_name_snapshot = models.CharField(max_length=180)
     quantity = models.DecimalField(max_digits=14, decimal_places=3)
     unit_snapshot = models.CharField(max_length=40)
+
+
+class PendingRegistration(models.Model):
+    phone = models.CharField(max_length=16, unique=True, validators=[phone_validator])
+    password_hash = models.CharField(max_length=256)
+    role = models.CharField(max_length=12, choices=[("seller","فروشنده"),("worker","استادکار"),("user","کاربر")])
+    terms_accepted = models.BooleanField(default=False)
+    privacy_accepted = models.BooleanField(default=False)
+    seller_terms_accepted = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+
+class OTPChallenge(models.Model):
+    phone = models.CharField(max_length=16, validators=[phone_validator], db_index=True)
+    purpose = models.CharField(max_length=12, choices=[("register","ثبت‌نام"),("reset","بازیابی رمز")])
+    code_hmac = models.CharField(max_length=64)
+    expires_at = models.DateTimeField()
+    resend_after = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+    consumed_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        indexes = [models.Index(fields=["phone","purpose","created_at"])]
+
+class LegalAcceptance(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="legal_acceptances")
+    document_key = models.CharField(max_length=40)
+    version = models.CharField(max_length=30)
+    accepted_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user","document_key","version"], name="unique_legal_acceptance")]
