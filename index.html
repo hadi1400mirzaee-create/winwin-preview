@@ -639,6 +639,47 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal)!important;box-s
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 .ww-store-name-link{border:0;background:transparent;color:var(--teal);font:inherit;font-size:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
 .ww-store-link-card:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+</style><style id="ww-premium-finish">
+.ww-hero{position:relative;overflow:hidden;padding:62px 0 52px!important;background:radial-gradient(circle at 82% 18%,rgba(54,180,151,.24),transparent 25%),radial-gradient(circle at 10% 95%,rgba(67,123,159,.22),transparent 28%),linear-gradient(125deg,#0d1d2b 0%,#153a46 58%,#174d50 100%)!important}
+.ww-hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,#000,transparent 80%)}
+.ww-hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.09);border-radius:50%;left:-190px;top:-250px;box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 84px rgba(255,255,255,.018);pointer-events:none}
+.ww-hero-inner{position:relative;z-index:1;grid-template-columns:minmax(0,1fr)!important}
+.ww-hero-copy{max-width:900px}
+.ww-hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(157,226,209,.2);border-radius:999px;background:rgba(255,255,255,.055)}
+.ww-hero h1{letter-spacing:-.035em!important}
+.ww-search{padding:7px;border-radius:16px;box-shadow:0 16px 38px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.45)}
+.ww-search input{font-size:13px;padding:13px 15px}
+.ww-search .btn{min-width:112px;border-radius:11px}
+.ww-hero .hints button{transition:background .18s ease,border-color .18s ease}
+.ww-hero .hints button:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32)}
+.ww-advertising{padding:18px 0 10px}
+.ww-ad-pair{gap:16px}
+.ww-ad-card{min-height:145px;border-radius:20px;padding:20px 22px;box-shadow:0 16px 34px rgba(15,38,51,.1);border:1px solid rgba(255,255,255,.1)}
+.ww-own-ad{background:linear-gradient(120deg,#122b3d,#17675e)}
+.ww-seller-ad{background:linear-gradient(120deg,#26394e,#344b68)}
+.ww-ad-symbol{width:46px;height:46px;flex-basis:46px;border-radius:14px}
+.ww-ad-copy>span{font-size:9px;letter-spacing:.02em}
+.ww-ad-copy h2{font-size:14px;line-height:1.8}
+.ww-ad-copy p{font-size:10px;line-height:1.9}
+.ww-ad-card button{border-radius:11px;padding:11px 14px;transition:transform .18s ease,background .18s ease}
+.ww-ad-card button:hover{transform:translateY(-2px);background:#fff}
+.ww-home-products{padding:28px 0 44px}
+.ww-home-products .section-head{margin-bottom:16px}
+.ww-home-products .section-head h2{font-size:18px;letter-spacing:-.02em}
+.ww-home-product-grid{gap:14px}
+.ww-home-product-grid .product{overflow:hidden;border:1px solid rgba(25,62,76,.08);border-radius:17px;background:var(--card,#fff)}
+.ww-home-product-grid .product-art{aspect-ratio:1.25/1}
+.ww-home-product-grid .product-info{padding:12px}
+.ww-home-product-grid .product-info b{font-size:12px;line-height:1.8}
+.ww-home-product-grid .product-info small{font-size:9px}
+.ww-home-product-grid .product-foot{font-size:11px;font-weight:900;margin-top:8px}
+body.dark .ww-home-product-grid .product{border-color:#314a53;background:var(--card)}
+body.dark .ww-home-product-grid .product-art{background:#1b3039}
+body.dark .ww-empty-state{background:linear-gradient(145deg,rgba(21,155,131,.08),rgba(22,38,47,.9))}
+#storePage.ww-storefront-premium .seller-form{border-color:color-mix(in srgb,var(--ww-store-primary) 16%,transparent)}
+#storePage.ww-storefront-premium .product{border-color:color-mix(in srgb,var(--ww-store-primary) 14%,transparent)}
+@media(max-width:700px){.ww-hero{padding:44px 0 38px!important}.ww-ad-card{min-height:120px;padding:14px}.ww-ad-copy h2{font-size:12px}.ww-ad-card button{padding:9px;font-size:8px}.ww-home-product-grid{gap:7px}.ww-home-product-grid .product-info{padding:7px}.ww-home-product-grid .product-info b{font-size:9px}.ww-home-product-grid .product-info small{font-size:7px}.ww-home-product-grid .product-foot{font-size:8px}}
+@media(max-width:480px){.ww-ad-pair{grid-template-columns:1fr}.ww-ad-card{min-height:100px}.ww-search .btn{min-width:82px}}
 </style></head>
 <body>
 <div class="top"><div class="wrap">وین‌وین؛ بازار تخصصی کناف و ساخت خشک</div></div>
@@ -1180,7 +1221,7 @@ function wwInitShopMap(){const el=document.getElementById('wwShopMap');if(!el||!
 function saveWwShop(){
  const old=wwGetShopProfile(wwCurrentShopId());const data={...old,shopId:wwCurrentShopId(),name:document.getElementById("wwShopName").value,desc:document.getElementById("wwShopDesc").value,logo:document.getElementById("wwLogoPreview").src,banner:document.getElementById("wwBannerPreview").src,latitude:wwShopPoint?.lat??old.latitude??null,longitude:wwShopPoint?.lng??old.longitude??null,themePrimary:document.getElementById('wwThemePrimary')?.value||'#159b83',themeAccent:document.getElementById('wwThemeAccent')?.value||'#24495b',themeBackground:document.getElementById('wwThemeBackground')?.value||'#f3f8f6',themeCard:document.getElementById('wwThemeCard')?.value||'#ffffff'};
  wwSaveShopProfile(data);
- document.getElementById("wwShopSaved").textContent="مشخصات و موقعیت انتخاب‌شده در همین مرورگر ذخیره شد.";
+ document.getElementById("wwShopSaved").textContent="مشخصات، رنگ‌بندی و موقعیت فروشگاه در همین مرورگر ذخیره شد.";
 }
 const originalDashTab=dashTab;
 dashTab=function(tab,button){
