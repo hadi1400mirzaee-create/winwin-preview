@@ -596,6 +596,90 @@ body.dark .ww-drawer-category-entry>span{background:#244f49;color:#8ce0c7}
 .ww-request-status{font-size:9px;font-weight:800;border-radius:20px;padding:4px 8px;background:#e8f5f1;color:#087c68}
 body.dark .ww-demo-warning{background:#3a321d;color:#f5d995;border-color:#75602b}
 @media(max-width:560px){.ww-service-grid{grid-template-columns:1fr}}
+</style><style id="ww-premium-polish">
+:root{--ww-premium-shadow:0 18px 48px rgba(18,43,58,.09)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 85% 0%,rgba(21,155,131,.055),transparent 34%),var(--bg)}
+header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);box-shadow:0 8px 26px rgba(16,38,51,.045)}
+body.dark header{background:rgba(20,35,43,.95)}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(18,54,67,.12)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(21,155,131,.35);outline-offset:2px}
+.product,.seller-form,.ww-service-panel,.ww-request-item{border-radius:18px;box-shadow:var(--ww-premium-shadow);transition:transform .2s ease,box-shadow .2s ease}
+.product:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(18,43,58,.13)}
+.product-art{overflow:hidden;background:linear-gradient(145deg,#edf5f4,#f8fbfb)}
+.product-art img{transition:transform .35s ease}
+.product:hover .product-art img{transform:scale(1.035)}
+input,select,textarea{transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--teal)!important;box-shadow:0 0 0 3px rgba(21,155,131,.09)}
+.ww-premium-kicker{display:inline-flex;align-items:center;gap:7px;color:var(--teal);font-size:10px;font-weight:900;letter-spacing:.08em}
+.ww-premium-kicker:before{content:"";width:20px;height:2px;border-radius:4px;background:currentColor}
+.ww-store-theme-editor{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(21,155,131,.045),rgba(255,255,255,.72))}
+.ww-store-theme-editor h4{margin:0 0 6px;font-size:13px}
+.ww-theme-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.ww-theme-field{display:flex;align-items:center;gap:8px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff)}
+.ww-theme-field label{font-size:10px;font-weight:700;flex:1}
+.ww-theme-field input[type=color]{width:34px;height:32px;padding:2px;border:0;border-radius:8px;background:transparent;cursor:pointer}
+.ww-theme-presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ww-theme-preset{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:var(--card,#fff);color:var(--ink);font:inherit;font-size:10px;font-weight:700}
+.ww-theme-preset i{display:flex;width:34px;height:14px;border-radius:8px;overflow:hidden}
+.ww-theme-preset i b{flex:1}
+.ww-theme-preview{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:14px;border-radius:15px;background:var(--preview-bg,#f5f8f8);color:var(--preview-ink,#20343e);border:1px solid rgba(0,0,0,.05)}
+.ww-theme-preview-card{padding:10px 12px;border-radius:12px;background:var(--preview-card,#fff);color:inherit;box-shadow:0 7px 18px rgba(0,0,0,.07)}
+.ww-theme-preview-action{border:0;border-radius:10px;padding:8px 13px;background:var(--preview-primary,#159b83);color:var(--preview-primary-text,#fff);font:inherit;font-size:10px;font-weight:800}
+#storePage.ww-storefront-premium{--ww-store-primary:#159b83;--ww-store-accent:#24495b;--ww-store-bg:#f5f8f8;--ww-store-card:#fff;color:var(--ink)}
+#storePage.ww-storefront-premium .seller-head{background:linear-gradient(125deg,var(--ww-store-primary),var(--ww-store-accent));color:var(--ww-store-head-text,#fff);border:0;border-radius:22px;padding:24px;box-shadow:0 18px 38px rgba(18,43,58,.12)}
+#storePage.ww-storefront-premium .seller-head p{color:var(--ww-store-head-text,#fff);opacity:.82}
+#storePage.ww-storefront-premium .seller-head .btn{border-color:color-mix(in srgb,var(--ww-store-head-text,#fff) 35%,transparent);background:rgba(255,255,255,.13);color:var(--ww-store-head-text,#fff)}
+#storePage.ww-storefront-premium .seller-form{background:var(--ww-store-bg);border-color:var(--ww-store-primary)}
+#storePage.ww-storefront-premium .product{background:var(--ww-store-card);border-color:var(--ww-store-primary)}
+#storePage.ww-storefront-premium .product-foot{color:var(--ww-store-primary)}
+#storePage.ww-storefront-premium .product .btn{background:var(--ww-store-primary);border-color:var(--ww-store-primary);color:#fff}
+@media(max-width:720px){.ww-theme-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#storePage.ww-storefront-premium .seller-head{padding:17px;border-radius:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+.ww-store-name-link{border:0;background:transparent;color:var(--teal);font:inherit;font-size:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+.ww-store-link-card:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+</style><style id="ww-premium-finish">
+.ww-hero{position:relative;overflow:hidden;padding:62px 0 52px!important;background:radial-gradient(circle at 82% 18%,rgba(54,180,151,.24),transparent 25%),radial-gradient(circle at 10% 95%,rgba(67,123,159,.22),transparent 28%),linear-gradient(125deg,#0d1d2b 0%,#153a46 58%,#174d50 100%)!important}
+.ww-hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,#000,transparent 80%)}
+.ww-hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.09);border-radius:50%;left:-190px;top:-250px;box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 84px rgba(255,255,255,.018);pointer-events:none}
+.ww-hero-inner{position:relative;z-index:1;grid-template-columns:minmax(0,1fr)!important}
+.ww-hero-copy{max-width:900px}
+.ww-hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(157,226,209,.2);border-radius:999px;background:rgba(255,255,255,.055)}
+.ww-hero h1{letter-spacing:-.035em!important}
+.ww-search{padding:7px;border-radius:16px;box-shadow:0 16px 38px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.45)}
+.ww-search input{font-size:13px;padding:13px 15px}
+.ww-search .btn{min-width:112px;border-radius:11px}
+.ww-hero .hints button{transition:background .18s ease,border-color .18s ease}
+.ww-hero .hints button:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32)}
+.ww-advertising{padding:18px 0 10px}
+.ww-ad-pair{gap:16px}
+.ww-ad-card{min-height:145px;border-radius:20px;padding:20px 22px;box-shadow:0 16px 34px rgba(15,38,51,.1);border:1px solid rgba(255,255,255,.1)}
+.ww-own-ad{background:linear-gradient(120deg,#122b3d,#17675e)}
+.ww-seller-ad{background:linear-gradient(120deg,#26394e,#344b68)}
+.ww-ad-symbol{width:46px;height:46px;flex-basis:46px;border-radius:14px}
+.ww-ad-copy>span{font-size:9px;letter-spacing:.02em}
+.ww-ad-copy h2{font-size:14px;line-height:1.8}
+.ww-ad-copy p{font-size:10px;line-height:1.9}
+.ww-ad-card button{border-radius:11px;padding:11px 14px;transition:transform .18s ease,background .18s ease}
+.ww-ad-card button:hover{transform:translateY(-2px);background:#fff}
+.ww-home-products{padding:28px 0 44px}
+.ww-home-products .section-head{margin-bottom:16px}
+.ww-home-products .section-head h2{font-size:18px;letter-spacing:-.02em}
+.ww-home-product-grid{gap:14px}
+.ww-home-product-grid .product{overflow:hidden;border:1px solid rgba(25,62,76,.08);border-radius:17px;background:var(--card,#fff)}
+.ww-home-product-grid .product-art{aspect-ratio:1.25/1}
+.ww-home-product-grid .product-info{padding:12px}
+.ww-home-product-grid .product-info b{font-size:12px;line-height:1.8}
+.ww-home-product-grid .product-info small{font-size:9px}
+.ww-home-product-grid .product-foot{font-size:11px;font-weight:900;margin-top:8px}
+body.dark .ww-home-product-grid .product{border-color:#314a53;background:var(--card)}
+body.dark .ww-home-product-grid .product-art{background:#1b3039}
+body.dark .ww-empty-state{background:linear-gradient(145deg,rgba(21,155,131,.08),rgba(22,38,47,.9))}
+#storePage.ww-storefront-premium .seller-form{border-color:color-mix(in srgb,var(--ww-store-primary) 16%,transparent)}
+#storePage.ww-storefront-premium .product{border-color:color-mix(in srgb,var(--ww-store-primary) 14%,transparent)}
+@media(max-width:700px){.ww-hero{padding:44px 0 38px!important}.ww-ad-card{min-height:120px;padding:14px}.ww-ad-copy h2{font-size:12px}.ww-ad-card button{padding:9px;font-size:8px}.ww-home-product-grid{gap:7px}.ww-home-product-grid .product-info{padding:7px}.ww-home-product-grid .product-info b{font-size:9px}.ww-home-product-grid .product-info small{font-size:7px}.ww-home-product-grid .product-foot{font-size:8px}}
+@media(max-width:480px){.ww-ad-pair{grid-template-columns:1fr}.ww-ad-card{min-height:100px}.ww-search .btn{min-width:82px}}
 </style></head>
 <body>
 <div class="top"><div class="wrap">وین‌وین؛ بازار تخصصی کناف و ساخت خشک</div></div>
@@ -1135,9 +1219,9 @@ function renderWwProducts(){
 let wwShopMap=null,wwShopMarker=null,wwShopPoint=null;
 function wwInitShopMap(){const el=document.getElementById('wwShopMap');if(!el||!window.L)return;const old=wwGetShopProfile(wwCurrentShopId());const center=old.latitude&&old.longitude?[old.latitude,old.longitude]:[32.4,53.7];wwShopMap=L.map(el).setView(center,old.latitude?15:5);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(wwShopMap);if(old.latitude&&old.longitude){wwShopPoint={lat:old.latitude,lng:old.longitude};wwShopMarker=L.marker(center).addTo(wwShopMap)}wwShopMap.on('click',e=>{wwShopPoint=e.latlng;if(wwShopMarker)wwShopMarker.setLatLng(e.latlng);else wwShopMarker=L.marker(e.latlng).addTo(wwShopMap);const out=document.getElementById('wwShopCoords');if(out)out.textContent='موقعیت انتخاب‌شده: '+e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6)});setTimeout(()=>wwShopMap.invalidateSize(),150)}
 function saveWwShop(){
- const old=wwGetShopProfile(wwCurrentShopId());const data={...old,shopId:wwCurrentShopId(),name:document.getElementById("wwShopName").value,desc:document.getElementById("wwShopDesc").value,logo:document.getElementById("wwLogoPreview").src,banner:document.getElementById("wwBannerPreview").src,latitude:wwShopPoint?.lat??old.latitude??null,longitude:wwShopPoint?.lng??old.longitude??null};
+ const old=wwGetShopProfile(wwCurrentShopId());const data={...old,shopId:wwCurrentShopId(),name:document.getElementById("wwShopName").value,desc:document.getElementById("wwShopDesc").value,logo:document.getElementById("wwLogoPreview").src,banner:document.getElementById("wwBannerPreview").src,latitude:wwShopPoint?.lat??old.latitude??null,longitude:wwShopPoint?.lng??old.longitude??null,themePrimary:document.getElementById('wwThemePrimary')?.value||'#159b83',themeAccent:document.getElementById('wwThemeAccent')?.value||'#24495b',themeBackground:document.getElementById('wwThemeBackground')?.value||'#f3f8f6',themeCard:document.getElementById('wwThemeCard')?.value||'#ffffff'};
  wwSaveShopProfile(data);
- document.getElementById("wwShopSaved").textContent="مشخصات و موقعیت انتخاب‌شده در همین مرورگر ذخیره شد.";
+ document.getElementById("wwShopSaved").textContent="مشخصات، رنگ‌بندی و موقعیت فروشگاه در همین مرورگر ذخیره شد.";
 }
 const originalDashTab=dashTab;
 dashTab=function(tab,button){
@@ -1148,11 +1232,11 @@ dashTab=function(tab,button){
   content.insertAdjacentHTML("afterbegin",form);renderWwProducts();
  }
  if(tab==="profile"){
-  const profile='<div class="seller-form"><h3>هویت اختصاصی مغازه</h3><p class="note">برای مغازه‌ات لوگو و تصویر سردر انتخاب کن.</p><div class="form-grid"><div><label>نام مغازه</label><input id="wwShopName" placeholder="نام مغازه"></div><div><label>توضیحات کوتاه</label><input id="wwShopDesc" placeholder="معرفی مغازه"></div><div style="grid-column:1/-1"><label>موقعیت فروشگاه روی نقشه</label><p class="note">روی نقشه محل دقیق مغازه را انتخاب کن؛ موقعیت در همین مرورگر ذخیره می‌شود.</p><div id="wwShopMap" style="height:280px;border-radius:10px;border:1px solid var(--line);z-index:1"></div><p class="note" id="wwShopCoords">هنوز موقعیتی انتخاب نشده است.</p></div><div><label>انتخاب لوگو</label><input type="file" accept="image/*" onchange="previewUpload(this,\'wwLogoPreview\')"><img id="wwLogoPreview" class="preview-img"></div><div><label>تصویر سردر / بنر</label><input type="file" accept="image/*" onchange="previewUpload(this,\'wwBannerPreview\')"><img id="wwBannerPreview" class="preview-img" style="width:150px;height:64px"></div></div><button class="btn green" onclick="saveWwShop()" style="margin-top:12px">ذخیره پیش‌نمایش مغازه</button><p class="note" id="wwShopSaved"></p></div>';
+  const profile='<div class="seller-form"><h3>هویت اختصاصی فروشگاه</h3><p class="note">برای ویترین فروشگاهت لوگو و تصویر سردر انتخاب کن.</p><div class="form-grid"><div><label>نام مغازه</label><input id="wwShopName" placeholder="نام مغازه"></div><div><label>توضیحات کوتاه</label><input id="wwShopDesc" placeholder="معرفی مغازه"></div><div style="grid-column:1/-1"><label>موقعیت فروشگاه روی نقشه</label><p class="note">روی نقشه محل دقیق مغازه را انتخاب کن؛ موقعیت در همین مرورگر ذخیره می‌شود.</p><div id="wwShopMap" style="height:280px;border-radius:10px;border:1px solid var(--line);z-index:1"></div><p class="note" id="wwShopCoords">هنوز موقعیتی انتخاب نشده است.</p></div><div><label>انتخاب لوگو</label><input type="file" accept="image/*" onchange="previewUpload(this,\'wwLogoPreview\')"><img id="wwLogoPreview" class="preview-img"></div><div><label>تصویر سردر / بنر</label><input type="file" accept="image/*" onchange="previewUpload(this,\'wwBannerPreview\')"><img id="wwBannerPreview" class="preview-img" style="width:150px;height:64px"></div></div><section class="ww-store-theme-editor"><span class="ww-premium-kicker">STORE IDENTITY</span><h4>شخصی‌سازی ظاهر ویترین</h4><p class="note">رنگ‌های ویترین فقط برای فروشگاه خودت ذخیره می‌شوند و ظاهر بازار و فروشگاه‌های دیگر را تغییر نمی‌دهند.</p><div class="ww-theme-presets"><button type="button" class="ww-theme-preset" data-theme="#159b83|#24495b|#f3f8f6|#ffffff"><i><b style="background:#159b83"></b><b style="background:#24495b"></b></i>زمرد و سرمه‌ای</button><button type="button" class="ww-theme-preset" data-theme="#7653a6|#392b52|#f6f2fa|#ffffff"><i><b style="background:#7653a6"></b><b style="background:#392b52"></b></i>بنفش لوکس</button><button type="button" class="ww-theme-preset" data-theme="#b77932|#49351f|#faf5ed|#ffffff"><i><b style="background:#b77932"></b><b style="background:#49351f"></b></i>طلایی گرم</button><button type="button" class="ww-theme-preset" data-theme="#2875b8|#173b61|#f0f6fb|#ffffff"><i><b style="background:#2875b8"></b><b style="background:#173b61"></b></i>آبی حرفه‌ای</button></div><div class="ww-theme-fields"><div class="ww-theme-field"><label for="wwThemePrimary">رنگ اصلی</label><input id="wwThemePrimary" type="color" value="#159b83"></div><div class="ww-theme-field"><label for="wwThemeAccent">رنگ مکمل</label><input id="wwThemeAccent" type="color" value="#24495b"></div><div class="ww-theme-field"><label for="wwThemeBackground">پس‌زمینه</label><input id="wwThemeBackground" type="color" value="#f3f8f6"></div><div class="ww-theme-field"><label for="wwThemeCard">کارت کالا</label><input id="wwThemeCard" type="color" value="#ffffff"></div></div><div class="ww-theme-preview" id="wwThemePreview"><div><b>پیش‌نمایش ویترین فروشگاه</b><div class="ww-theme-preview-card" style="margin-top:8px">نمونه کارت محصول · قیمت و مشخصات</div></div><button type="button" class="ww-theme-preview-action">مشاهده کالاها</button></div><button type="button" class="btn light" id="wwThemeReset" style="margin-top:10px">بازگشت به رنگ‌بندی پیش‌فرض</button></section><button class="btn green" onclick="saveWwShop()" style="margin-top:12px">ذخیره تنظیمات ویترین</button><p class="note" id="wwShopSaved"></p></div>';
   content.insertAdjacentHTML("afterbegin",profile);
   const savedShop=wwGetShopProfile(wwCurrentShopId());
   document.getElementById('wwShopName').value=savedShop.name||'';
-  document.getElementById('wwShopDesc').value=savedShop.desc||'';
+  document.getElementById('wwShopDesc').value=savedShop.desc||'';['wwThemePrimary','wwThemeAccent','wwThemeBackground','wwThemeCard'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.value=[savedShop.themePrimary||'#159b83',savedShop.themeAccent||'#24495b',savedShop.themeBackground||'#f3f8f6',savedShop.themeCard||'#ffffff'][i]});wwInitStoreThemeEditor();
   [['wwLogoPreview',savedShop.logo],['wwBannerPreview',savedShop.banner]].forEach(([id,src])=>{const img=document.getElementById(id);if(img&&src){img.src=src;img.style.display='block'}});
   wwInitShopMap();
  }
@@ -1224,7 +1308,7 @@ function wwCurrentShopId(){const username=(localStorage.getItem('ww-current-user
 function wwGetShopProfiles(){try{return JSON.parse(localStorage.getItem('ww-shops')||'{}')}catch(e){return {}}}
 function wwGetShopProfile(id){const all=wwGetShopProfiles();if(all[id])return all[id];const current=(()=>{try{return JSON.parse(localStorage.getItem('ww-shop')||'{}')}catch(e){return {}}})();return current.shopId===id?current:{}}
 function wwSaveShopProfile(data){const all=wwGetShopProfiles();all[data.shopId]=data;localStorage.setItem('ww-shops',JSON.stringify(all));localStorage.setItem('ww-shop',JSON.stringify(data))}
-function wwOpenStore(id){const products=wwGetProducts().filter(p=>(p.shopId||wwCurrentShopId())===id);const shop=wwGetShopProfile(id);const page=document.getElementById('storePage');if(!page)return;wwHidePublicViews();page.classList.remove('hidden');page.dataset.store=id;const name=shop.name||products[0]?.shopName||'ویترین فروشگاه';const logo=shop.logo&&shop.logo!=='about:blank'?'<img src="'+shop.logo+'" alt="" style="width:54px;height:54px;object-fit:contain;border-radius:10px">':'';const banner=shop.banner&&shop.banner!=='about:blank'?'<img src="'+shop.banner+'" alt="" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:12px 0">':'';page.innerHTML='<div class="seller-head"><div style="display:flex;align-items:center;gap:12px">'+logo+'<div><h2>'+safeText(name)+'</h2><p>'+safeText(shop.desc||'ویترین محصولات فروشگاه در وین‌وین')+'</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn light" type="button" onclick="wwShareStore(\''+String(id).replace(/'/g,'')+'\')">اشتراک‌گذاری فروشگاه</button><button class="btn light" type="button" onclick="wwGoBack()">بازگشت به بازار</button></div></div>'+banner+'<div class="seller-form"><h3>کاتالوگ کالاهای این فروشگاه</h3><p class="note">با انتخاب هر کالا می‌توانی مشخصات آن را ببینی و به لیست انتخابی اضافه کنی.</p><div class="products">'+(products.length?products.map(p=>'<article class="product"><div class="product-art">'+(p.image?'<img class="ww-market-image" src="'+p.image+'" alt="">':'▤')+'</div><div class="product-info"><b>'+safeText(p.name||'کالای بدون نام')+'</b><small>'+safeText(p.category||'')+' · '+safeText(p.unit||'واحد')+' · '+safeText(p.stock||'موجودی نامشخص')+'</small><div class="product-foot">'+(p.price?wwMoney(wwMoneyNumber(p.price)||p.price)+' / '+safeText(p.unit||'واحد'):'استعلام قیمت')+'</div><button type="button" class="btn light" onclick="wwAddStoreProduct(\''+String(p.id).replace(/'/g,'')+'\')">＋ افزودن به لیست انتخابی</button></div></article>').join(''):'<p class="note">هنوز کالایی در این فروشگاه ثبت نشده است.</p>')+'</div></div>';window.scrollTo(0,0)}
+function wwOpenStore(id){const products=wwGetProducts().filter(p=>(p.shopId||wwCurrentShopId())===id);const shop=wwGetShopProfile(id);const page=document.getElementById('storePage');if(!page)return;wwHidePublicViews();page.classList.remove('hidden');page.dataset.store=id;page.classList.add('ww-storefront-premium');const themeColor=(value,fallback)=>/^#[0-9a-f]{6}$/i.test(value||'')?value:fallback;const primary=themeColor(shop.themePrimary,'#159b83'),accent=themeColor(shop.themeAccent,'#24495b');const luminance=color=>{const rgb=color.slice(1).match(/.{2}/g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2));return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};page.style.setProperty('--ww-store-primary',primary);page.style.setProperty('--ww-store-accent',accent);page.style.setProperty('--ww-store-bg',themeColor(shop.themeBackground,'#f3f8f6'));page.style.setProperty('--ww-store-card',themeColor(shop.themeCard,'#ffffff'));page.style.setProperty('--ww-store-head-text',(luminance(primary)+luminance(accent))/2>.52?'#17313b':'#ffffff');page.style.setProperty('--ww-store-primary-text',luminance(primary)>.52?'#17313b':'#ffffff');const name=shop.name||products[0]?.shopName||'ویترین فروشگاه';const logo=shop.logo&&shop.logo!=='about:blank'?'<img src="'+shop.logo+'" alt="" style="width:54px;height:54px;object-fit:contain;border-radius:10px">':'';const banner=shop.banner&&shop.banner!=='about:blank'?'<img src="'+shop.banner+'" alt="" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:12px 0">':'';page.innerHTML='<div class="seller-head"><div style="display:flex;align-items:center;gap:12px">'+logo+'<div><h2>'+safeText(name)+'</h2><p>'+safeText(shop.desc||'ویترین محصولات فروشگاه در وین‌وین')+'</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn light" type="button" onclick="wwShareStore(\''+String(id).replace(/'/g,'')+'\')">اشتراک‌گذاری فروشگاه</button><button class="btn light" type="button" onclick="wwGoBack()">بازگشت به بازار</button></div></div>'+banner+'<div class="seller-form"><h3>کاتالوگ کالاهای این فروشگاه</h3><p class="note">با انتخاب هر کالا می‌توانی مشخصات آن را ببینی و به لیست انتخابی اضافه کنی.</p><div class="products">'+(products.length?products.map(p=>'<article class="product"><div class="product-art">'+(p.image?'<img class="ww-market-image" src="'+p.image+'" alt="">':'▤')+'</div><div class="product-info"><b>'+safeText(p.name||'کالای بدون نام')+'</b><small>'+safeText(p.category||'')+' · '+safeText(p.unit||'واحد')+' · '+safeText(p.stock||'موجودی نامشخص')+'</small><div class="product-foot">'+(p.price?wwMoney(wwMoneyNumber(p.price)||p.price)+' / '+safeText(p.unit||'واحد'):'استعلام قیمت')+'</div><button type="button" class="btn light" onclick="wwAddStoreProduct(\''+String(p.id).replace(/'/g,'')+'\')">＋ افزودن به لیست انتخابی</button></div></article>').join(''):'<p class="note">هنوز کالایی در این فروشگاه ثبت نشده است.</p>')+'</div></div>';window.scrollTo(0,0)}
 function wwShareStore(id){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('shop',id);const link=url.toString();const shop=wwGetShopProfile(id);const title=shop.name||'ویترین فروشگاه در وین‌وین';if(navigator.share){navigator.share({title,text:'مشاهده '+title+' در وین‌وین',url:link}).catch(err=>{if(err&&err.name!=='AbortError')wwCopyStoreLink(link)})}else wwCopyStoreLink(link)}
 function wwCopyStoreLink(link){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(link).then(()=>alert('لینک فروشگاه کپی شد.')).catch(()=>wwShowStoreLink(link))}else wwShowStoreLink(link)}
 function wwShowStoreLink(link){window.prompt('لینک فروشگاه را کپی کن:',link)}
@@ -1655,5 +1739,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')wwCloseMenu()});
  }
 })();
 </script>
-</body></html>
-<style>.ww-store-name-link{border:0;background:transparent;color:var(--teal);font:inherit;font-size:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}.ww-store-link-card:focus-within{outline:2px solid var(--teal);outline-offset:2px}</style>
+<script>
+function wwApplyStoreThemePreview(){const ids=['wwThemePrimary','wwThemeAccent','wwThemeBackground','wwThemeCard'];const vals=ids.map((id,i)=>document.getElementById(id)?.value||['#159b83','#24495b','#f3f8f6','#ffffff'][i]);const box=document.getElementById('wwThemePreview');if(!box)return;const lum=color=>{const rgb=color.slice(1).match(/.{2}/g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2));return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};box.style.setProperty('--preview-primary',vals[0]);box.style.setProperty('--preview-primary-text',lum(vals[0])>.52?'#17313b':'#ffffff');box.style.setProperty('--preview-ink',lum(vals[2])>.52?'#20343e':'#f8fbfc');box.style.setProperty('--preview-bg',vals[2]);box.style.setProperty('--preview-card',vals[3]);}
+function wwInitStoreThemeEditor(){['wwThemePrimary','wwThemeAccent','wwThemeBackground','wwThemeCard'].forEach(id=>document.getElementById(id)?.addEventListener('input',wwApplyStoreThemePreview));document.querySelectorAll('.ww-theme-preset').forEach(btn=>btn.addEventListener('click',()=>{const vals=(btn.dataset.theme||'').split('|');['wwThemePrimary','wwThemeAccent','wwThemeBackground','wwThemeCard'].forEach((id,i)=>{const el=document.getElementById(id);if(el&&/^#[0-9a-f]{6}$/i.test(vals[i]||''))el.value=vals[i]});wwApplyStoreThemePreview()}));document.getElementById('wwThemeReset')?.addEventListener('click',()=>{['#159b83','#24495b','#f3f8f6','#ffffff'].forEach((v,i)=>{const el=document.getElementById(['wwThemePrimary','wwThemeAccent','wwThemeBackground','wwThemeCard'][i]);if(el)el.value=v});wwApplyStoreThemePreview()});wwApplyStoreThemePreview();}
+</script></body></html>
