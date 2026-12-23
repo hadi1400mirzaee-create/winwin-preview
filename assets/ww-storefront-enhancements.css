@@ -44,4 +44,3 @@ body.dark .ww-store-filter-chips button.is-active{background:#23483f;color:#9ce5
 @media(max-width:680px){.ww-portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ww-portfolio-form{grid-template-columns:1fr}.ww-hours-editor-grid{grid-template-columns:1fr}.ww-friday-check{grid-column:auto}}
 @media(max-width:420px){.ww-portfolio-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ww-portfolio-card,.ww-open-badge{transition:none!important}}
-</style>
