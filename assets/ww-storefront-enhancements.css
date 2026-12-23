@@ -1,0 +1,47 @@
+
+<style id="ww-storefront-upgrades-css">
+.ww-upgrade-store-block{border:1px solid var(--line);border-radius:16px;background:var(--card,#fff);padding:clamp(14px,2vw,20px);margin:14px 0}
+.ww-upgrade-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ww-upgrade-card-head h3{margin:0}
+.ww-open-badge{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:7px 12px;background:#edf2f4;color:#53656d;font-size:10px;font-weight:800}
+.ww-open-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#89979c}
+.ww-open-badge.is-open{background:#e5f7ef;color:#087c58}.ww-open-badge.is-open:before{background:#16a36d}
+.ww-open-badge.is-closed{background:#fff0ed;color:#b24b39}.ww-open-badge.is-closed:before{background:#d66b55}
+.ww-hours-line{margin:10px 0 0}
+.ww-upgrade-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ww-store-filter{display:grid;gap:10px;margin:12px 0 16px}
+.ww-store-filter input{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px}
+.ww-store-filter-chips{display:flex;gap:7px;flex-wrap:wrap}
+.ww-store-filter-chips button{border:1px solid var(--line);background:var(--card,#fff);color:var(--muted);border-radius:22px;padding:7px 11px;font:inherit;font-size:10px;cursor:pointer}
+.ww-store-filter-chips button.is-active{background:var(--pale);border-color:#9bd5c5;color:#087c68;font-weight:800}
+.ww-portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.ww-portfolio-card{min-width:0;border:1px solid var(--line);border-radius:13px;padding:10px;background:var(--bg)}
+.ww-portfolio-card h4{font-size:12px;margin:10px 0 5px;color:var(--ink)}
+.ww-portfolio-card p{margin:4px 0}
+.ww-portfolio-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ww-portfolio-shots figure{margin:0;position:relative;overflow:hidden;border-radius:9px;aspect-ratio:4/3;background:#e8eeee}
+.ww-portfolio-shots img{width:100%;height:100%;object-fit:cover;display:block}
+.ww-portfolio-shots figcaption{position:absolute;bottom:5px;right:5px;background:#102633d9;color:#fff;padding:3px 7px;border-radius:5px;font-size:9px}
+.ww-hours-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ww-hours-editor-grid label,.ww-portfolio-form>label{display:grid;gap:6px;color:var(--muted);font-size:10px;font-weight:700}
+.ww-hours-editor input[type=time],.ww-portfolio-form input:not([type=file]),.ww-portfolio-form select,.ww-portfolio-form input[type=file]{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:11px}
+.ww-friday-check{display:flex!important;align-items:center;gap:8px;grid-column:1/-1}
+.ww-friday-check input,.ww-portfolio-consent input{width:auto!important}
+.ww-upgrade-separator{height:1px;background:var(--line);margin:20px 0}
+.ww-portfolio-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ww-portfolio-form .ww-portfolio-consent{display:flex;align-items:flex-start;gap:8px;grid-column:1/-1;line-height:1.9}
+.ww-portfolio-form button,.ww-portfolio-form .ww-inline-status{grid-column:1/-1}
+.ww-inline-status{min-height:18px;margin:0}
+.ww-portfolio-manage-list{display:grid;gap:7px;margin:12px 0}
+.ww-portfolio-manage-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ww-portfolio-manage-row b{font-size:11px}
+.ww-portfolio-manage-row .btn{padding:7px 10px}
+body.dark .ww-open-badge{background:#263b44;color:#d4e1e5}
+body.dark .ww-open-badge.is-open{background:#173f35;color:#9be5c6}
+body.dark .ww-open-badge.is-closed{background:#4b302d;color:#ffc0b2}
+body.dark .ww-store-filter-chips button{background:#1b2b35;color:#c1d0d5}
+body.dark .ww-store-filter-chips button.is-active{background:#23483f;color:#9ce5d2}
+@media(max-width:680px){.ww-portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ww-portfolio-form{grid-template-columns:1fr}.ww-hours-editor-grid{grid-template-columns:1fr}.ww-friday-check{grid-column:auto}}
+@media(max-width:420px){.ww-portfolio-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ww-portfolio-card,.ww-open-badge{transition:none!important}}
+</style>
